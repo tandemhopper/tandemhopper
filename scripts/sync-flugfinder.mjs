@@ -73,7 +73,7 @@ for(const r of ryanairRoutes)if(!r.connectingAirport&&['FR','RK'].includes(r.car
 for(const a of easyjet.airports)for(const d of a.dests||[])add(a.code,d,'easyJet',null);
 // Additional carriers only enter the published map through a reviewed source record.
 const extra=JSON.parse(await fs.readFile('data/flugfinder-additional-routes.json','utf8'));
-const SUPPORTED_EXTRA=new Set(['Transavia','Vueling','Volotea','Eurowings']);
+const SUPPORTED_EXTRA=new Set(['Transavia','Vueling','Volotea','Eurowings','Wizz Air']);
 if(!Array.isArray(extra.routes))throw Error('Missing additional carrier routes array');
 for(const row of extra.routes){
  const {from,to,airline,sourceUrl,verifiedAt,seasonal}=row;
@@ -123,7 +123,7 @@ const origins=Array.from(targets).filter(x=>airports[x]).sort((a,b)=>{
  const c=(airports[a][3]||'').localeCompare(airports[b][3]||'');
  return c||airports[a][2].localeCompare(airports[b][2])
 });
-const counts=Object.fromEntries(['Ryanair','easyJet','Transavia','Vueling','Volotea','Eurowings'].map(a=>[a,cleaned.filter(r=>r[2]===a).length]));
+const counts=Object.fromEntries(['Ryanair','easyJet','Transavia','Vueling','Volotea','Eurowings','Wizz Air'].map(a=>[a,cleaned.filter(r=>r[2]===a).length]));
 const stats={origins:origins.length,airports:Object.keys(airports).length,missingCoordinates:routes.length-cleaned.length,byAirline:counts,originCountries:Object.fromEntries(Object.keys(names).map(c=>[c,origins.filter(x=>airports[x][3]===c).length]))};
 const snapshot={
  schemaVersion:1,

@@ -60,6 +60,7 @@ for(const x of manuallyKnown)targets.add(x);
 const needed=new Set(targets);
 const routes=[];
 const seen=new Set();
+const validatedAdditional=[];
 const add=(from,to,airline,seasonal)=>{
  if(!targets.has(from)||!to||from===to||!byCode.has(from)&&!ryAir.has(from)&&!ejAir.has(from))return;
  const key=[from,to,airline].join(':');
@@ -70,6 +71,25 @@ const add=(from,to,airline,seasonal)=>{
 };
 for(const r of ryanairRoutes)if(!r.connectingAirport&&['FR','RK'].includes(r.carrierCode)&&r.operator==='RYANAIR')add(r.airportFrom,r.airportTo,'Ryanair',r.seasonalRoute===true?1:0);
 for(const a of easyjet.airports)for(const d of a.dests||[])add(a.code,d,'easyJet',null);
+// Additional carriers only enter the published map through a reviewed source record.
+const extra=JSON.parse(await fs.readFile('data/flugfinder-additional-routes.json','utf8'));
+const SUPPORTED_EXTRA=new Set(['Transavia','Vueling','Volotea','Eurowings']);
+if(!Array.isArray(extra.routes))throw Error('Missing additional carrier routes array');
+for(const row of extra.routes){
+ const {from,to,airline,sourceUrl,verifiedAt,seasonal}=row;
+ if(!SUPPORTED_EXTRA.has(airline)||!/^[A-Z]{3}$/.test(from||'')||!/^[A-Z]{3}$/.test(to||''))
+   throw Error('Invalid additional airline route: '+JSON.stringify(row));
+ if(!/^https:\/\//.test(sourceUrl||'')||!/^20\d\d-\d\d-\d\d$/.test(verifiedAt||''))
+   throw Error('Source URL and verification date required: '+JSON.stringify(row));
+ const age=(Date.now()-Date.parse(verifiedAt+'T00:00:00Z'))/86400000;
+ if(!Number.isFinite(age)||age<0||age>120)throw Error('Stale or future-dated route verification: '+JSON.stringify(row));
+ if(seasonal!==true&&seasonal!==false&&seasonal!==null)
+   throw Error('Seasonal status must be true, false or null');
+ if(!targets.has(from))throw Error('Unsupported departure airport '+from);
+ if(!byCode.has(to)&&!ryAir.has(to)&&!ejAir.has(to))throw Error('Destination airport not geocoded '+to);
+ add(from,to,airline,seasonal===true?1:null);
+ validatedAdditional.push({from,to,airline,sourceUrl,verifiedAt,seasonal});
+}
 const airports={};
 for(const code of Array.from(needed).sort()){
  const oa=byCode.get(code),ra=ryAir.get(code),ea=ejAir.get(code);
@@ -85,13 +105,13 @@ const origins=Array.from(targets).filter(x=>airports[x]).sort((a,b)=>{
  const c=(airports[a][3]||'').localeCompare(airports[b][3]||'');
  return c||airports[a][2].localeCompare(airports[b][2])
 });
-const counts=Object.fromEntries(['Ryanair','easyJet'].map(a=>[a,cleaned.filter(r=>r[2]===a).length]));
+const counts=Object.fromEntries(['Ryanair','easyJet','Transavia','Vueling','Volotea','Eurowings'].map(a=>[a,cleaned.filter(r=>r[2]===a).length]));
 const stats={origins:origins.length,airports:Object.keys(airports).length,missingCoordinates:routes.length-cleaned.length,byAirline:counts,originCountries:Object.fromEntries(Object.keys(names).map(c=>[c,origins.filter(x=>airports[x][3]===c).length]))};
 const snapshot={
  schemaVersion:1,
  generatedAt:new Date().toISOString(),
  coverage:'Official network listings; not confirmation of bookability on a specific date',
- sources, stats, origins, airports, routes:cleaned
+ sources, stats, origins, airports, routes:cleaned, additionalSources:validatedAdditional
 };
 if(cleaned.length<500||counts.Ryanair<300||counts.easyJet<200||stats.missingCoordinates>30)throw Error('Bad output: '+JSON.stringify(stats));
 try{

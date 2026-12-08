@@ -9,8 +9,8 @@ const sources = {
 };
 const names={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',BE:'Belgien',LU:'Luxemburg',NL:'Niederlande'};
 const permitted=['DE','AT','CH'];
-const special=new Set(['EIN','BRU','CRL','LUX','BSL']);
-const manuallyKnown=['BER','BRE','CGN','DTM','DUS','NRN','FRA','HHN','HAM','HAJ','FKB','KSF','LEJ','LBC','FMM','MUC','FMO','NUE','PAD','SCN','FDH','STR','DRS','ERF','RLG','EIN','CRL','BRU','LUX','VIE','SZG','INN','GRZ','LNZ','KLU','ZRH','BSL','GVA','BRN','ACH','LUG','SIR'];
+const special=new Set(['EIN','AMS','MST','BRU','CRL','LUX','BSL']);
+const manuallyKnown=['BER','BRE','CGN','DTM','DUS','NRN','FRA','HHN','HAM','HAJ','FKB','KSF','LEJ','LBC','FMM','MUC','FMO','NUE','PAD','SCN','FDH','STR','DRS','ERF','RLG','EIN','AMS','MST','CRL','BRU','LUX','VIE','SZG','INN','GRZ','LNZ','KLU','ZRH','BSL','GVA','BRN','ACH','LUG','SIR'];
 function csvRows(data){
   const out=[];let field='',row=[],quote=false;
   for(let i=0;i<data.length;i++){
@@ -97,7 +97,7 @@ for(const code of Array.from(needed).sort()){
  const lat=oa?.lat??ra?.coordinates?.latitude??ea?.lat,lon=oa?.lon??ra?.coordinates?.longitude??ea?.long;
  if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
  const name=ra?.name||ea?.name?.replace(/ \([A-Z]{3}\)$/,'')||oa.name;
- const country=special.has(code)?({EIN:'NL',BRU:'BE',CRL:'BE',LUX:'LU',BSL:'CH'}[code]):(oa?.country||ra?.countryCode?.toUpperCase()||'');
+ const country=special.has(code)?({EIN:'NL',AMS:'NL',MST:'NL',BRU:'BE',CRL:'BE',LUX:'LU',BSL:'CH'}[code]):(oa?.country||ra?.countryCode?.toUpperCase()||'');
  airports[code]=[Math.round(lat*100000)/100000,Math.round(lon*100000)/100000,name,country];
 }
 const cleaned=routes.filter(([from,to])=>airports[from]&&airports[to]).sort((a,b)=>a[0].localeCompare(b[0])||a[2].localeCompare(b[2])||a[1].localeCompare(b[1]));

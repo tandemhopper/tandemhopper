@@ -184,6 +184,7 @@ export default function MacauEditorialPage({settings,communityEnabled=false}) {
         <section className="th-sources" id="quellen"><h2>{t("copy-040")}</h2><p>{t("copy-041")}</p><div>{links.map(([label,url])=><TextLink key={url} href={url}>{label}</TextLink>)}</div></section>
       </div>
     </div>
-    <div className="th-endbar"><Link href="/laender">← ZUR LÄNDERÜBERSICHT</Link><span>MACAU · LÄNDERKOMPASS</span></div>
+    <aside className="portal-related-tools"><strong>WEITER PLANEN</strong><div><Link href="/geschichten?q=Macau">Berichte zu Macau →</Link><Link href="/kalender?land=Macau">Spieltipps zu Macau →</Link><Link href="/flugfinder">Flugfinder →</Link></div></aside>
+  <div className="th-endbar"><Link href="/laender">← ZUR LÄNDERÜBERSICHT</Link><span>MACAU · LÄNDERKOMPASS</span></div>
   </main><Footer/></>
 }

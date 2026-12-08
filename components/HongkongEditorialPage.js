@@ -245,6 +245,7 @@ export default function HongkongEditorialPage({settings,communityEnabled=false})
     </section>
    </div>
   </div>
+  <aside className="portal-related-tools"><strong>WEITER PLANEN</strong><div><Link href="/geschichten?q=Hongkong">Berichte zu Hongkong →</Link><Link href="/kalender?land=Hongkong">Spieltipps zu Hongkong →</Link><Link href="/flugfinder">Flugfinder →</Link></div></aside>
   <div className="th-endbar"><Link href="/laender">← ZUR LÄNDERÜBERSICHT</Link><span>HONGKONG · LÄNDERKOMPASS</span></div>
  </main><Footer/></>
 }

@@ -2,6 +2,7 @@ import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import CalendarExplorer from '../../components/calendar/CalendarExplorer'
 import {getCalendarData} from '../../lib/calendar'
+import {getCountryGuides} from '../../lib/countryGuides'
 
 // Keep the full calendar response cached between periodic refreshes.
 export const revalidate = 300
@@ -14,7 +15,7 @@ export const metadata = {
 }
 
 export default async function Kalender() {
-  const {matches} = await getCalendarData()
+  const [{matches},guides] = await Promise.all([getCalendarData(),getCountryGuides()])
 
   return <>
     <Header />
@@ -24,7 +25,7 @@ export default async function Kalender() {
         <h1>SPIELTIPPS</h1>
         <p>Derbys, besondere Stadien und aktive Fanszenen. Unsere Auswahl statt eines vollständigen Spielplans – chronologisch sortiert, mit kurzen Gründen und Details für die Reiseplanung.</p>
       </section>
-      <CalendarExplorer matches={matches} />
+      <CalendarExplorer matches={matches} guides={guides.map(({slug,title})=>({slug,title}))} />
       <p className="calendar-note"><strong>Bewusst unvollständig.</strong> Fehlt ein Derby, ist das kein Datenfehler. Wir nehmen nur Spiele auf, bei denen wir einen konkreten Grund sehen, genauer hinzuschauen. Termine und Gästefanregeln vor der Reise bitte nochmals prüfen.</p>
     </main>
     <Footer />

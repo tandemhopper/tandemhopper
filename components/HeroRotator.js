@@ -6,6 +6,9 @@ import Link from 'next/link'
 export default function HeroRotator({items}){
   const count=items?.length||0
   const [index,setIndex]=useState(0)
+  const [paused,setPaused]=useState(false)
+  const [hovered,setHovered]=useState(false)
+  const [focused,setFocused]=useState(false)
   const initialLoaded=useMemo(()=>{
     const values=new Set()
     if(count>0) values.add(0)
@@ -30,18 +33,18 @@ export default function HeroRotator({items}){
   },[index,count])
 
   useEffect(()=>{
-    if(count<2) return
+    if(count<2 || paused || hovered || focused) return
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const delay=window.matchMedia('(max-width: 760px)').matches?9000:7500
     const timer=window.setTimeout(()=>setIndex(current=>(current+1)%count),delay)
     return ()=>window.clearTimeout(timer)
-  },[index,count])
+  },[index,count,paused,hovered,focused])
 
   if(!count) return null
   const current=items[index]
   const move=(step)=>setIndex(currentIndex=>(currentIndex+step+count)%count)
 
-  return <section className={current.image?'hero hero-rotator':'hero hero-no-image hero-rotator'}>
+  return <section className={current.image?'hero hero-rotator':'hero hero-no-image hero-rotator'} aria-label="Ausgewählte Berichte" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocus={()=>setFocused(true)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false)}}>
     <div className="hero-copy">
       <div className="hero-copy-stack">
         {items.map((item,itemIndex)=>{
@@ -61,6 +64,7 @@ export default function HeroRotator({items}){
         <button type="button" onClick={()=>move(-1)} aria-label="Vorherige Geschichte">←</button>
         <span>{String(index+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</span>
         <button type="button" onClick={()=>move(1)} aria-label="Nächste Geschichte">→</button>
+        <button type="button" onClick={()=>setPaused(value=>!value)} aria-label={paused?'Automatischen Wechsel fortsetzen':'Automatischen Wechsel anhalten'} title={paused?'Fortsetzen':'Anhalten'}>{paused?'▶':'Ⅱ'}</button>
       </div>}
     </div>
 

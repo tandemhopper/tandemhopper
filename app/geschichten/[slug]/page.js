@@ -7,6 +7,8 @@ import ArticleBody from '../../../components/ArticleBody'
 import WhatsAppCTA from '../../../components/WhatsAppCTA'
 import {getArticleBySlug, getArticles} from '../../../lib/sanity'
 import {imageUrl} from '../../../lib/imageUrl'
+import {getCountryGuides} from '../../../lib/countryGuides'
+import {findGuide} from '../../../lib/guideLinks'
 import {absoluteUrl, siteUrl} from '../../../lib/site'
 
 export const revalidate = 300
@@ -61,7 +63,9 @@ export default async function Article({params}){
   const a=await getArticleBySlug(slug)
   if(!a) notFound()
 
-  const allArticles = await getArticles()
+  const [allArticles,guides] = await Promise.all([getArticles(),getCountryGuides()])
+  const countryGuide=findGuide(a.place?.country,guides)
+  const categoryFilter=['spielbericht','fankultur','reisen'].includes(a.categoryKey)?a.categoryKey:''
   const related = allArticles
     .filter(article => article.slug !== a.slug)
     .map(article => ({article, score: relatedScore(article, a)}))
@@ -88,7 +92,7 @@ export default async function Article({params}){
   return <><Header/><article>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
     <header className="article-head">
-      <Link href="/geschichten" className="back">← ALLE GESCHICHTEN</Link>
+      <Link href={categoryFilter?`/geschichten?filter=${categoryFilter}`:"/geschichten"} className="back">← {categoryFilter==='spielbericht'?'SPIELBERICHTE':categoryFilter==='fankultur'?'KURZMELDUNGEN':categoryFilter==='reisen'?'REISEN':'ALLE BERICHTE'}</Link>
       <p className="eyebrow">{a.tag.toUpperCase()}</p>
       <h1>{a.title.toUpperCase()}</h1>
       <p className="deck">{a.teaser}</p>
@@ -109,10 +113,11 @@ export default async function Article({params}){
       ? <div className="article-layout"><div className="article-body"><ArticleBody blocks={a.body} slug={slug}/></div></div>
       : <><div className="article-layout"><div className="article-body"><p className="lead">{a.lead}</p>{a.paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div></div>{a.galleryPlacement&&<Gallery images={a.gallery}/>}</>}
 
+    <aside className="portal-related-tools"><strong>DEINE NÄCHSTE FUSSBALLREISE</strong><div>{countryGuide&&<Link href={'/laender/'+countryGuide.slug}>{countryGuide.title} · Länderkompass →</Link>}<Link href="/kalender">Spieltipps entdecken →</Link><Link href="/flugfinder">Flugverbindungen finden →</Link>{!countryGuide&&<Link href="/laender">Länderkompass →</Link>}</div></aside>
     <WhatsAppCTA/>
 
     {related.length>0&&<section className="related-stories">
-      <div className="related-head"><h2>WEITERE GESCHICHTEN</h2><Link href="/geschichten">ALLE GESCHICHTEN →</Link></div>
+      <div className="related-head"><h2>WEITERE BERICHTE</h2><Link href="/geschichten">ALLE BERICHTE →</Link></div>
       <div className="related-grid">{related.map(item=><Link className="related-card" href={'/geschichten/'+item.slug} key={item.slug}>
         {item.hero&&<img src={imageUrl(item.hero,760,80)} alt={item.heroAlt} loading="lazy" decoding="async"/>}
         <span className="tag">{item.tag.toUpperCase()}</span>

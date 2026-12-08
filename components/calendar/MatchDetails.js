@@ -32,7 +32,7 @@ function formatSchedule(match) {
   return [formatDate(match.matchDate), match.kickoffTime].filter(Boolean).join(' · ')
 }
 
-export default function MatchDetails({match, onClose}) {
+export default function MatchDetails({match, onClose, archived=false, guide=null}) {
   const closeButtonRef = useRef(null)
 
   useEffect(() => {
@@ -42,6 +42,11 @@ export default function MatchDetails({match, onClose}) {
 
     function onKeyDown(event) {
       if (event.key === 'Escape') onClose()
+      if(event.key==='Tab'){
+        const dialog=closeButtonRef.current?.closest('[role="dialog"]')
+        const nodes=dialog?.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex="0"]')
+        if(nodes?.length){const first=nodes[0],last=nodes[nodes.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}
+      }
     }
 
     document.addEventListener('keydown', onKeyDown)
@@ -85,10 +90,11 @@ export default function MatchDetails({match, onClose}) {
           <p>{[match.city || match.country, match.stadium].filter(Boolean).join(' · ')}</p>
           <div className="calendar-detail-schedule">
             <strong>{formatSchedule(match)}</strong>
-            <span className={`calendar-status calendar-status-${match.dateStatus}`}>{match.dateStatus === 'confirmed' ? 'FIX' : match.dateStatus === 'unscheduled' ? 'TERMIN OFFEN' : 'TBC'}</span>
+            <span className={`calendar-status calendar-status-${match.dateStatus}`}>{archived?'ARCHIV':match.dateStatus === 'confirmed' ? 'FIX' : match.dateStatus === 'unscheduled' ? 'TERMIN OFFEN' : 'TBC'}</span>
           </div>
         </div>
 
+        {archived&&<p className="portal-calendar-note">Historischer Spieltipp – Ansetzung und Reiseinformationen entsprechen dem damaligen Kenntnisstand, kein bestätigtes Ergebnis.</p>}
         {categories.length ? <div className="calendar-tags calendar-detail-tags">{categories.map((category) => <span key={category}>{category}</span>)}</div> : null}
 
         <section className="calendar-detail-section">
@@ -111,7 +117,9 @@ export default function MatchDetails({match, onClose}) {
           </section>
         ) : null}
 
-        {match.lastChecked ? <p className="calendar-detail-check">Stand: {formatDate(match.lastChecked)}</p> : null}
+        {match.lastChecked ? <p className="calendar-detail-check">Zuletzt überprüft: {formatDate(match.lastChecked)}</p> : null}
+        {guide&&<Link className="calendar-detail-link" href={'/laender/'+guide.slug}>{guide.title} · Länderkompass →</Link>}
+        <Link className="calendar-detail-link" href="/flugfinder">Flugfinder →</Link>
         {match.article?.slug ? <Link className="calendar-detail-link" href={`/geschichten/${match.article.slug}`}>Ausführlichen Hintergrund lesen →</Link> : null}
       </aside>
     </div>

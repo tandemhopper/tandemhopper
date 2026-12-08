@@ -32,15 +32,35 @@ const archiveViews = {
 }
 const normalizeFilter = value => typeof value === 'string' && Object.hasOwn(archiveViews,value.toLowerCase()) ? value.toLowerCase() : ''
 
+const searchQuery=value=>typeof value==='string'?value.trim().slice(0,120):''
+const archiveHref=(filter='',q='',page=1)=>{
+ const params=new URLSearchParams()
+ if(filter)params.set('filter',filter)
+ if(q)params.set('q',q)
+ if(page>1)params.set('page',String(page))
+ const query=params.toString()
+ return '/geschichten'+(query?'?'+query:'')
+}
+const normalizeSearch=value=>String(value??'').toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/ł/g,'l')
+const specialFlight={slug:'flugrouten-special',href:'/flugrouten',categoryKey:'fankultur',tag:'Kurzmeldungen',title:'Neue Flugrouten für Groundhopper',teaser:'Neue Direktverbindungen nach England, Marokko und Italien: Welche Strecken sich für Groundhopper lohnen, zeigt unsere interaktive Karte.',date:'2026-11-04',dateDisplay:'04.11.2026'}
+function matchesSearch(a,q){
+ const haystack=normalizeSearch([a.title,a.shortTitle,a.teaser,a.tag,a.stadium,a.competition,a.slug,JSON.stringify(a.place||{}),JSON.stringify(a.tags||[]),JSON.stringify(a.match||{})].join(' '))
+ return normalizeSearch(q).split(/\s+/).every(term=>haystack.includes(term))
+}
 export async function generateMetadata({searchParams}){
   const sp=await searchParams
   const filter=normalizeFilter(sp?.filter)
   const view=archiveViews[filter]
+  const q=searchQuery(sp?.q)
+  const p=Number(sp?.page)
+  const canonical=archiveHref(filter,'',Number.isSafeInteger(p)&&p>1?p:1)
   return {
     ...baseMetadata,
+    alternates:{canonical},
+    ...(q?{robots:{index:false,follow:true}}:{}),
     title:view.title,
     description:view.description,
-    openGraph:{...baseMetadata.openGraph,title:view.title+' | Tandemhopper',description:view.description},
+    openGraph:{...baseMetadata.openGraph,url:canonical,title:view.title+' | Tandemhopper',description:view.description},
     twitter:{...baseMetadata.twitter,title:view.title+' | Tandemhopper',description:view.description},
   }
 }
@@ -57,45 +77,45 @@ export default async function Stories({searchParams}){
   const sp=await searchParams
   const filter=normalizeFilter(sp?.filter)
   const view=archiveViews[filter]
+  const q=searchQuery(sp?.q)
   const articles=await getArticles()
-  const list=filter?articles.filter(a=>a.categoryKey===filter):articles
+  const list=[...articles,specialFlight].filter(a=>(!filter||a.categoryKey===filter)&&(!q||matchesSearch(a,q))).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0))
   const pageSize=24
-  const requestedPage=Number(sp?.page)
-  const page=Number.isSafeInteger(requestedPage)&&requestedPage>0?requestedPage:1
   const totalPages=Math.max(1,Math.ceil(list.length/pageSize))
+  const requestedPage=Number(sp?.page)
+  const page=Number.isSafeInteger(requestedPage)&&requestedPage>0?Math.min(requestedPage,totalPages):1
   const visible=list.slice((page-1)*pageSize,page*pageSize)
-  const showFlightRoutes = (filter === '' || filter === 'fankultur') && page === 1
-  let flightRoutesImage = null
-  if (showFlightRoutes) {
-    try {
-      const settings = await sanityClient.fetch(
-        '*[_id == "flightRoutesSettings" && _type == "flightRoutesSettings"][0]{"url":heroImage.asset->url,"alt":heroImage.alt}',
-        {},
-        {next:{revalidate:60}}
-      )
-      flightRoutesImage = settings?.url ? settings : null
-    } catch {}
+  let flightRoutesImage=null
+  if(visible.some(a=>a===specialFlight)){
+    try{
+      flightRoutesImage=await sanityClient.fetch('*[_id == "flightRoutesSettings" && _type == "flightRoutesSettings"][0]{"url":heroImage.asset->url,"alt":heroImage.alt}',{},{next:{revalidate:60}})
+    }catch{}
   }
-  const pageHref=(number)=>`/geschichten?${new URLSearchParams({...(filter ? {filter} : {}),page:String(number)}).toString()}`
+  const pageHref=number=>archiveHref(filter,q,number)
 
   return <><Header/><main className="archive">
     <div className="archive-head">
       <p className="eyebrow">TANDEMHOPPER ARCHIV</p>
       <h1>{view.title.toUpperCase()}</h1>
       <p>{view.description}</p>
-      <div className="filterbar">{filters.map(item=><Link className={filter===item.key?'active':''} key={item.key||'all'} href={item.key?`/geschichten?filter=${item.key}`:'/geschichten'}>{item.label}</Link>)}</div>
+      <div className="filterbar">{filters.map(item=><Link aria-current={filter===item.key?'page':undefined} className={filter===item.key?'active':''} key={item.key||'all'} href={archiveHref(item.key,q)}>{item.label}</Link>)}</div>
+      <form className="archive-search" id="suche" action="/geschichten" method="get" role="search">
+        {filter&&<input type="hidden" name="filter" value={filter}/>}
+        <label htmlFor="archive-query">BERICHTE SUCHEN</label>
+        <div><input id="archive-query" type="search" name="q" defaultValue={q} placeholder="Verein, Stadion, Land, Thema …" maxLength={120}/><button type="submit">SUCHEN →</button></div>
+        {q&&<p>{list.length} Treffer für „{q}“ · <Link href={archiveHref(filter)}>Suche zurücksetzen</Link></p>}
+      </form>
     </div>
-    {(visible.length>0 || showFlightRoutes) ? <div className="archive-grid">
-      {showFlightRoutes&&<Link className="archive-card" href="/flugrouten" key="flugrouten-special">
-        {flightRoutesImage?.url
-          ? <img src={flightRoutesImage.url} alt={flightRoutesImage.alt||'Flugzeug'} loading="lazy" decoding="async"/>
-          : <div style={{height:300,background:'#1b1d20',color:'#fff',display:'flex',alignItems:'flex-end',padding:24,marginBottom:15}}><strong style={{fontFamily:'Barlow Condensed,Arial,sans-serif',fontSize:54,lineHeight:.9}}>NEUE FLÜGE.<br/>NEUE GROUNDS.</strong></div>}
-        <span className="tag">KURZMELDUNGEN</span>
-        <h2>Neue Flugrouten für Groundhopper</h2>
-        <p>Neue Direktverbindungen nach England, Marokko und Italien: Welche Strecken sich für Groundhopper lohnen, zeigt unsere interaktive Karte.</p>
-        <time>04.11.2026</time>
-      </Link>}
-      {visible.map(a=><Link className="archive-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero&&<img src={imageUrl(a.hero,720,80)} srcSet={`${imageUrl(a.hero,360,76)} 360w, ${imageUrl(a.hero,720,80)} 720w, ${imageUrl(a.hero,900,80)} 900w`} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 30vw" alt={a.heroAlt} loading="lazy" decoding="async"/>}<span className="tag">{a.tag.toUpperCase()}</span><h2>{a.title}</h2><p>{a.teaser}</p><time>{a.displayDate || a.dateDisplay}</time></Link>)}</div> : <div className="archive-empty">In diesem Bereich liegt gerade noch nichts. Das dürfte sich ändern.</div>}
+    {visible.length>0?<div className="archive-grid">
+      {visible.map(a=>{
+        const isSpecial=a===specialFlight
+        const hero=isSpecial?flightRoutesImage?.url:a.hero
+        return <Link className="archive-card" href={a.href||'/geschichten/'+a.slug} key={a.slug}>
+          {hero?<img src={imageUrl(hero,720,80)} srcSet={`${imageUrl(hero,360,76)} 360w, ${imageUrl(hero,720,80)} 720w, ${imageUrl(hero,900,80)} 900w`} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 30vw" alt={isSpecial?(flightRoutesImage?.alt||'Flugzeug'):a.heroAlt} loading="lazy" decoding="async"/>:isSpecial?<div className="archive-flight-fallback">NEUE FLÜGE.<br/>NEUE GROUNDS.</div>:null}
+          <span className="tag">{a.tag.toUpperCase()}</span><h2>{a.title}</h2><p>{a.teaser}</p><time>{a.displayDate||a.dateDisplay}</time>
+        </Link>
+      })}
+    </div>:<div className="archive-empty">{q?'Keine passenden Berichte gefunden. Probiere einen anderen Suchbegriff oder wähle „Alle“.':'In diesem Bereich liegt gerade noch nichts.'}</div>}
     {totalPages>1&&<nav aria-label="Archivseiten" style={{display:'flex',justifyContent:'center',alignItems:'center',gap:16,margin:'32px auto',flexWrap:'wrap'}}>{page>1&&<Link href={pageHref(page-1)}>← Neuere Artikel</Link>}<span>Seite {page} von {totalPages}</span>{page<totalPages&&<Link href={pageHref(page+1)}>Ältere Artikel →</Link>}</nav>}
   </main><Footer/></>
 }

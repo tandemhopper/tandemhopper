@@ -55,6 +55,11 @@ export default function Datenschutz(){
     </section>
 
     <section>
+      <h2>4b. Lokale Spieltipps-Merkliste</h2>
+      <p>Wenn du Spieltipps merkst, speichert dein Browser die Kennungen dieser Spiele lokal (Local Storage). Die Merkliste benötigt kein Konto und wird nicht an Tandemhopper übermittelt. Sie bleibt bis zur Entfernung der Einträge oder Löschung der Website-Daten in diesem Browser gespeichert.</p>
+    </section>
+
+    <section>
       <h2>5. Kontakt per E-Mail</h2>
       <p>Wenn du uns per E-Mail kontaktierst, verarbeiten wir die von dir übermittelten Angaben – insbesondere deine E-Mail-Adresse, den Inhalt der Nachricht und gegebenenfalls deinen Namen sowie weitere von dir mitgeteilte Informationen – zur Bearbeitung deiner Anfrage.</p>
       <p>Die Adressen unter <strong>@tandemhopper.de</strong> werden über die E-Mail-Weiterleitung unseres Domainanbieters domainssaubillig.de (fXmedia) an das für Tandemhopper genutzte WEB.DE-Postfach weitergeleitet. Für die Bereitstellung des Postfachs wird WEB.DE, ein Dienst der 1&amp;1 Mail &amp; Media GmbH, genutzt.</p>

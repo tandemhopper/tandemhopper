@@ -82,7 +82,7 @@ for(const row of extra.routes){
  if(!/^https:\/\//.test(sourceUrl||'')||!/^20\d\d-\d\d-\d\d$/.test(verifiedAt||''))
    throw Error('Source URL and verification date required: '+JSON.stringify(row));
  const age=(Date.now()-Date.parse(verifiedAt+'T00:00:00Z'))/86400000;
- if(!Number.isFinite(age)||age<0||age>120)throw Error('Stale or future-dated route verification: '+JSON.stringify(row));
+ if(!Number.isFinite(age)||age< -1||age>120)throw Error('Stale or future-dated route verification: '+JSON.stringify(row));
  if(seasonal!==true&&seasonal!==false&&seasonal!==null)
    throw Error('Seasonal status must be true, false or null');
  if(!targets.has(from))throw Error('Unsupported departure airport '+from);
@@ -96,7 +96,7 @@ const partnerSnapshotPath='data/flugfinder-partner-routes.json.gz.b64';
 const partner=JSON.parse(gunzipSync(Buffer.from((await fs.readFile(partnerSnapshotPath,'utf8')).trim(),'base64')).toString('utf8'));
 if(!/^20\d\d-\d\d-\d\d$/.test(partner.verifiedAt||'')||!Array.isArray(partner.routes))throw Error('Invalid partner routes snapshot');
 const ageDays=(Date.now()-Date.parse(partner.verifiedAt+'T00:00:00Z'))/86400000;
-if(!Number.isFinite(ageDays)||ageDays<0||ageDays>45)throw Error('Partner flight routes snapshot must be reverified; source more than 45 days old');
+if(!Number.isFinite(ageDays)||ageDays< -1||ageDays>45)throw Error('Partner flight routes snapshot must be reverified; source more than 45 days old');
 const partnerSources={url:partner.source,verifiedAt:partner.verifiedAt,description:partner.sourceDescription};
 for(const entry of partner.routes){
  const [from,to,airline,startDate,endDate]=entry;

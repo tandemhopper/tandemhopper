@@ -7,7 +7,7 @@ const RED='#b02a20',ORANGE='#f27c22';
 const COUNTRY_NAMES={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',BE:'Belgien',LU:'Luxemburg',NL:'Niederlande'};
 const priority=['DE','NL','BE','LU','AT','CH'];
 const intlNames=typeof Intl!=='undefined'&&Intl.DisplayNames?new Intl.DisplayNames(['de'],{type:'region'}):null;
-const countryName=code=>COUNTRY_NAMES[code]||intlNames?.of(code)||code;
+const countryName=code=>{if(!code)return 'Land nicht angegeben';try{return COUNTRY_NAMES[code]||intlNames?.of(code)||code}catch{return code}};
 const airlineSource={Ryanair:'https://www.ryanair.com/gb/en/flights',easyJet:'https://www.easyjet.com/en/routemap'};
 function NetworkMap({data,selected,airline,destination,query,onSelect}){
  const el=useRef(null),mapRef=useRef(null),lines=useRef([]),markers=useRef([]),pick=useRef(onSelect);

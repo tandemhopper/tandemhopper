@@ -4,8 +4,11 @@ import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 
 const RED='#b02a20',ORANGE='#f27c22',TEAL='#087f82';
+const LINE_COLORS={Ryanair:RED,easyJet:ORANGE,Eurowings:'#673AB7',Volotea:'#15935B'};
+const fitsMonth=(r,month)=>Boolean(r[4]&&r[5]&&r[4]<=month+'-31'&&r[5]>=month+'-01');
+const formatDate=date=>{if(!date)return '';const [year,mon,day]=date.split('-');return day+'.'+mon+'.'+year};
 const WEEKDAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
-const AIRLINES={Ryanair:{url:'https://www.ryanair.com/gb/en/flights',status:'active'},easyJet:{url:'https://www.easyjet.com/en/routemap',status:'active'},Transavia:{url:'https://www.transavia.com/destinations/en-nl',status:'pending'},Vueling:{url:'https://www.vueling.com/en/deals-destination-map',status:'pending'},Volotea:{url:'https://www.volotea.com/en/destinations/',status:'pending'},Eurowings:{url:'https://www.eurowings.com/de/entdecken/reiseziele/flugplan.html',status:'pending'}};
+const AIRLINES={Ryanair:{url:'https://www.ryanair.com/gb/en/flights',status:'active'},easyJet:{url:'https://www.easyjet.com/en/routemap',status:'active'},Transavia:{url:'https://www.transavia.com/destinations/en-nl',status:'pending'},Vueling:{url:'https://www.vueling.com/en/deals-destination-map',status:'pending'},Volotea:{url:'https://www.volotea.com/en/destinations/',status:'active'},Eurowings:{url:'https://www.eurowings.com/de/entdecken/reiseziele/flugplan.html',status:'active'}};
 const monthOptions=()=>{const d=new Date();return Array.from({length:12},(_,i)=>{const a=new Date(d.getFullYear(),d.getMonth()+i,1);return {value:a.getFullYear()+'-'+String(a.getMonth()+1).padStart(2,'0'),label:a.toLocaleDateString('de-DE',{month:'long',year:'numeric'})}})};
 const verifiedDaysKey=(r,month)=>r[0]+'-'+r[1]+'-'+month;
 const COUNTRY_NAMES={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',BE:'Belgien',LU:'Luxemburg',NL:'Niederlande'};
@@ -13,7 +16,7 @@ const priority=['DE','NL','BE','LU','AT','CH'];
 const intlNames=typeof Intl!=='undefined'&&Intl.DisplayNames?new Intl.DisplayNames(['de'],{type:'region'}):null;
 const countryName=code=>{if(!code)return 'Land nicht angegeben';try{return COUNTRY_NAMES[code]||intlNames?.of(code)||code}catch{return code}};
 const airlineSource=Object.fromEntries(Object.entries(AIRLINES).map(([key,v])=>[key,v.url]));
-function NetworkMap({data,selected,mode,airline,country,query,season,weekday,month,scheduleCache,scheduleReady,onSelect}){
+function NetworkMap({data,selected,mode,airline,country,query,season,weekday,month,windowFilter,scheduleCache,scheduleReady,onSelect}){
  const el=useRef(null),mapRef=useRef(null),lines=useRef([]),markers=useRef([]),pick=useRef(onSelect);
  const [ready,setReady]=useState(false);
  const destinationCodes=useMemo(()=>data?[...new Set(data.routes.map(r=>r[1]))].sort():[],[data]);
@@ -74,9 +77,9 @@ function NetworkMap({data,selected,mode,airline,country,query,season,weekday,mon
    const highlighted=(mode==='outbound'?r[0]===selected:r[1]===selected)&&
     (airline==='ALL'||r[2]===airline)&&
     (country==='ALL'||other?.[3]===country)&&
-    (season==='ALL'||r[3]===1)&&dayMatch&&
+    (season==='ALL'||r[3]===1)&&(windowFilter==='ALL'||fitsMonth(r,month))&&(windowFilter==='ALL'||fitsMonth(r,month))&&dayMatch&&
     (!q||otherCode.toLowerCase().includes(q)||other?.[2].toLocaleLowerCase('de').includes(q));
-   line.setStyle({color:highlighted?(r[2]==='Ryanair'?RED:ORANGE):'#b8b8b8',weight:highlighted?3.5:1.2,opacity:highlighted?.94:.08});
+   line.setStyle({color:highlighted?(LINE_COLORS[r[2]]||ORANGE):'#b8b8b8',weight:highlighted?3.5:1.2,opacity:highlighted?.94:.08});
    if(highlighted)line.bringToFront();
   }
   for(const {code,kind,marker} of markers.current){
@@ -90,7 +93,7 @@ function NetworkMap({data,selected,mode,airline,country,query,season,weekday,mon
     node.style.pointerEvents=kind===activeKind?'auto':'none';
    }
   }
- },[ready,data,selected,mode,airline,country,query,season,weekday,month,scheduleCache,scheduleReady]);
+ },[ready,data,selected,mode,airline,country,query,season,weekday,month,windowFilter,scheduleCache,scheduleReady]);
  return <div ref={el} className="ghf-map" aria-label="Interaktive Landkarte: schwarze Quadrate für Abflughäfen, türkise Kreise für Ziele. Je nach Suchrichtung sind Flughäfen anklickbar." role="region"/>;
 }
 export default function FlugfinderClient({network}){
@@ -101,6 +104,7 @@ export default function FlugfinderClient({network}){
  const [selectedTarget,setSelectedTarget]=useState('MAN');
  const [airline,setAirline]=useState('ALL'),[country,setCountry]=useState('ALL'),[query,setQuery]=useState('');
  const [season,setSeason]=useState('ALL');
+ const [windowFilter,setWindowFilter]=useState('ALL');
  const [weekday,setWeekday]=useState('ALL');
  const [month,setMonth]=useState(()=>monthOptions()[0].value);
  const [scheduleCache,setScheduleCache]=useState({});
@@ -135,7 +139,7 @@ export default function FlugfinderClient({network}){
    (season==='ALL'||r[3]===1)&&
    (!q||r[otherIndex].toLowerCase().includes(q)||data.airports[r[otherIndex]]?.[2].toLocaleLowerCase('de').includes(q)))
    .sort((a,b)=>(data.airports[a[otherIndex]]?.[2]||a[otherIndex]).localeCompare(data.airports[b[otherIndex]]?.[2]||b[otherIndex],'de'));
- },[data,mode,origin,target,airline,country,query,season]);
+ },[data,mode,origin,target,airline,country,query,season,windowFilter,month]);
  useEffect(()=>{
   if(weekday==='ALL'){setScheduleStatus('idle');return;}
   let cancelled=false;
@@ -187,10 +191,12 @@ export default function FlugfinderClient({network}){
   {!data?<div className="ghf-error">Die Flugroutendaten stehen gerade nicht zur Verfügung. Bitte versuche es erneut.</div>:
   <section className="ghf-workspace" aria-label="Interaktiver Flugfinder">
    <div className="ghf-mapcol"><div className="ghf-maphead"><b>STRECKENKARTE</b><span>Direktflüge · nicht tatsächlicher Flugweg</span></div>
-    <NetworkMap data={data} selected={selected} mode={mode} airline={airline} country={country} query={query} season={season} weekday={weekday} month={month} scheduleCache={scheduleCache} scheduleReady={scheduleReady} onSelect={handleMapPick}/>
+    <NetworkMap data={data} selected={selected} mode={mode} airline={airline} country={country} query={query} season={season} weekday={weekday} month={month} windowFilter={windowFilter} scheduleCache={scheduleCache} scheduleReady={scheduleReady} onSelect={handleMapPick}/>
     <div className="ghf-legend">
      <span><i className="ghf-legend-origin"/> Abflughafen</span><span><i className="ghf-legend-target"/> Zielflughafen</span>
      <span><i className="ghf-legend-line" style={{background:RED}}/> Ryanair</span><span><i className="ghf-legend-line" style={{background:ORANGE}}/> easyJet</span>
+     <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Eurowings}}/> Eurowings</span>
+     <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Volotea}}/> Volotea</span>
      <small>Karte: © OpenStreetMap-Mitwirkende · Flughafenpositionen: OurAirports</small>
     </div>
    </div>
@@ -216,7 +222,7 @@ export default function FlugfinderClient({network}){
      <option value="ALL">Alle erfassten Airlines</option>
      {Object.keys(AIRLINES).map(name=><option key={name} value={name} disabled={!data.routes.some(r=>r[2]===name)}>{name}{!data.routes.some(r=>r[2]===name)?' · Daten folgen':''}</option>)}
     </select>
-    <p className="ghf-hint ghf-hint-muted">Transavia, Vueling, Volotea und Eurowings sind vorbereitet. Sie erscheinen erst mit nachweislich geprüften Direktverbindungen.</p>
+    <p className="ghf-hint ghf-hint-muted">Eurowings und Volotea sind als Teilnetz aus einer öffentlich zugänglichen Partner-Streckenliste erfasst. Transavia und Vueling sind noch nicht eingebunden.</p>
     <label htmlFor="gh-country">{mode==='outbound'?'Zielland':'Abflugland'}</label>
     <select id="gh-country" value={country} onChange={e=>setCountry(e.target.value)}><option value="ALL">Alle Länder</option>{countries.map(code=><option key={code} value={code}>{countryName(code)}</option>)}</select>
     <label htmlFor="gh-season">Saisonstatus</label>
@@ -227,8 +233,14 @@ export default function FlugfinderClient({network}){
     <p className="ghf-hint ghf-hint-muted">Nicht als saisonal markiert bedeutet nicht automatisch ganzjährig. Die konkreten Flugtage sind entscheidend.</p>
     <label htmlFor="gh-month">Reisemonat</label>
     <select id="gh-month" value={month} onChange={e=>setMonth(e.target.value)}>{months.map(m=><option value={m.value} key={m.value}>{m.label}</option>)}</select>
+    <label htmlFor="gh-period">Angebotszeitraum</label>
+    <select id="gh-period" value={windowFilter} onChange={e=>{setWindowFilter(e.target.value);if(e.target.value==='VERIFIED')setWeekday('ALL')}}>
+     <option value="ALL">Alle Strecken (Zeitraum teilweise ungeprüft)</option>
+     <option value="VERIFIED">Nur mit ausgewiesenem Buchungsfenster im gewählten Monat</option>
+    </select>
+    <p className="ghf-hint ghf-hint-muted">Der Monatsfilter für belegte Buchungsfenster betrifft zunächst Eurowings und Volotea. Er bedeutet nicht, dass die Airline täglich fliegt. Ryanair und easyJet besitzen hier noch keine vergleichbaren Zeitfenster.</p>
     <label htmlFor="gh-weekday">Wochentag (nur mit geprüftem Flugplan)</label>
-    <select id="gh-weekday" value={weekday} onChange={e=>setWeekday(e.target.value)}>
+    <select id="gh-weekday" value={weekday} onChange={e=>{setWeekday(e.target.value);if(e.target.value!=='ALL')setWindowFilter('ALL')}}>
      <option value="ALL">Alle Wochentage / Flugtage nicht filtern</option>
      {WEEKDAYS.map((day,i)=><option value={String(i)} key={day}>{day}</option>)}
     </select>
@@ -245,11 +257,12 @@ export default function FlugfinderClient({network}){
      {weekday!=='ALL'&&!scheduleReady&&<p className="ghf-empty">Die Flugtage werden geprüft; die Ergebnisse erscheinen nach der Abfrage.</p>}
      {scheduleReady&&visible.map((r,i)=>{
       const otherCode=mode==='outbound'?r[1]:r[0],other=data.airports[otherCode];
-      const url=r[2]==='Ryanair'?airlineSource.Ryanair:airlineSource.easyJet+'?rmo='+r[0];
+      const url=r[2]==='easyJet'?airlineSource.easyJet+'?rmo='+r[0]:(airlineSource[r[2]]||airlineSource.Ryanair);
       return <a className="ghf-card" href={url} target="_blank" rel="noopener noreferrer" key={r.join('-')+'-'+i}>
-       <span className="ghf-airline" style={{color:r[2]==='Ryanair'?RED:ORANGE}}>{r[2]}</span>
+       <span className="ghf-airline" style={{color:LINE_COLORS[r[2]]||ORANGE}}>{r[2]}</span>
        <strong>{other?.[2]||otherCode} <small>{otherCode}</small></strong>
-       <span className="ghf-country">{countryName(other?.[3])}{r[2]==='Ryanair'&&r[3]===1?' · Saisonal gemeldet':''}{weekday!=='ALL'&&r[2]==='Ryanair'?' · Flug am '+WEEKDAYS[Number(weekday)]+' im '+months.find(m=>m.value===month)?.label+' bestätigt':''}</span>
+       <span className="ghf-country">{countryName(other?.[3])}{r[3]===1?' · Saisonal gemeldet':''}{weekday!=='ALL'&&r[2]==='Ryanair'?' · Flug am '+WEEKDAYS[Number(weekday)]+' im '+months.find(m=>m.value===month)?.label+' bestätigt':''}</span>
+       {r[4]&&r[5]&&<span className="ghf-country">Angebotsfenster laut Partnerdaten: {formatDate(r[4])} – {formatDate(r[5])}. Flugtage bitte prüfen.</span>}
        <em>Strecke bei der Airline prüfen ↗</em>
       </a>
      })}
@@ -259,9 +272,9 @@ export default function FlugfinderClient({network}){
   </section>}
   <section className="ghf-footer">
    <h2>WICHTIG VOR DER BUCHUNG</h2>
-   <p>Beim Wochentagsfilter prüft der Flugfinder Ryanairs veröffentlichten Monatsflugplan. Eine veröffentlichte Flugzeit ist keine Buchungs- oder Preisgarantie. Für easyJet und die weiteren geplanten Airlines ist dieser Filter noch nicht verfügbar.</p>
+   <p>Beim Wochentagsfilter prüft der Flugfinder Ryanairs veröffentlichten Monatsflugplan. Eine veröffentlichte Flugzeit ist keine Buchungs- oder Preisgarantie. Für easyJet, Eurowings und Volotea ist diese genaue Prüfung noch nicht verfügbar.</p>
    <p>Die Karte zeigt Strecken, die in den offiziellen Netzübersichten der Airlines geführt werden – keine live geprüften Flugtage, Preise oder freie Sitzplätze. Saisonale Verbindungen sind möglicherweise nur für Teile des Jahres buchbar. easyJet stellt in der verwendeten Streckenübersicht keine durchgehenden Saisondaten bereit; dort verzichten wir bewusst auf die Kennzeichnung „ganzjährig“.</p>
-   <p>Die Daten stammen aus den Streckennetzen von <a href={airlineSource.Ryanair} target="_blank" rel="noopener noreferrer">Ryanair</a> und <a href={airlineSource.easyJet} target="_blank" rel="noopener noreferrer">easyJet</a>. Die Standorte wurden anhand der Flughafenkoordinaten von <a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a> abgeglichen. Der Datensatz kann sich zwischen Aktualisierungen ändern.</p>
+   <p>Die Hauptdaten stammen aus den Streckennetzen von <a href={airlineSource.Ryanair} target="_blank" rel="noopener noreferrer">Ryanair</a> und <a href={airlineSource.easyJet} target="_blank" rel="noopener noreferrer">easyJet</a>. Die zusätzlich erfassten Eurowings- und Volotea-Verbindungen stammen aus einer <a href="https://json.volotea.com/dist/stations/stations.json" target="_blank" rel="noopener noreferrer">öffentlich angezeigten Volotea-Partnerübersicht</a> (Stand: 09.12.2026), die Direktflüge und Angebotsfenster benennt. Insbesondere Eurowings ist nur teilweise abgedeckt. Die Angaben sind weder ein vollständiger Flugplan noch eine Garantie für buchbare Sitzplätze. Flughafenkoordinaten: <a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a>.</p>
    <h2>NOCH MEHR FÜR GROUNDHOPPER</h2><p>Als Nächstes sollen eine Umkreissuche und die Verknüpfung mit Spielterminen folgen. Bis dahin findest du weitere Reiseinformationen im <a href="/laender">Länderkompass</a> und Fußballtermine bei unseren <a href="/kalender">Spieltipps</a>.</p>
   </section>
  </main><Footer/>

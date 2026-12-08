@@ -7,7 +7,7 @@
       "to": "BCN",
       "airline": "Vueling",
       "sourceUrl": "https://www.vueling.com/en/flights-from-amsterdam-to-barcelona",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-08",
       "seasonal": null
     },
     {
@@ -15,7 +15,7 @@
       "to": "BCN",
       "airline": "Vueling",
       "sourceUrl": "https://www.vueling.com/en/flights-from-berlin-to-barcelona",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-08",
       "seasonal": null
     },
     {
@@ -23,7 +23,7 @@
       "to": "BCN",
       "airline": "Vueling",
       "sourceUrl": "https://www.vueling.com/en/flights-from-dusseldorf-to-barcelona",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-08",
       "seasonal": null
     },
     {
@@ -31,7 +31,7 @@
       "to": "BCN",
       "airline": "Vueling",
       "sourceUrl": "https://www.vueling.com/en-gb/flights-from-hamburg-to-barcelona",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-08",
       "seasonal": null
     },
     {
@@ -39,7 +39,7 @@
       "to": "BCN",
       "airline": "Vueling",
       "sourceUrl": "https://www.vueling.com/en-ch/flights-from-zurich-to-barcelona",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-08",
       "seasonal": null
     },
     {
@@ -47,7 +47,7 @@
       "to": "BCN",
       "airline": "Vueling",
       "sourceUrl": "https://www.vueling.com/en-gb//flights-from-vienna-to-barcelona",
-      "verifiedAt": "2026-12-09",
+      "verifiedAt": "2026-12-08",
       "seasonal": null
     }
   ]

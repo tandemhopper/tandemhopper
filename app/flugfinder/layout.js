@@ -1,8 +1,7 @@
 export const metadata={
- title:'Flugfinder für Groundhopper – Ryanair und easyJet',
- description:'Direktflug-Karte für Fußballreisen: Abflughäfen, Airlines und Fußballregionen vergleichen. Pilotversion, noch keine vollständige Streckendatenbank.',
+ title:'Flugfinder für Groundhopper – Direktflüge mit Ryanair und easyJet',
+ description:'828 Direktverbindungen ab 42 Flughäfen in Deutschland, Eindhoven, Belgien, Luxemburg, Österreich und der Schweiz auf einer interaktiven Groundhopping-Karte. Mit Airline-, Ziel- und Länderfiltern.',
  alternates:{canonical:'/flugfinder'},
- robots:{index:false,follow:false},
- openGraph:{title:'Flugfinder für Groundhopper | Tandemhopper',description:'Die Pilotversion des interaktiven Flugrouten-Finders für Fußballfans.',type:'website'}
+ openGraph:{title:'Flugfinder für Groundhopper | Tandemhopper',description:'Ryanair und easyJet: Direktflug-Streckennetze aus Deutschland und den Nachbarländern für die nächste Fußballreise erkunden.',type:'website',url:'/flugfinder'}
 };
 export default function FlugfinderLayout({children}){return children;}

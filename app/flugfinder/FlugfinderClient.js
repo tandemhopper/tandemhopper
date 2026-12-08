@@ -76,6 +76,7 @@ function NetworkMap({data,selected,mode,airline,country,query,onSelect}){
   for(const {code,kind,marker} of markers.current){
    const activeKind=mode==='outbound'?'origin':'destination';
    marker.setOpacity(kind===activeKind?1:.24);
+   marker.setZIndexOffset(kind===activeKind?500:0);
    const node=marker.getElement();
    if(node){
     node.classList.toggle('ghf-marker-selected',kind===activeKind&&code===selected);

@@ -3,15 +3,16 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 
-const RED='#b02a20',ORANGE='#f27c22';
+const RED='#b02a20',ORANGE='#f27c22',TEAL='#087f82';
 const COUNTRY_NAMES={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',BE:'Belgien',LU:'Luxemburg',NL:'Niederlande'};
 const priority=['DE','NL','BE','LU','AT','CH'];
 const intlNames=typeof Intl!=='undefined'&&Intl.DisplayNames?new Intl.DisplayNames(['de'],{type:'region'}):null;
 const countryName=code=>{if(!code)return 'Land nicht angegeben';try{return COUNTRY_NAMES[code]||intlNames?.of(code)||code}catch{return code}};
 const airlineSource={Ryanair:'https://www.ryanair.com/gb/en/flights',easyJet:'https://www.easyjet.com/en/routemap'};
-function NetworkMap({data,selected,airline,destination,query,onSelect}){
+function NetworkMap({data,selected,mode,airline,country,query,onSelect}){
  const el=useRef(null),mapRef=useRef(null),lines=useRef([]),markers=useRef([]),pick=useRef(onSelect);
  const [ready,setReady]=useState(false);
+ const destinationCodes=useMemo(()=>data?[...new Set(data.routes.map(r=>r[1]))].sort():[],[data]);
  pick.current=onSelect;
  useEffect(()=>{
   if(!data?.routes?.length)return;
@@ -29,13 +30,21 @@ function NetworkMap({data,selected,airline,destination,query,onSelect}){
     const line=L.polyline([[a[0],a[1]],[b[0],b[1]]],{renderer,color:'#b9b9b9',opacity:.12,weight:1.3,interactive:false}).addTo(map);
     lines.current.push({r,line});
    }
-   for(const code of data.origins){
-    const a=data.airports[code];if(!a)continue;
-    const marker=L.circleMarker([a[0],a[1]],{renderer,radius:5,color:'#fff',weight:1.5,fillColor:'#242424',fillOpacity:1}).addTo(map);
-    marker.bindTooltip(a[2]+' ('+code+')');
-    marker.on('click',()=>pick.current(code));
-    markers.current.push({code,marker});
-   }
+   // Abflughäfen sind bewusst schwarze Quadrate, Ziele türkisfarbene Kreise.
+   // Jeder Flughafen kann beide Rollen haben. Die aktive Ansicht steuert, welcher Markertyp klickbar ist.
+   const mk=(code,kind)=>{
+    const a=data.airports[code];if(!a)return;
+    const marker=L.marker([a[0],a[1]],{
+     icon:L.divIcon({className:kind==='origin'?'ghf-origin-icon':'ghf-dest-icon',html:'<span></span>',iconSize:[18,18],iconAnchor:[9,9]}),
+     keyboard:true,
+     zIndexOffset:kind==='origin'?200:50
+    }).addTo(map);
+    marker.bindTooltip((kind==='origin'?'Abflug: ':'Ziel: ')+a[2]+' ('+code+')');
+    marker.on('click',()=>pick.current(code,kind));
+    markers.current.push({code,kind,marker});
+   };
+   data.origins.forEach(code=>mk(code,'origin'));
+   destinationCodes.forEach(code=>mk(code,'destination'));
    map.fitBounds([[29,-18],[57,38]],{padding:[15,15]});
    setReady(true);setTimeout(()=>{if(!cancelled)map.invalidateSize()},200);
   };
@@ -51,20 +60,31 @@ function NetworkMap({data,selected,airline,destination,query,onSelect}){
   if(window.L)init();
   interval=setInterval(()=>{if(window.L){clearInterval(interval);init()}},250);
   return ()=>{cancelled=true;clearInterval(interval);script?.removeEventListener('load',init);mapRef.current?.remove();mapRef.current=null;lines.current=[];markers.current=[];setReady(false)};
- },[data]);
+ },[data,destinationCodes]);
  useEffect(()=>{
   if(!ready)return;
   const q=query.trim().toLocaleLowerCase('de');
   for(const {r,line} of lines.current){
-   const b=data.airports[r[1]],highlight=r[0]===selected&&(airline==='ALL'||r[2]===airline)&&
-    (destination==='ALL'||b?.[3]===destination)&&
-    (!q||r[1].toLowerCase().includes(q)||b?.[2].toLocaleLowerCase('de').includes(q));
-   line.setStyle({color:highlight?(r[2]==='Ryanair'?RED:ORANGE):'#b8b8b8',weight:highlight?3.5:1.2,opacity:highlight?.91:.11});
-   if(highlight)line.bringToFront();
+   const otherCode=mode==='outbound'?r[1]:r[0],other=data.airports[otherCode];
+   const highlighted=(mode==='outbound'?r[0]===selected:r[1]===selected)&&
+    (airline==='ALL'||r[2]===airline)&&
+    (country==='ALL'||other?.[3]===country)&&
+    (!q||otherCode.toLowerCase().includes(q)||other?.[2].toLocaleLowerCase('de').includes(q));
+   line.setStyle({color:highlighted?(r[2]==='Ryanair'?RED:ORANGE):'#b8b8b8',weight:highlighted?3.5:1.2,opacity:highlighted?.94:.08});
+   if(highlighted)line.bringToFront();
   }
-  for(const {code,marker} of markers.current)marker.setStyle({radius:code===selected?8:5,fillColor:code===selected?RED:'#252525'});
- },[ready,data,selected,airline,destination,query]);
- return <div ref={el} className="ghf-map" aria-label="Interaktive Landkarte mit Direktflugrouten. Abflughäfen sind anklickbar." role="region"/>;
+  for(const {code,kind,marker} of markers.current){
+   const activeKind=mode==='outbound'?'origin':'destination';
+   marker.setOpacity(kind===activeKind?1:.24);
+   const node=marker.getElement();
+   if(node){
+    node.classList.toggle('ghf-marker-selected',kind===activeKind&&code===selected);
+    node.classList.toggle('ghf-marker-passive',kind!==activeKind);
+    node.style.pointerEvents=kind===activeKind?'auto':'none';
+   }
+  }
+ },[ready,data,selected,mode,airline,country,query]);
+ return <div ref={el} className="ghf-map" aria-label="Interaktive Landkarte: schwarze Quadrate für Abflughäfen, türkise Kreise für Ziele. Je nach Suchrichtung sind Flughäfen anklickbar." role="region"/>;
 }
 export default function FlugfinderClient({network}){
  const data=network?.routes?.length?network:null;

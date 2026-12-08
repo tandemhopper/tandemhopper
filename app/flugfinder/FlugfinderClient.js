@@ -89,19 +89,46 @@ function NetworkMap({data,selected,mode,airline,country,query,onSelect}){
 export default function FlugfinderClient({network}){
  const data=network?.routes?.length?network:null;
  const origins=data?.origins||[];
- const [selected,setSelected]=useState('NUE'),[airline,setAirline]=useState('ALL'),[destination,setDestination]=useState('ALL'),[query,setQuery]=useState('');
- const routeCount=useMemo(()=>data?.routes?.reduce((acc,r)=>({...acc,[r[0]]:(acc[r[0]]||0)+1}),{})||{},[data]);
- const origin=origins.includes(selected)?selected:origins[0]||'';
+ const [mode,setMode]=useState('outbound');
+ const [selectedOrigin,setSelectedOrigin]=useState('NUE');
+ const [selectedTarget,setSelectedTarget]=useState('MAN');
+ const [airline,setAirline]=useState('ALL'),[country,setCountry]=useState('ALL'),[query,setQuery]=useState('');
+ const routeCount=useMemo(()=>{
+  const counts={};
+  if(data)for(const r of data.routes)counts[r[0]]=(counts[r[0]]||0)+1;
+  return counts;
+ },[data]);
+ const destinationCodes=useMemo(()=>data?[...new Set(data.routes.map(r=>r[1]))].filter(c=>data.airports[c]).sort((a,b)=>data.airports[a][2].localeCompare(data.airports[b][2],'de')):[],[data]);
+ const destinationCount=useMemo(()=>{
+  const counts={};
+  if(data)for(const r of data.routes)counts[r[1]]=(counts[r[1]]||0)+1;
+  return counts;
+ },[data]);
+ const origin=origins.includes(selectedOrigin)?selectedOrigin:origins[0]||'';
+ const target=destinationCodes.includes(selectedTarget)?selectedTarget:destinationCodes[0]||'';
+ const selected=mode==='outbound'?origin:target;
+ const swapMode=next=>{setMode(next);setCountry('ALL');setQuery('')};
+ const handleMapPick=(code,kind)=>{
+  if(mode==='outbound'&&kind==='origin')setSelectedOrigin(code);
+  if(mode==='inbound'&&kind==='destination')setSelectedTarget(code);
+ };
  const visible=useMemo(()=>{
   if(!data)return[];
   const q=query.trim().toLocaleLowerCase('de');
-  return data.routes.filter(r=>r[0]===origin&&(airline==='ALL'||r[2]===airline)&&
-   (destination==='ALL'||data.airports[r[1]]?.[3]===destination)&&
-   (!q||r[1].toLowerCase().includes(q)||data.airports[r[1]]?.[2].toLocaleLowerCase('de').includes(q)))
-   .sort((a,b)=>(data.airports[a[1]]?.[2]||a[1]).localeCompare(data.airports[b[1]]?.[2]||b[1],'de'));
- },[data,origin,airline,destination,query]);
- const countries=useMemo(()=>data?[...new Set(data.routes.map(r=>data.airports[r[1]]?.[3]).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'de')):[],[data]);
+  const otherIndex=mode==='outbound'?1:0;
+  return data.routes.filter(r=>(mode==='outbound'?r[0]===origin:r[1]===target)&&
+   (airline==='ALL'||r[2]===airline)&&
+   (country==='ALL'||data.airports[r[otherIndex]]?.[3]===country)&&
+   (!q||r[otherIndex].toLowerCase().includes(q)||data.airports[r[otherIndex]]?.[2].toLocaleLowerCase('de').includes(q)))
+   .sort((a,b)=>(data.airports[a[otherIndex]]?.[2]||a[otherIndex]).localeCompare(data.airports[b[otherIndex]]?.[2]||b[otherIndex],'de'));
+ },[data,mode,origin,target,airline,country,query]);
+ const countries=useMemo(()=>data?[...new Set(data.routes.map(r=>data.airports[r[mode==='outbound'?1:0]]?.[3]).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'de')):[],[data,mode]);
  const groups=useMemo(()=>priority.map(code=>({code,list:origins.filter(i=>data?.airports[i]?.[3]===code)})),[data,origins]);
+ const targetGroups=useMemo(()=>{
+  if(!data)return[];
+  const cs=[...new Set(destinationCodes.map(code=>data.airports[code][3]))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'de'));
+  return cs.map(code=>({code,list:destinationCodes.filter(i=>data.airports[i][3]===code)}));
+ },[data,destinationCodes]);
  const date=data?.generatedAt?new Date(data.generatedAt).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
  return <><Header/><main className="ghf">
   <header className="ghf-hero"><div className="ghf-eyebrow">TANDEMHOPPER / GROUNDHOPPING-TOOL</div>

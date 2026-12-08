@@ -26,11 +26,11 @@ export const metadata={
 
 const offers = [
   { title: 'Spieltipps', text: 'Ausgewählte Derbys, besondere Stadien und interessante Fanszenen – mit Terminen und Gründen für einen Besuch.', href: '/kalender', link: 'Spieltipps ansehen' },
-  { title: 'Länderkompass', text: 'Spielpläne, Ticketkauf, Fanszenen und Reisetipps für Länderpunktsammler. Hongkong und Macau sind unsere ersten Modellversuche.', href: '/laender', link: 'Länder entdecken' },
+  { title: 'Länderkompass', status: 'Im Aufbau', text: 'Spielpläne, Ticketkauf, Fanszenen und Reisetipps für Länderpunktsammler. Hongkong und Macau sind unsere ersten Modellversuche.', href: '/laender', link: 'Länder entdecken' },
   { title: 'Kurzmeldungen', text: 'Terminierungen, Gästefanverbote, Stadionwechsel und andere für Hopper relevante Neuigkeiten.', href: '/geschichten?filter=fankultur', link: 'Meldungen lesen' },
   { title: 'WhatsApp-Kanal', text: 'Die nützlichsten Meldungen und Spieltipps regelmäßig direkt aufs Handy.', href: 'https://whatsapp.com/channel/0029Vb8tvGq29756PquCbC1F', link: 'Kanal abonnieren' },
-  { title: 'Flugfinder', text: 'Flugverbindungen und Ideen für die nächste Fußballreise.', href: '/flugfinder', link: 'Flugfinder öffnen' },
-  { title: 'Spielberichte', text: 'Eigene Eindrücke und recherchierte Hintergründe, auch aus wenig beachteten Ligen, Regionen und Wettbewerben.', href: '/geschichten?filter=spielbericht', link: 'Berichte lesen' },
+  { title: 'Flugfinder', status: 'Im Aufbau', text: 'Flugverbindungen und Ideen für die nächste Fußballreise.', href: '/flugfinder', link: 'Flugfinder öffnen' },
+  { title: 'Spielberichte', text: 'Eigene Eindrücke und Hintergründe mit journalistischem Anspruch, auch aus wenig beachteten Ligen, Regionen und Wettbewerben.', href: '/geschichten?filter=spielbericht', link: 'Berichte lesen' },
 ]
 
 export default function About(){
@@ -40,8 +40,8 @@ export default function About(){
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>ÜBER TANDEMHOPPER</p>
-          <h1>GEHT’S RAUS,<br/>SCHAUT’S FUSSBALL.</h1>
-          <p className={styles.heroIntro}>Wir sind selbst Groundhopper und bauen in unserer Freizeit ein Informationsportal für andere Hopper auf. Unser Ziel: die Spielsuche und Reiseplanung erleichtern und Wissen aus der Szene teilen. Wir sind keine Profis, möchten aber bei unseren Recherchen auch journalistischen Ansprüchen gerecht werden.</p>
+          <h1>VON GROUNDHOPPERN.<br/>FÜR GROUNDHOPPER.</h1>
+          <p className={styles.heroIntro}>Wir möchten ein Portal aufbauen, das Fußballreisen einfacher macht, relevantes Wissen bündelt und Groundhopper miteinander vernetzt. Wir sind keine Profis, sondern betreiben Tandemhopper in unserer Freizeit. Ein privates Projekt, das mit euren Erfahrungen und eurem Feedback wächst.</p>
         </div>
         <div className={styles.heroImage}>
           <img src="/assets/grounds-oldschool.jpg" alt="Zuschauer an einem alten Fußballplatz"/>
@@ -52,7 +52,7 @@ export default function About(){
         <h2>WAS DU HIER FINDEST</h2>
         <div className={styles.formatGrid}>
           {offers.map(offer => <article className={styles.formatCard} key={offer.title}>
-            <h3>{offer.title}</h3>
+            <h3>{offer.title}{offer.status && <span className={styles.eyebrow} style={{margin: 0, fontSize: 12, whiteSpace: 'nowrap'}}> · {offer.status}</span>}</h3>
             <p>{offer.text}</p>
             {offer.href.startsWith('https://')
               ? <a href={offer.href} target="_blank" rel="noreferrer">{offer.link} →</a>
@@ -84,7 +84,7 @@ export default function About(){
           </div>
           <div className={styles.feedback}>
             <h2>EUER FEEDBACK</h2>
-            <p>Was hilft euch? Was fehlt? Wir freuen uns über Tipps, Korrekturen und ehrliche Kritik. Gerade bei einem privaten Projekt ist euer Wissen wichtig.</p>
+            <p>Kennt ihr spannende Derbys, bestimmte Länder oder Fanszenen besonders gut? Habt ihr Tipps zu Tickets, Spielplänen oder der Reiseplanung? Teilt eure Erfahrungen gerne mit uns. Auch Korrekturen, Ideen und ehrliche Kritik sind willkommen.</p>
           </div>
         </div>
         <div className={styles.contact}>

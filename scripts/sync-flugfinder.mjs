@@ -61,12 +61,12 @@ const needed=new Set(targets);
 const routes=[];
 const seen=new Set();
 const validatedAdditional=[];
-const add=(from,to,airline,seasonal)=>{
+const add=(from,to,airline,seasonal,startDate=null,endDate=null)=>{
  if(!targets.has(from)||!to||from===to||!byCode.has(from)&&!ryAir.has(from)&&!ejAir.has(from))return;
  const key=[from,to,airline].join(':');
  if(seen.has(key))return;
  seen.add(key);
- routes.push([from,to,airline,seasonal]);
+ routes.push([from,to,airline,seasonal,startDate,endDate]);
  needed.add(to);
 };
 for(const r of ryanairRoutes)if(!r.connectingAirport&&['FR','RK'].includes(r.carrierCode)&&r.operator==='RYANAIR')add(r.airportFrom,r.airportTo,'Ryanair',r.seasonalRoute===true?1:0);
@@ -90,6 +90,22 @@ for(const row of extra.routes){
  add(from,to,airline,seasonal===true?1:null);
  validatedAdditional.push({from,to,airline,sourceUrl,verifiedAt,seasonal});
 }
+// Read the audited Volotea-distributed direct-market snapshot. Eurowings coverage
+// is explicitly partial; neither carrier's day-by-day flights are verified here.
+const partnerSnapshotPath='data/flugfinder-partner-routes.json.gz.b64';
+const partner=JSON.parse(gunzipSync(Buffer.from((await fs.readFile(partnerSnapshotPath,'utf8')).trim(),'base64')).toString('utf8'));
+if(!/^20\\d\\d-\\d\\d-\\d\\d$/.test(partner.verifiedAt||'')||!Array.isArray(partner.routes))throw Error('Invalid partner routes snapshot');
+const partnerSources={url:partner.source,verifiedAt:partner.verifiedAt,description:partner.sourceDescription};
+for(const entry of partner.routes){
+ const [from,to,airline,startDate,endDate]=entry;
+ if(!['Volotea','Eurowings'].includes(airline)||!/^[A-Z]{3}$/.test(from||'')||!/^[A-Z]{3}$/.test(to||''))
+   throw Error('Malformed partner market');
+ if(!/^20\\d\\d-\\d\\d-\\d\\d$/.test(startDate||'')||!/^20\\d\\d-\\d\\d-\\d\\d$/.test(endDate||'')||startDate>endDate)
+   throw Error('Invalid partner market dates '+from+'-'+to);
+ if(!targets.has(from))throw Error('Invalid partner market origin '+from);
+ if(endDate<new Date().toISOString().slice(0,10))continue;
+ add(from,to,airline,null,startDate,endDate);
+}
 const airports={};
 for(const code of Array.from(needed).sort()){
  const oa=byCode.get(code),ra=ryAir.get(code),ea=ejAir.get(code);
@@ -111,7 +127,7 @@ const snapshot={
  schemaVersion:1,
  generatedAt:new Date().toISOString(),
  coverage:'Official network listings; not confirmation of bookability on a specific date',
- sources, stats, origins, airports, routes:cleaned, additionalSources:validatedAdditional
+ sources, stats, origins, airports, routes:cleaned, additionalSources:validatedAdditional, partnerSources
 };
 if(cleaned.length<500||counts.Ryanair<300||counts.easyJet<200||stats.missingCoordinates>30)throw Error('Bad output: '+JSON.stringify(stats));
 try{

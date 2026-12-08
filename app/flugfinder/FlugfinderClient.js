@@ -3,15 +3,16 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 
-const RED='#b02a20',ORANGE='#f27c22';
+const RED='#b02a20',ORANGE='#f27c22',TEAL='#087f82';
 const COUNTRY_NAMES={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',BE:'Belgien',LU:'Luxemburg',NL:'Niederlande'};
 const priority=['DE','NL','BE','LU','AT','CH'];
 const intlNames=typeof Intl!=='undefined'&&Intl.DisplayNames?new Intl.DisplayNames(['de'],{type:'region'}):null;
 const countryName=code=>{if(!code)return 'Land nicht angegeben';try{return COUNTRY_NAMES[code]||intlNames?.of(code)||code}catch{return code}};
 const airlineSource={Ryanair:'https://www.ryanair.com/gb/en/flights',easyJet:'https://www.easyjet.com/en/routemap'};
-function NetworkMap({data,selected,airline,destination,query,onSelect}){
+function NetworkMap({data,selected,mode,airline,country,query,onSelect}){
  const el=useRef(null),mapRef=useRef(null),lines=useRef([]),markers=useRef([]),pick=useRef(onSelect);
  const [ready,setReady]=useState(false);
+ const destinationCodes=useMemo(()=>data?[...new Set(data.routes.map(r=>r[1]))].sort():[],[data]);
  pick.current=onSelect;
  useEffect(()=>{
   if(!data?.routes?.length)return;
@@ -29,13 +30,21 @@ function NetworkMap({data,selected,airline,destination,query,onSelect}){
     const line=L.polyline([[a[0],a[1]],[b[0],b[1]]],{renderer,color:'#b9b9b9',opacity:.12,weight:1.3,interactive:false}).addTo(map);
     lines.current.push({r,line});
    }
-   for(const code of data.origins){
-    const a=data.airports[code];if(!a)continue;
-    const marker=L.circleMarker([a[0],a[1]],{renderer,radius:5,color:'#fff',weight:1.5,fillColor:'#242424',fillOpacity:1}).addTo(map);
-    marker.bindTooltip(a[2]+' ('+code+')');
-    marker.on('click',()=>pick.current(code));
-    markers.current.push({code,marker});
-   }
+   // Abflughäfen sind bewusst schwarze Quadrate, Ziele türkisfarbene Kreise.
+   // Jeder Flughafen kann beide Rollen haben. Die aktive Ansicht steuert, welcher Markertyp klickbar ist.
+   const mk=(code,kind)=>{
+    const a=data.airports[code];if(!a)return;
+    const marker=L.marker([a[0],a[1]],{
+     icon:L.divIcon({className:kind==='origin'?'ghf-origin-icon':'ghf-dest-icon',html:'<span></span>',iconSize:[18,18],iconAnchor:[9,9]}),
+     keyboard:true,
+     zIndexOffset:kind==='origin'?200:50
+    }).addTo(map);
+    marker.bindTooltip((kind==='origin'?'Abflug: ':'Ziel: ')+a[2]+' ('+code+')');
+    marker.on('click',()=>pick.current(code,kind));
+    markers.current.push({code,kind,marker});
+   };
+   data.origins.forEach(code=>mk(code,'origin'));
+   destinationCodes.forEach(code=>mk(code,'destination'));
    map.fitBounds([[29,-18],[57,38]],{padding:[15,15]});
    setReady(true);setTimeout(()=>{if(!cancelled)map.invalidateSize()},200);
   };
@@ -51,37 +60,76 @@ function NetworkMap({data,selected,airline,destination,query,onSelect}){
   if(window.L)init();
   interval=setInterval(()=>{if(window.L){clearInterval(interval);init()}},250);
   return ()=>{cancelled=true;clearInterval(interval);script?.removeEventListener('load',init);mapRef.current?.remove();mapRef.current=null;lines.current=[];markers.current=[];setReady(false)};
- },[data]);
+ },[data,destinationCodes]);
  useEffect(()=>{
   if(!ready)return;
   const q=query.trim().toLocaleLowerCase('de');
   for(const {r,line} of lines.current){
-   const b=data.airports[r[1]],highlight=r[0]===selected&&(airline==='ALL'||r[2]===airline)&&
-    (destination==='ALL'||b?.[3]===destination)&&
-    (!q||r[1].toLowerCase().includes(q)||b?.[2].toLocaleLowerCase('de').includes(q));
-   line.setStyle({color:highlight?(r[2]==='Ryanair'?RED:ORANGE):'#b8b8b8',weight:highlight?3.5:1.2,opacity:highlight?.91:.11});
-   if(highlight)line.bringToFront();
+   const otherCode=mode==='outbound'?r[1]:r[0],other=data.airports[otherCode];
+   const highlighted=(mode==='outbound'?r[0]===selected:r[1]===selected)&&
+    (airline==='ALL'||r[2]===airline)&&
+    (country==='ALL'||other?.[3]===country)&&
+    (!q||otherCode.toLowerCase().includes(q)||other?.[2].toLocaleLowerCase('de').includes(q));
+   line.setStyle({color:highlighted?(r[2]==='Ryanair'?RED:ORANGE):'#b8b8b8',weight:highlighted?3.5:1.2,opacity:highlighted?.94:.08});
+   if(highlighted)line.bringToFront();
   }
-  for(const {code,marker} of markers.current)marker.setStyle({radius:code===selected?8:5,fillColor:code===selected?RED:'#252525'});
- },[ready,data,selected,airline,destination,query]);
- return <div ref={el} className="ghf-map" aria-label="Interaktive Landkarte mit Direktflugrouten. Abflughäfen sind anklickbar." role="region"/>;
+  for(const {code,kind,marker} of markers.current){
+   const activeKind=mode==='outbound'?'origin':'destination';
+   marker.setOpacity(kind===activeKind?1:.24);
+   marker.setZIndexOffset(kind===activeKind?500:0);
+   const node=marker.getElement();
+   if(node){
+    node.classList.toggle('ghf-marker-selected',kind===activeKind&&code===selected);
+    node.classList.toggle('ghf-marker-passive',kind!==activeKind);
+    node.style.pointerEvents=kind===activeKind?'auto':'none';
+   }
+  }
+ },[ready,data,selected,mode,airline,country,query]);
+ return <div ref={el} className="ghf-map" aria-label="Interaktive Landkarte: schwarze Quadrate für Abflughäfen, türkise Kreise für Ziele. Je nach Suchrichtung sind Flughäfen anklickbar." role="region"/>;
 }
 export default function FlugfinderClient({network}){
  const data=network?.routes?.length?network:null;
  const origins=data?.origins||[];
- const [selected,setSelected]=useState('NUE'),[airline,setAirline]=useState('ALL'),[destination,setDestination]=useState('ALL'),[query,setQuery]=useState('');
- const routeCount=useMemo(()=>data?.routes?.reduce((acc,r)=>({...acc,[r[0]]:(acc[r[0]]||0)+1}),{})||{},[data]);
- const origin=origins.includes(selected)?selected:origins[0]||'';
+ const [mode,setMode]=useState('outbound');
+ const [selectedOrigin,setSelectedOrigin]=useState('NUE');
+ const [selectedTarget,setSelectedTarget]=useState('MAN');
+ const [airline,setAirline]=useState('ALL'),[country,setCountry]=useState('ALL'),[query,setQuery]=useState('');
+ const routeCount=useMemo(()=>{
+  const counts={};
+  if(data)for(const r of data.routes)counts[r[0]]=(counts[r[0]]||0)+1;
+  return counts;
+ },[data]);
+ const destinationCodes=useMemo(()=>data?[...new Set(data.routes.map(r=>r[1]))].filter(c=>data.airports[c]).sort((a,b)=>data.airports[a][2].localeCompare(data.airports[b][2],'de')):[],[data]);
+ const destinationCount=useMemo(()=>{
+  const counts={};
+  if(data)for(const r of data.routes)counts[r[1]]=(counts[r[1]]||0)+1;
+  return counts;
+ },[data]);
+ const origin=origins.includes(selectedOrigin)?selectedOrigin:origins[0]||'';
+ const target=destinationCodes.includes(selectedTarget)?selectedTarget:destinationCodes[0]||'';
+ const selected=mode==='outbound'?origin:target;
+ const swapMode=next=>{setMode(next);setCountry('ALL');setQuery('')};
+ const handleMapPick=(code,kind)=>{
+  if(mode==='outbound'&&kind==='origin')setSelectedOrigin(code);
+  if(mode==='inbound'&&kind==='destination')setSelectedTarget(code);
+ };
  const visible=useMemo(()=>{
   if(!data)return[];
   const q=query.trim().toLocaleLowerCase('de');
-  return data.routes.filter(r=>r[0]===origin&&(airline==='ALL'||r[2]===airline)&&
-   (destination==='ALL'||data.airports[r[1]]?.[3]===destination)&&
-   (!q||r[1].toLowerCase().includes(q)||data.airports[r[1]]?.[2].toLocaleLowerCase('de').includes(q)))
-   .sort((a,b)=>(data.airports[a[1]]?.[2]||a[1]).localeCompare(data.airports[b[1]]?.[2]||b[1],'de'));
- },[data,origin,airline,destination,query]);
- const countries=useMemo(()=>data?[...new Set(data.routes.map(r=>data.airports[r[1]]?.[3]).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'de')):[],[data]);
+  const otherIndex=mode==='outbound'?1:0;
+  return data.routes.filter(r=>(mode==='outbound'?r[0]===origin:r[1]===target)&&
+   (airline==='ALL'||r[2]===airline)&&
+   (country==='ALL'||data.airports[r[otherIndex]]?.[3]===country)&&
+   (!q||r[otherIndex].toLowerCase().includes(q)||data.airports[r[otherIndex]]?.[2].toLocaleLowerCase('de').includes(q)))
+   .sort((a,b)=>(data.airports[a[otherIndex]]?.[2]||a[otherIndex]).localeCompare(data.airports[b[otherIndex]]?.[2]||b[otherIndex],'de'));
+ },[data,mode,origin,target,airline,country,query]);
+ const countries=useMemo(()=>data?[...new Set(data.routes.map(r=>data.airports[r[mode==='outbound'?1:0]]?.[3]).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'de')):[],[data,mode]);
  const groups=useMemo(()=>priority.map(code=>({code,list:origins.filter(i=>data?.airports[i]?.[3]===code)})),[data,origins]);
+ const targetGroups=useMemo(()=>{
+  if(!data)return[];
+  const cs=[...new Set(destinationCodes.map(code=>data.airports[code][3]))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'de'));
+  return cs.map(code=>({code,list:destinationCodes.filter(i=>data.airports[i][3]===code)}));
+ },[data,destinationCodes]);
  const date=data?.generatedAt?new Date(data.generatedAt).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
  return <><Header/><main className="ghf">
   <header className="ghf-hero"><div className="ghf-eyebrow">TANDEMHOPPER / GROUNDHOPPING-TOOL</div>
@@ -89,33 +137,49 @@ export default function FlugfinderClient({network}){
    <p>Wohin geht der nächste Fußballtrip? Hier findest du die aktuell in den Streckennetzen von Ryanair und easyJet geführten Direktverbindungen ab Deutschland, Eindhoven, Brüssel, Charleroi, Luxemburg, Österreich und der Schweiz.</p>
    <div className="ghf-meta">{data?<><b>{data.routes.length.toLocaleString('de-DE')} Strecken</b><span>·</span><b>{origins.length} Abflughäfen</b><span>·</span>Datensnapshot vom {date}</>:'Die Streckendaten konnten nicht geladen werden.'}</div>
   </header>
-  <div className="ghf-explainer"><b>SO FUNKTIONIERT'S:</b> Abflughafen auswählen oder auf einen Flughafenpunkt auf der Karte klicken. Die passenden Linien leuchten rot für Ryanair und orange für easyJet auf. Alle anderen Verbindungen treten in den Hintergrund.</div>
+  <div className="ghf-explainer"><b>SO FUNKTIONIERT'S:</b> Suche entweder nach allen Zielen ab deinem Abflughafen – oder wähle ein Ziel und entdecke, von welchen Flughäfen aus Deutschland und den Nachbarländern du direkt dorthin fliegen kannst. Ein Klick auf die entsprechenden Marker öffnet die Strecken.</div>
   {!data?<div className="ghf-error">Die Flugroutendaten stehen gerade nicht zur Verfügung. Bitte versuche es erneut.</div>:
   <section className="ghf-workspace" aria-label="Interaktiver Flugfinder">
    <div className="ghf-mapcol"><div className="ghf-maphead"><b>STRECKENKARTE</b><span>Direktflüge · nicht tatsächlicher Flugweg</span></div>
-    <NetworkMap data={data} selected={origin} airline={airline} destination={destination} query={query} onSelect={setSelected}/>
-    <div className="ghf-legend"><span><i style={{background:RED}}/> Ryanair</span><span><i style={{background:ORANGE}}/> easyJet</span><small>Karte: © OpenStreetMap-Mitwirkende · Flughafenpositionen: OurAirports</small></div>
+    <NetworkMap data={data} selected={selected} mode={mode} airline={airline} country={country} query={query} onSelect={handleMapPick}/>
+    <div className="ghf-legend">
+     <span><i className="ghf-legend-origin"/> Abflughafen</span><span><i className="ghf-legend-target"/> Zielflughafen</span>
+     <span><i className="ghf-legend-line" style={{background:RED}}/> Ryanair</span><span><i className="ghf-legend-line" style={{background:ORANGE}}/> easyJet</span>
+     <small>Karte: © OpenStreetMap-Mitwirkende · Flughafenpositionen: OurAirports</small>
+    </div>
    </div>
    <div className="ghf-panel"><h2>FLÜGE FINDEN</h2>
-    <label htmlFor="gh-origin">Abflughafen</label>
-    <select id="gh-origin" value={origin} onChange={e=>setSelected(e.target.value)}>
-     {groups.map(g=><optgroup key={g.code} label={countryName(g.code)}>{g.list.map(code=><option key={code} value={code}>{data.airports[code][2]} ({code}) · {routeCount[code]||0}</option>)}</optgroup>)}
-    </select>
+    <div className="ghf-mode-toggle" role="group" aria-label="Suchrichtung auswählen">
+     <button type="button" className={mode==='outbound'?'ghf-mode-active':''} aria-pressed={mode==='outbound'} onClick={()=>swapMode('outbound')}>↗ Abflug suchen</button>
+     <button type="button" className={mode==='inbound'?'ghf-mode-active':''} aria-pressed={mode==='inbound'} onClick={()=>swapMode('inbound')}>↙ Ziel suchen</button>
+    </div>
+    {mode==='outbound'?<>
+     <label htmlFor="gh-origin">Von welchem Flughafen möchtest du starten?</label>
+     <select id="gh-origin" value={origin} onChange={e=>setSelectedOrigin(e.target.value)}>
+      {groups.map(g=><optgroup key={g.code} label={countryName(g.code)}>{g.list.map(code=><option key={code} value={code}>{data.airports[code][2]} ({code}) · {routeCount[code]||0}</option>)}</optgroup>)}
+     </select>
+    </>:<>
+     <label htmlFor="gh-target">Wohin möchtest du fliegen?</label>
+     <select id="gh-target" value={target} onChange={e=>setSelectedTarget(e.target.value)}>
+      {targetGroups.map(g=><optgroup key={g.code} label={countryName(g.code)}>{g.list.map(code=><option key={code} value={code}>{data.airports[code][2]} ({code}) · {destinationCount[code]||0}</option>)}</optgroup>)}
+     </select>
+     <p className="ghf-hint">Türkise Kreise auf der Karte sind Zielflughäfen. Klicke einen an, um mögliche Abflughäfen zu entdecken.</p>
+    </>}
     <label htmlFor="gh-airline">Airline</label>
     <select id="gh-airline" value={airline} onChange={e=>setAirline(e.target.value)}><option value="ALL">Ryanair und easyJet</option><option value="Ryanair">Ryanair</option><option value="easyJet">easyJet</option></select>
-    <label htmlFor="gh-country">Zielland</label>
-    <select id="gh-country" value={destination} onChange={e=>setDestination(e.target.value)}><option value="ALL">Alle Länder</option>{countries.map(code=><option key={code} value={code}>{countryName(code)}</option>)}</select>
-    <label htmlFor="gh-query">Zielort oder Flughafen-Code</label>
-    <input id="gh-query" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="z. B. Manchester, Bari, RBA"/>
-    <div className="ghf-count"><strong>{visible.length} {visible.length===1?'Verbindung':'Verbindungen'}</strong><span>ab {data.airports[origin]?.[2]}</span></div>
+    <label htmlFor="gh-country">{mode==='outbound'?'Zielland':'Abflugland'}</label>
+    <select id="gh-country" value={country} onChange={e=>setCountry(e.target.value)}><option value="ALL">Alle Länder</option>{countries.map(code=><option key={code} value={code}>{countryName(code)}</option>)}</select>
+    <label htmlFor="gh-query">{mode==='outbound'?'Zielort oder Flughafen-Code':'Abflugort oder Flughafen-Code'}</label>
+    <input id="gh-query" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={mode==='outbound'?'z. B. Manchester, Bari, RBA':'z. B. Düsseldorf, Berlin, EIN'}/>
+    <div className="ghf-count"><strong>{visible.length} {visible.length===1?'Verbindung':'Verbindungen'}</strong><span>{mode==='outbound'?'ab ':'nach '}{data.airports[selected]?.[2]}</span></div>
     <div className="ghf-list">
      {visible.map((r,i)=>{
-      const to=data.airports[r[1]];
+      const otherCode=mode==='outbound'?r[1]:r[0],other=data.airports[otherCode];
       const url=r[2]==='Ryanair'?airlineSource.Ryanair:airlineSource.easyJet+'?rmo='+r[0];
       return <a className="ghf-card" href={url} target="_blank" rel="noopener noreferrer" key={r.join('-')+'-'+i}>
        <span className="ghf-airline" style={{color:r[2]==='Ryanair'?RED:ORANGE}}>{r[2]}</span>
-       <strong>{to?.[2]||r[1]} <small>{r[1]}</small></strong>
-       <span className="ghf-country">{countryName(to?.[3])}{r[2]==='Ryanair'&&r[3]===1?' · Saisonal gemeldet':''}</span>
+       <strong>{other?.[2]||otherCode} <small>{otherCode}</small></strong>
+       <span className="ghf-country">{countryName(other?.[3])}{r[2]==='Ryanair'&&r[3]===1?' · Saisonal gemeldet':''}</span>
        <em>Strecke bei der Airline prüfen ↗</em>
       </a>
      })}
@@ -130,5 +194,5 @@ export default function FlugfinderClient({network}){
    <h2>NOCH MEHR FÜR GROUNDHOPPER</h2><p>Als Nächstes sollen eine Umkreissuche und die Verknüpfung mit Spielterminen folgen. Bis dahin findest du weitere Reiseinformationen im <a href="/laender">Länderkompass</a> und Fußballtermine bei unseren <a href="/kalender">Spieltipps</a>.</p>
   </section>
  </main><Footer/>
- <style>{` .ghf{background:#fbfaf7;color:#191919;min-height:75vh}.ghf-hero{max-width:1450px;padding:70px 28px 48px;margin:auto}.ghf-eyebrow{font:800 13px Inter,Arial,sans-serif;letter-spacing:.11em;color:#b02a20}.ghf-hero h1{font:900 clamp(59px,7vw,118px)/.87 'Barlow Condensed',Impact,sans-serif;margin:26px 0}.ghf-hero h1 span{color:#b02a20}.ghf-hero>p{max-width:930px;font:500 clamp(18px,2vw,24px)/1.5 Inter,Arial,sans-serif}.ghf-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font:500 13px Inter,Arial,sans-serif;color:#666;margin-top:30px}.ghf-meta b{color:#222}.ghf-explainer{background:#efece5;padding:20px max(3vw,20px);font:500 14px/1.6 Inter,Arial,sans-serif}.ghf-explainer b{color:#b02a20}.ghf-error{padding:80px;text-align:center}.ghf-workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(335px,.85fr);max-width:1550px;margin:auto;padding:36px 22px 65px;gap:0}.ghf-mapcol,.ghf-panel{background:white;border:1px solid #d5d5d5;min-width:0}.ghf-panel{border-left:0;padding:24px}.ghf-maphead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px;font:800 13px Inter,Arial,sans-serif}.ghf-maphead span{font:500 12px Inter,Arial,sans-serif;color:#858585}.ghf-map{height:670px;background:#e6e9e9}.ghf-legend{display:flex;flex-wrap:wrap;gap:16px;padding:14px;font:700 12px Inter,Arial,sans-serif}.ghf-legend span{display:flex;gap:6px;align-items:center}.ghf-legend i{width:24px;height:3px;display:inline-block}.ghf-legend small{font:400 11px/1.5 Inter,Arial,sans-serif;color:#888}.ghf-panel h2,.ghf-footer h2{font:900 37px/1.1 'Barlow Condensed',Impact,sans-serif;margin:0 0 16px}.ghf-panel label{display:block;font:800 12px Inter,Arial,sans-serif;margin:15px 0 7px}.ghf-panel select,.ghf-panel input{padding:12px;width:100%;border:1px solid #c9c9c9;border-radius:0;background:#fff;color:#161616;font:500 14px Inter,Arial,sans-serif;min-height:45px}.ghf-count{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:2px solid #222;margin-top:24px;padding-top:15px}.ghf-count strong{font:900 23px 'Barlow Condensed',Impact,sans-serif}.ghf-count span{font:500 12px Inter,Arial,sans-serif;color:#666}.ghf-list{overflow-y:auto;max-height:420px;scrollbar-color:#bbb transparent}.ghf-card{display:block;border-bottom:1px solid #e2e2e2;padding:15px 3px;text-decoration:none;color:inherit}.ghf-card:hover{background:#fbf6f1}.ghf-airline{font:800 11px Inter,Arial,sans-serif}.ghf-card strong{display:block;font:800 26px 'Barlow Condensed',Impact,sans-serif;margin:4px 0}.ghf-card strong small{font:600 11px Inter,Arial,sans-serif;color:#888}.ghf-country{display:block;color:#777;font:500 12px Inter,Arial,sans-serif}.ghf-card em{display:block;font:700 11px Inter,Arial,sans-serif;color:#b02a20;font-style:normal;margin-top:8px}.ghf-empty{font:400 14px/1.6 Inter,Arial,sans-serif;color:#666;padding:15px 2px}.ghf-footer{max-width:950px;margin:auto;padding:25px 24px 95px}.ghf-footer h2{margin-top:30px}.ghf-footer p{font:400 17px/1.75 Inter,Arial,sans-serif}.ghf-footer a{color:#b02a20;font-weight:700}@media(max-width:980px){.ghf-workspace{grid-template-columns:1fr}.ghf-panel{border-left:1px solid #ddd;border-top:0}.ghf-map{height:490px}}@media(max-width:600px){.ghf-hero{padding:48px 18px 30px}.ghf-hero h1{font-size:58px}.ghf-workspace{padding:18px 12px 40px}.ghf-map{height:360px}.ghf-maphead{align-items:flex-start;flex-direction:column}.ghf-panel{padding:18px}.ghf-list{max-height:450px}} `}</style></>;
+ <style>{` .ghf{background:#fbfaf7;color:#191919;min-height:75vh}.ghf-hero{max-width:1450px;padding:70px 28px 48px;margin:auto}.ghf-eyebrow{font:800 13px Inter,Arial,sans-serif;letter-spacing:.11em;color:#b02a20}.ghf-hero h1{font:900 clamp(59px,7vw,118px)/.87 'Barlow Condensed',Impact,sans-serif;margin:26px 0}.ghf-hero h1 span{color:#b02a20}.ghf-hero>p{max-width:930px;font:500 clamp(18px,2vw,24px)/1.5 Inter,Arial,sans-serif}.ghf-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font:500 13px Inter,Arial,sans-serif;color:#666;margin-top:30px}.ghf-meta b{color:#222}.ghf-explainer{background:#efece5;padding:20px max(3vw,20px);font:500 14px/1.6 Inter,Arial,sans-serif}.ghf-explainer b{color:#b02a20}.ghf-error{padding:80px;text-align:center}.ghf-workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(335px,.85fr);max-width:1550px;margin:auto;padding:36px 22px 65px;gap:0}.ghf-mapcol,.ghf-panel{background:white;border:1px solid #d5d5d5;min-width:0}.ghf-panel{border-left:0;padding:24px}.ghf-maphead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px;font:800 13px Inter,Arial,sans-serif}.ghf-maphead span{font:500 12px Inter,Arial,sans-serif;color:#858585}.ghf-map{height:670px;background:#e6e9e9}.ghf-legend{display:flex;flex-wrap:wrap;gap:16px;padding:14px;font:700 12px Inter,Arial,sans-serif}.ghf-legend span{display:flex;gap:6px;align-items:center}.ghf-legend i{width:24px;height:3px;display:inline-block}.ghf-legend small{font:400 11px/1.5 Inter,Arial,sans-serif;color:#888}.ghf-panel h2,.ghf-footer h2{font:900 37px/1.1 'Barlow Condensed',Impact,sans-serif;margin:0 0 16px}.ghf-panel label{display:block;font:800 12px Inter,Arial,sans-serif;margin:15px 0 7px}.ghf-panel select,.ghf-panel input{padding:12px;width:100%;border:1px solid #c9c9c9;border-radius:0;background:#fff;color:#161616;font:500 14px Inter,Arial,sans-serif;min-height:45px}.ghf-count{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:2px solid #222;margin-top:24px;padding-top:15px}.ghf-count strong{font:900 23px 'Barlow Condensed',Impact,sans-serif}.ghf-count span{font:500 12px Inter,Arial,sans-serif;color:#666}.ghf-list{overflow-y:auto;max-height:420px;scrollbar-color:#bbb transparent}.ghf-card{display:block;border-bottom:1px solid #e2e2e2;padding:15px 3px;text-decoration:none;color:inherit}.ghf-card:hover{background:#fbf6f1}.ghf-airline{font:800 11px Inter,Arial,sans-serif}.ghf-card strong{display:block;font:800 26px 'Barlow Condensed',Impact,sans-serif;margin:4px 0}.ghf-card strong small{font:600 11px Inter,Arial,sans-serif;color:#888}.ghf-country{display:block;color:#777;font:500 12px Inter,Arial,sans-serif}.ghf-card em{display:block;font:700 11px Inter,Arial,sans-serif;color:#b02a20;font-style:normal;margin-top:8px}.ghf-empty{font:400 14px/1.6 Inter,Arial,sans-serif;color:#666;padding:15px 2px}.ghf-footer{max-width:950px;margin:auto;padding:25px 24px 95px}.ghf-footer h2{margin-top:30px}.ghf-footer p{font:400 17px/1.75 Inter,Arial,sans-serif}.ghf-footer a{color:#b02a20;font-weight:700}.ghf-mode-toggle{display:grid;grid-template-columns:1fr 1fr;border:1px solid #222;margin:16px 0 22px}.ghf-mode-toggle button{border:0;background:#fff;color:#252525;font:800 13px/1.3 Inter,Arial,sans-serif;padding:15px 8px;cursor:pointer;min-height:54px}.ghf-mode-toggle button+button{border-left:1px solid #222}.ghf-mode-toggle button.ghf-mode-active{background:#202020;color:#fff}.ghf-mode-toggle button:hover:not(.ghf-mode-active){background:#f0ece8}.ghf-hint{font:500 12px/1.5 Inter,Arial,sans-serif;color:#087f82;margin:9px 0 15px}.ghf-origin-icon,.ghf-dest-icon{background:transparent!important;border:0!important}.ghf-origin-icon span{display:block;width:14px;height:14px;background:#1a1b1c;border:2px solid #fff;box-shadow:0 1px 5px #0005;border-radius:2px;margin:2px}.ghf-dest-icon span{display:block;width:14px;height:14px;border:3px solid #087f82;background:#d8f6f1;border-radius:50%;box-shadow:0 1px 5px #0004;margin:2px}.ghf-marker-selected.ghf-origin-icon span{width:20px;height:20px;background:#b02a20;border-color:#fff;margin:-1px;box-shadow:0 0 0 3px #b02a2070,0 1px 6px #0006}.ghf-marker-selected.ghf-dest-icon span{width:22px;height:22px;border-width:5px;border-color:#087f82;background:#fff;margin:-2px;box-shadow:0 0 0 4px #087f8245,0 1px 8px #0005}.ghf-legend .ghf-legend-origin{width:13px;height:13px;background:#202020;border:1px solid #fff;border-radius:2px;box-shadow:0 0 0 1px #999}.ghf-legend .ghf-legend-target{width:14px;height:14px;background:#d8f6f1;border:3px solid #087f82;border-radius:50%}.ghf-legend .ghf-legend-line{width:24px;height:3px;border:0}.ghf-legend>span{white-space:nowrap} @media(max-width:980px){.ghf-workspace{grid-template-columns:1fr}.ghf-panel{border-left:1px solid #ddd;border-top:0}.ghf-map{height:490px}}@media(max-width:600px){.ghf-hero{padding:48px 18px 30px}.ghf-hero h1{font-size:58px}.ghf-workspace{padding:18px 12px 40px}.ghf-map{height:360px}.ghf-maphead{align-items:flex-start;flex-direction:column}.ghf-panel{padding:18px}.ghf-list{max-height:450px}} `}</style></>;
 }

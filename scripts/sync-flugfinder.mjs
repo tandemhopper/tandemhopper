@@ -76,7 +76,7 @@ const extra=JSON.parse(await fs.readFile('data/flugfinder-additional-routes.json
 const SUPPORTED_EXTRA=new Set(['Transavia','Vueling','Volotea','Eurowings','Wizz Air']);
 if(!Array.isArray(extra.routes))throw Error('Missing additional carrier routes array');
 for(const row of extra.routes){
- const {from,to,airline,sourceUrl,verifiedAt,seasonal}=row;
+ const {from,to,airline,sourceUrl,verifiedAt,seasonal,startDate=null,endDate=null}=row;
  if(!SUPPORTED_EXTRA.has(airline)||!/^[A-Z]{3}$/.test(from||'')||!/^[A-Z]{3}$/.test(to||''))
    throw Error('Invalid additional airline route: '+JSON.stringify(row));
  if(!/^https:\/\//.test(sourceUrl||'')||!/^20\d\d-\d\d-\d\d$/.test(verifiedAt||''))
@@ -85,10 +85,13 @@ for(const row of extra.routes){
  if(!Number.isFinite(age)||age< -1||age>120)throw Error('Stale or future-dated route verification: '+JSON.stringify(row));
  if(seasonal!==true&&seasonal!==false&&seasonal!==null)
    throw Error('Seasonal status must be true, false or null');
+ if((startDate===null)!==(endDate===null)||startDate!==null&&
+   (!/^20\d\d-\d\d-\d\d$/.test(startDate)||!/^20\d\d-\d\d-\d\d$/.test(endDate)||startDate>endDate))
+   throw Error('Invalid verified operating period: '+JSON.stringify(row));
  if(!targets.has(from))throw Error('Unsupported departure airport '+from);
  if(!byCode.has(to)&&!ryAir.has(to)&&!ejAir.has(to))throw Error('Destination airport not geocoded '+to);
- add(from,to,airline,seasonal===true?1:null);
- validatedAdditional.push({from,to,airline,sourceUrl,verifiedAt,seasonal});
+ add(from,to,airline,seasonal===true?1:null,startDate,endDate);
+ validatedAdditional.push({from,to,airline,sourceUrl,verifiedAt,seasonal,startDate,endDate});
 }
 // Read the audited Volotea-distributed direct-market snapshot. Eurowings coverage
 // is explicitly partial; neither carrier's day-by-day flights are verified here.

@@ -28,3 +28,49 @@
  .archive-head h1{font-size:clamp(52px,13vw,72px)}
  .hero h1{font-size:clamp(37px,11vw,47px)}
 }
+
+
+/* Main destinations share the same shell as the home page and archive.
+   Long-form reading columns remain intentionally narrower. */
+.calendar-page {
+  max-width: var(--site-page-max);
+  padding-inline: var(--site-page-gutter);
+}
+.archive-grid, .archive-empty, .category-grid, .latest,
+.site-header, .site-footer, .site-footer.simple-footer {
+  max-width: var(--site-page-max);
+}
+.hero-copy { padding-left: 0; }
+
+/* All navigation labels stay on one line. Switch to the existing menu
+   before desktop navigation and social links compete for space. */
+.main-nav a { white-space: nowrap; flex-shrink: 0; }
+@media (min-width:1200px) {
+  .site-header {
+    grid-template-columns: max-content minmax(0,1fr) max-content;
+    gap: clamp(12px,1.25vw,20px);
+    padding-inline: var(--site-page-gutter);
+  }
+  .site-header .brand { gap: 12px; }
+  .site-header .brand-mark { flex: 0 0 auto; width: clamp(60px,5.4vw,86px); height: 72px; }
+  .site-header .brand-copy strong { font-size: clamp(32px,2.85vw,45px); white-space: nowrap; }
+  .site-header .brand-copy small { font-size: clamp(8px,.68vw,11px); white-space: nowrap; }
+  .main-nav { min-width: 0; gap: clamp(10px,1.25vw,20px); font-size: clamp(15px,1.18vw,18px); }
+  .social-nav { gap: clamp(3px,.55vw,9px); }
+  .social-nav a { flex: 0 0 29px; width: 29px; height: 29px; padding: 4px; }
+  .social-nav svg { width: 21px; height: 21px; }
+}
+@media (min-width:761px) and (max-width:1199px) {
+  .site-header {
+    position: relative; z-index: 40; height: auto; min-height: 100px;
+    grid-template-columns: minmax(0,1fr) auto; gap: 16px;
+    padding: 12px var(--site-page-gutter); background: #fff;
+  }
+  .main-nav, .social-nav { display: none; }
+  .mobile-menu { display: block; justify-self: end; align-self: center; }
+}
+@media (max-width:360px) {
+  .site-header .brand-mark { flex-basis: 42px; width: 42px; height: 46px; }
+  .site-header .brand-copy strong { font-size: 24px; }
+  .site-header .brand-copy small { font-size: 7px; }
+}

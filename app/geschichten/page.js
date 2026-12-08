@@ -4,8 +4,8 @@ import Footer from '../../components/Footer'
 import {getArticles,sanityClient} from '../../lib/sanity'
 import {imageUrl} from '../../lib/imageUrl'
 
-export const metadata={
-  title:'Geschichten',
+const baseMetadata={
+  title:'Berichte',
   description:'Spielberichte, Kurzmeldungen und Fußballreisen von Tandemhopper.',
   alternates:{canonical:'/geschichten'},
   openGraph:{
@@ -13,16 +13,36 @@ export const metadata={
     locale:'de_DE',
     url:'/geschichten',
     siteName:'Tandemhopper',
-    title:'Geschichten | Tandemhopper',
+    title:'Berichte | Tandemhopper',
     description:'Spielberichte, Kurzmeldungen und Fußballreisen von Tandemhopper.',
     images:[{url:'/assets/fankultur-pyro.jpg',alt:'Fankultur bei Tandemhopper'}],
   },
   twitter:{
     card:'summary_large_image',
-    title:'Geschichten | Tandemhopper',
+    title:'Berichte | Tandemhopper',
     description:'Spielberichte, Kurzmeldungen und Fußballreisen von Tandemhopper.',
     images:['/assets/fankultur-pyro.jpg'],
   },
+}
+const archiveViews = {
+  '': { title: 'Berichte', description: 'Spielberichte, Kurzmeldungen und Reisen. Nicht alles muss groß sein – nur interessant genug, um genauer hinzuschauen.' },
+  spielbericht: { title: 'Spielberichte', description: 'Unsere Eindrücke aus Stadien und Kurven – von großen Derbys bis zu kleinen Grounds.' },
+  fankultur: { title: 'Neuigkeiten', description: 'Aktuelles aus der Fankultur und der Groundhopping-Welt: Termine, Fanszenen, Reiseinfos und mehr.' },
+  reisen: { title: 'Reisen', description: 'Fußballreisen, Reiseberichte und praktische Tipps für unterwegs.' },
+}
+const normalizeFilter = value => typeof value === 'string' && Object.hasOwn(archiveViews,value.toLowerCase()) ? value.toLowerCase() : ''
+
+export async function generateMetadata({searchParams}){
+  const sp=await searchParams
+  const filter=normalizeFilter(sp?.filter)
+  const view=archiveViews[filter]
+  return {
+    ...baseMetadata,
+    title:view.title,
+    description:view.description,
+    openGraph:{...baseMetadata.openGraph,title:view.title+' | Tandemhopper',description:view.description},
+    twitter:{...baseMetadata.twitter,title:view.title+' | Tandemhopper',description:view.description},
+  }
 }
 export const revalidate = 60
 
@@ -35,7 +55,8 @@ const filters=[
 
 export default async function Stories({searchParams}){
   const sp=await searchParams
-  const filter=(sp?.filter||'').toLowerCase()
+  const filter=normalizeFilter(sp?.filter)
+  const view=archiveViews[filter]
   const articles=await getArticles()
   const list=filter?articles.filter(a=>a.categoryKey===filter):articles
   const pageSize=24
@@ -60,8 +81,8 @@ export default async function Stories({searchParams}){
   return <><Header/><main className="archive">
     <div className="archive-head">
       <p className="eyebrow">TANDEMHOPPER ARCHIV</p>
-      <h1>GESCHICHTEN</h1>
-      <p>Spielberichte, Kurzmeldungen und Reisen. Nicht alles muss groß sein – nur interessant genug, um genauer hinzuschauen.</p>
+      <h1>{view.title.toUpperCase()}</h1>
+      <p>{view.description}</p>
       <div className="filterbar">{filters.map(item=><Link className={filter===item.key?'active':''} key={item.key||'all'} href={item.key?`/geschichten?filter=${item.key}`:'/geschichten'}>{item.label}</Link>)}</div>
     </div>
     {(visible.length>0 || showFlightRoutes) ? <div className="archive-grid">

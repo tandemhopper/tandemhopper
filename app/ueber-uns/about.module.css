@@ -1,6 +1,6 @@
 .page {
-  --about-max: 980px;
-  --about-gutter: 24px;
+  --about-max: 1120px;
+  --about-gutter: var(--site-page-gutter, 48px);
   --gap: 16px;
   --section: 40px;
   background: #fff;
@@ -166,7 +166,7 @@
   .formatGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .page { --about-gutter: 20px; --section: 32px; padding: 24px 0 32px; }
+  .page { --section: 32px; padding: 24px 0 32px; }
   .hero, .closingGrid { grid-template-columns: 1fr; }
   .closingGrid { gap: 24px; }
   .heroCopy { padding: 20px; }

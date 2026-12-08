@@ -49,6 +49,70 @@
       "sourceUrl": "https://www.vueling.com/en-gb//flights-from-vienna-to-barcelona",
       "verifiedAt": "2026-12-08",
       "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "PRN",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ssr-weu2.wizzair.com/en-gb/information-and-services/about-us/news/2026/07/29/wizz-air-marks-a-new-chapter-of-long-term-growth-in-prishtina-with-the-opening-of-its-new-base",
+      "verifiedAt": "2026-12-08",
+      "seasonal": null
+    },
+    {
+      "from": "FMM",
+      "to": "PRN",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ssr-weu2.wizzair.com/en-gb/information-and-services/about-us/news/2026/07/29/wizz-air-marks-a-new-chapter-of-long-term-growth-in-prishtina-with-the-opening-of-its-new-base",
+      "verifiedAt": "2026-12-08",
+      "seasonal": null
+    },
+    {
+      "from": "FKB",
+      "to": "PRN",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ssr-weu2.wizzair.com/en-gb/information-and-services/about-us/news/2026/07/29/wizz-air-marks-a-new-chapter-of-long-term-growth-in-prishtina-with-the-opening-of-its-new-base",
+      "verifiedAt": "2026-12-08",
+      "seasonal": null
+    },
+    {
+      "from": "BSL",
+      "to": "PRN",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ssr-weu2.wizzair.com/en-gb/information-and-services/about-us/news/2026/07/29/wizz-air-marks-a-new-chapter-of-long-term-growth-in-prishtina-with-the-opening-of-its-new-base",
+      "verifiedAt": "2026-12-08",
+      "seasonal": null
+    },
+    {
+      "from": "CRL",
+      "to": "PRN",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ssr-weu2.wizzair.com/en-gb/information-and-services/about-us/news/2026/07/29/wizz-air-marks-a-new-chapter-of-long-term-growth-in-prishtina-with-the-opening-of-its-new-base",
+      "verifiedAt": "2026-12-08",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "PMO",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ssr-weu2.wizzair.com/en-gb/information-and-services/about-us/news/2026/08/03/wizz-air-celebrates-the-opening-of-its-palermo-base-together-with-the-city-and-passengers",
+      "verifiedAt": "2026-12-08",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "RMO",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ssr-weu2.wizzair.com/en-gb/information-and-services/about-us/news/2026/05/14/wizz-air-allocates-fifth-aircraft-and-increases-flight-frequencies-on-ten-routes-from-chisinau",
+      "verifiedAt": "2026-12-08",
+      "seasonal": null
+    },
+    {
+      "from": "CRL",
+      "to": "RMO",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ssr-weu2.wizzair.com/en-gb/information-and-services/about-us/news/2026/05/14/wizz-air-allocates-fifth-aircraft-and-increases-flight-frequencies-on-ten-routes-from-chisinau",
+      "verifiedAt": "2026-12-08",
+      "seasonal": null
     }
   ]
 }

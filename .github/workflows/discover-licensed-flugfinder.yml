@@ -1,0 +1,48 @@
+name: Discover licensed airline routes (review only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: licensed-airline-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    # Must be deliberately enabled after confirming provider terms and cost.
+    if: ${{ vars.AVIATION_EDGE_IMPORT_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run import validation without API access
+        run: node scripts/discover-licensed-airline-routes.mjs --self-test
+      - name: Retrieve licensed data into review-only candidate file
+        env:
+          AVIATION_EDGE_API_KEY: ${{ secrets.AVIATION_EDGE_API_KEY }}
+          AVIATION_EDGE_DATA_USE_APPROVED: ${{ vars.AVIATION_EDGE_DATA_USE_APPROVED }}
+        run: node scripts/discover-licensed-airline-routes.mjs
+      - name: Open review PR (never change live route snapshot)
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/flugfinder-licensed-candidates
+          delete-branch: true
+          add-paths: data/flugfinder-licensed-candidates.json
+          commit-message: 'Refresh licensed airline route candidates'
+          title: 'Review licensed Wizz Air, Eurowings, Vueling and Transavia routes'
+          body: |
+            CANDIDATES ONLY — NOT PUBLIC ROUTES.
+            Imported from Aviation Edge under separately approved access terms.
+            Review all proposed new routes and evidence of nonstop operation,
+            date windows, codeshares, redistribution rights and flight days.
+            This workflow does not modify the live flight map or its snapshot.

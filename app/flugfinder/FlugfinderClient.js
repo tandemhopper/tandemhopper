@@ -74,7 +74,7 @@ function NetworkMap({data,selected,mode,airline,country,query,season,weekday,mon
    const highlighted=(mode==='outbound'?r[0]===selected:r[1]===selected)&&
     (airline==='ALL'||r[2]===airline)&&
     (country==='ALL'||other?.[3]===country)&&
-    (season==='ALL'||(r[2]==='Ryanair'&&r[3]===1))&&dayMatch&&
+    (season==='ALL'||r[3]===1)&&dayMatch&&
     (!q||otherCode.toLowerCase().includes(q)||other?.[2].toLocaleLowerCase('de').includes(q));
    line.setStyle({color:highlighted?(r[2]==='Ryanair'?RED:ORANGE):'#b8b8b8',weight:highlighted?3.5:1.2,opacity:highlighted?.94:.08});
    if(highlighted)line.bringToFront();
@@ -132,7 +132,7 @@ export default function FlugfinderClient({network}){
   return data.routes.filter(r=>(mode==='outbound'?r[0]===origin:r[1]===target)&&
    (airline==='ALL'||r[2]===airline)&&
    (country==='ALL'||data.airports[r[otherIndex]]?.[3]===country)&&
-   (season==='ALL'||(r[2]==='Ryanair'&&r[3]===1))&&
+   (season==='ALL'||r[3]===1)&&
    (!q||r[otherIndex].toLowerCase().includes(q)||data.airports[r[otherIndex]]?.[2].toLocaleLowerCase('de').includes(q)))
    .sort((a,b)=>(data.airports[a[otherIndex]]?.[2]||a[otherIndex]).localeCompare(data.airports[b[otherIndex]]?.[2]||b[otherIndex],'de'));
  },[data,mode,origin,target,airline,country,query,season]);
@@ -216,13 +216,13 @@ export default function FlugfinderClient({network}){
      <option value="ALL">Alle erfassten Airlines</option>
      {Object.keys(AIRLINES).map(name=><option key={name} value={name} disabled={!data.routes.some(r=>r[2]===name)}>{name}{!data.routes.some(r=>r[2]===name)?' · Daten folgen':''}</option>)}
     </select>
-    <p className="ghf-hint ghf-hint-muted">Transavia, Vueling, Volotea und Eurowings sind vorgemerkt. Sie werden erst auswählbar, wenn deren Strecken verifiziert eingebunden sind.</p>
+    <p className="ghf-hint ghf-hint-muted">Transavia, Vueling, Volotea und Eurowings sind vorbereitet. Sie erscheinen erst mit nachweislich geprüften Direktverbindungen.</p>
     <label htmlFor="gh-country">{mode==='outbound'?'Zielland':'Abflugland'}</label>
     <select id="gh-country" value={country} onChange={e=>setCountry(e.target.value)}><option value="ALL">Alle Länder</option>{countries.map(code=><option key={code} value={code}>{countryName(code)}</option>)}</select>
     <label htmlFor="gh-season">Saisonstatus</label>
     <select id="gh-season" value={season} onChange={e=>setSeason(e.target.value)}>
      <option value="ALL">Alle erfassten Strecken</option>
-     <option value="marked">Nur ausdrücklich als saisonal gemeldete Ryanair-Strecken</option>
+     <option value="marked">Nur als saisonal gemeldete Strecken</option>
     </select>
     <p className="ghf-hint ghf-hint-muted">Nicht als saisonal markiert bedeutet nicht automatisch ganzjährig. Die konkreten Flugtage sind entscheidend.</p>
     <label htmlFor="gh-month">Reisemonat</label>

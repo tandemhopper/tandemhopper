@@ -1,0 +1,44 @@
+name: Refresh Ryanair and easyJet flight-route data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 5 * * 2'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: flight-routes-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify routes and refresh snapshot
+        run: node scripts/sync-flugfinder.mjs
+
+      - name: Open or update review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/flugfinder-route-refresh
+          delete-branch: true
+          add-paths: data/flugfinder-routes-current.json.gz.b64
+          commit-message: 'Refresh official Ryanair/easyJet route network'
+          title: 'Update Flugfinder airline route snapshot'
+          body: |
+            Automated route-data refresh from official Ryanair and easyJet route network sources.
+            Import checks count thresholds, location mapping and unexpected large route drops.
+            Review changed routes and dates before merging to the public site.

@@ -38,7 +38,9 @@ export async function GET(req){
   if(!response.ok)return error('Flugplan derzeit nicht verfügbar',503);
   const data=await response.json();
   if(!Array.isArray(data.days))return error('Flugplanformat nicht erkannt',502);
-  const days=data.days.filter(d=>Number.isInteger(d.day)&&d.day>=1&&d.day<=31&&Array.isArray(d.flights)&&d.flights.length>0)
+  const today=new Date();
+  const days=data.days.filter(d=>Number.isInteger(d.day)&&d.day>=1&&d.day<=31&&Array.isArray(d.flights)&&d.flights.length>0 &&
+   (year>today.getUTCFullYear()||year===today.getUTCFullYear()&&mon-1>today.getUTCMonth()||year===today.getUTCFullYear()&&mon-1===today.getUTCMonth()&&d.day>=today.getUTCDate()))
    .map(d=>({day:d.day,flightCount:d.flights.length,weekday:(new Date(Date.UTC(year,mon-1,d.day)).getUTCDay()+6)%7}));
   return NextResponse.json({from,to,month,days,source:'Ryanair Monatsflugplan',checkedAt:new Date().toISOString(),note:'Flugzeiten und Verfügbarkeit vor der Buchung bei der Airline kontrollieren.'},{headers:{'Cache-Control':'public, s-maxage=21600, stale-while-revalidate=86400'}});
  }catch(e){console.error('Ryanair timetable lookup failed',String(e));return error('Flugplan konnte nicht geprüft werden',503)}

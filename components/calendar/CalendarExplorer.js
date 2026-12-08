@@ -77,7 +77,7 @@ function MatchCard({match, onOpen, archived=false, saved=false, onSave, guides})
         {match.stadium ? <span>{match.stadium}</span> : <span />}
         <div className="calendar-match-links">
           {guide&&<Link href={'/laender/'+guide.slug}>Länderkompass →</Link>}
-          <button type="button" className="portal-save" aria-pressed={saved} onClick={()=>onSave(match._id)}>{saved?'✓ Gemerkt':'+ Merken'}</button>
+          <button type="button" className="portal-save" aria-pressed={saved} onClick={()=>onSave(match._id)}><svg viewBox="0 0 20 20" aria-hidden="true" fill={saved?'currentColor':'none'} stroke="currentColor" strokeWidth="1.5"><path d="M5 3h10v14l-5-3-5 3Z"/></svg>{saved?'Gemerkt':'Merken'}</button>
           {match.article?.slug ? <Link href={`/geschichten/${match.article.slug}`}>Artikel →</Link> : null}
           <Link href={`/kalender?spiel=${encodeURIComponent(match._id)}`} onClick={openDetails}>Details →</Link>
         </div>
@@ -220,22 +220,21 @@ export default function CalendarExplorer({matches = [],guides=[]}) {
       </div>
       {view==='archive'&&<p className="portal-calendar-note">Vergangene Termine aus unseren vorhandenen redaktionellen Spieltipps. Ein Eintrag belegt nicht, dass die Begegnung tatsächlich stattgefunden hat. Ticket- und Gästefaninfos sind historisch.</p>}
       {view==='saved'&&<p className="portal-calendar-note">Deine Merkliste bleibt in diesem Browser, ohne Anmeldung. Vergangene gemerkte Spiele bleiben sichtbar. {storageError?'Die dauerhafte Speicherung ist hier nicht verfügbar.':''}</p>}
-      <div className="portal-calendar-search">
-        <label>VEREIN, STADION ODER ORT<input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="z. B. Krakau"/></label>
-        <label>LAND<select value={country} onChange={event=>setCountry(event.target.value)}><option value="">Alle Länder</option>{countries.map(name=><option key={name}>{name}</option>)}{country&&!countries.includes(country)&&<option>{country}</option>}</select></label>
-        {view==='archive'&&<label>SAISON<select value={season} onChange={event=>setSeason(event.target.value)}><option value="">Alle Saisons</option>{seasons.map(name=><option key={name}>{name}</option>)}</select></label>}
-        {(query||country||season)&&<button type="button" onClick={resetFilters}>Filter zurücksetzen</button>}
-      </div>
       <CalendarFilters
         category={category}
         region={region}
         onlyHighlights={onlyHighlights}
+        extraActive={Boolean(query||country||season)}
         onCategoryChange={setCategory}
         onRegionChange={setRegion}
         onHighlightsChange={setOnlyHighlights}
         onReset={resetFilters}
         resultCount={filtered.length + watchlist.length}
-      />
+      >
+        <label className="spieltipps-filter portal-query-field"><span>VEREIN, STADION ODER ORT</span><input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="z. B. Krakau"/></label>
+        <label className="spieltipps-filter"><span>LAND</span><select value={country} onChange={event=>setCountry(event.target.value)}><option value="">Alle Länder</option>{countries.map(name=><option key={name}>{name}</option>)}{country&&!countries.includes(country)&&<option>{country}</option>}</select></label>
+        {view==='archive'&&<label className="spieltipps-filter"><span>SAISON</span><select value={season} onChange={event=>setSeason(event.target.value)}><option value="">Alle Saisons</option>{seasons.map(name=><option key={name}>{name}</option>)}</select></label>}
+      </CalendarFilters>
 
       {monthGroups.map((month) => (
         <section className="spieltipps-month" key={month.key} aria-label={month.label}>

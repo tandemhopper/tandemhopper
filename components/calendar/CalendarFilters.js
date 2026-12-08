@@ -11,11 +11,14 @@ export default function CalendarFilters({
   onHighlightsChange,
   onReset,
   resultCount,
+  children,
+  extraActive=false,
 }) {
-  const filtersActive = Boolean(category || region || onlyHighlights)
+  const filtersActive = Boolean(category || region || onlyHighlights || extraActive)
 
   return (
-    <div className="spieltipps-toolbar" aria-label="Spieltipps filtern">
+    <div className="spieltipps-toolbar portal-filter-panel" aria-label="Spieltipps filtern">
+      {children}
       <label className="spieltipps-filter">
         <span>KATEGORIE</span>
         <select value={category} onChange={(event) => onCategoryChange(event.target.value)}>
@@ -30,6 +33,7 @@ export default function CalendarFilters({
           {regionOptions.map(({value, label}) => <option key={value} value={value}>{label}</option>)}
         </select>
       </label>
+      <div className="portal-filter-bottom">
       <label className="spieltipps-highlight-filter">
         <input type="checkbox" checked={onlyHighlights} onChange={(event) => onHighlightsChange(event.target.checked)} />
         <span>Nur Tandemhopper-Highlights</span>
@@ -37,6 +41,7 @@ export default function CalendarFilters({
       <div className="spieltipps-toolbar-end">
         <span aria-live="polite">{resultCount} {resultCount === 1 ? 'Tipp' : 'Tipps'}</span>
         {filtersActive && <button type="button" onClick={onReset}>Zurücksetzen ×</button>}
+      </div>
       </div>
     </div>
   )

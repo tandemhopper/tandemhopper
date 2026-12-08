@@ -128,3 +128,109 @@
  .archive-flight-fallback{height:230px}
  .portal-footer-nav{gap:10px 16px}
 }
+
+
+/* Visual refinement: one editorial grid, clearer service cards and controls. */
+.portal-home .portal-planning{
+ max-width:var(--site-page-max);margin:32px auto 0;padding-inline:var(--site-page-gutter)
+}
+.portal-home .portal-section-head{padding:0;margin:0 0 14px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.portal-home .portal-section-head h2,.portal-home .section-head h2{font:800 clamp(22px,2.2vw,30px)/1 var(--cond)}
+.portal-home .section-head a,.portal-home .portal-section-head a{font:700 14px/1.2 var(--cond)}
+.portal-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.portal-tool{display:flex;flex-direction:column;min-width:0;background:var(--paper);border-bottom:2px solid var(--ink)}
+.portal-tool-image{height:clamp(112px,12vw,180px);overflow:hidden;position:relative;background:var(--ink)}
+.portal-tool-image img{width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
+.portal-tool-image::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 65%)}
+.portal-tool-image>span{position:absolute;z-index:1;left:12px;top:12px;padding:6px 9px;background:var(--ink);color:#fff;font:700 12px/1 var(--cond);letter-spacing:.05em}
+.portal-tool-flight{background:#151719}
+.portal-tool-flight svg{width:100%;height:100%;display:block}
+.portal-tool-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px;flex:1}
+.portal-tool-copy h3{font:800 clamp(24px,2.4vw,34px)/1 var(--cond);margin:0 0 6px}
+.portal-tool-copy p{font:400 14px/1.45 var(--body);color:#454545;margin:0}
+.portal-tool-arrow{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);font:700 22px/1 var(--cond);color:var(--red)}
+.portal-tool:hover,.portal-tool:focus-visible{border-bottom-color:var(--red)}
+.portal-tool:hover .portal-tool-copy h3,.portal-tool:focus-visible .portal-tool-copy h3{color:var(--red)}
+.portal-tool:hover .portal-tool-image img{transform:scale(1.025)}
+.portal-home .portal-quick{padding:0;margin:14px 0 0;gap:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.portal-home .portal-quick a{display:flex;align-items:center;gap:10px;padding:13px 15px;color:var(--ink);min-height:44px}
+.portal-home .portal-quick a+a{border-left:1px solid var(--line)}
+.portal-home .portal-quick svg{width:18px;height:18px;color:var(--red);flex:none}
+.portal-home .portal-quick a span{margin-left:auto;color:var(--red)}
+.portal-home .latest{padding-top:32px;padding-bottom:24px}
+.portal-home .section-head{border-color:var(--ink);align-items:baseline;gap:12px}
+.portal-editorial-grid{gap:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.portal-editorial-grid .story-card{display:flex;flex-direction:column;min-width:0;border:0;border-bottom:1px solid var(--line);padding:0;min-height:0}
+.portal-editorial-grid .story-card img{height:auto;aspect-ratio:16/10;object-fit:cover}
+.portal-editorial-grid .story-card>div{padding:12px 0 14px;flex:1}
+.portal-editorial-grid .story-card h3{font:800 clamp(23px,2vw,30px)/1.02 var(--cond);display:block;overflow:visible;margin:7px 0 10px}
+.portal-editorial-grid .story-card time{color:var(--muted);font:600 12px/1.25 var(--cond)}
+.portal-editorial-grid .story-card:hover h3,.archive-card:hover h2{color:var(--red)}
+.portal-archive-tools{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+.portal-archive-tools .filterbar{border:0;margin:0;padding:0;align-items:center;gap:20px}
+.portal-archive-tools .filterbar a{display:block;padding:13px 0;white-space:nowrap}
+.portal-archive-tools .filterbar a.active{box-shadow:0 2px var(--red)}
+.portal-archive-tools .archive-search{flex:0 1 420px;min-width:0;margin:0}
+.portal-archive-tools .archive-search>div{position:relative}
+.portal-search-icon{position:absolute;left:12px;top:13px;width:18px;height:18px;color:var(--muted);pointer-events:none}
+.portal-archive-tools .archive-search input{padding-left:38px}
+.portal-archive-tools .archive-search button{min-height:44px;background:var(--ink)}
+.archive-grid .archive-card{min-width:0;border-bottom:1px solid var(--line);padding-bottom:20px;display:flex;flex-direction:column}
+.archive-grid .archive-card img,.archive-grid .archive-flight-fallback{height:auto;aspect-ratio:16/11;object-fit:cover}
+.archive-grid .archive-card time{margin-top:auto;padding-top:8px}
+.calendar-explorer{border-top:0;margin-top:32px}
+.portal-calendar-tabs{padding:0;border:0;border-bottom:1px solid var(--ink);gap:0}
+.portal-calendar-tabs button,.portal-calendar-tabs a{padding:12px 16px;min-height:44px}
+.portal-calendar-tabs button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.portal-calendar-tabs button:not([aria-pressed=true]):hover{background:var(--paper);color:var(--red)}
+.portal-calendar-tabs a{margin-left:auto}
+.spieltipps-toolbar.portal-filter-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;padding:20px;background:#f7f5f1;border-bottom:1px solid var(--line)}
+.portal-filter-panel .spieltipps-filter{gap:7px}
+.portal-filter-panel .spieltipps-filter>span{font-size:12px}
+.portal-filter-panel .spieltipps-filter select,.portal-filter-panel .spieltipps-filter input{height:44px;min-height:44px;font:400 14px/1.25 var(--body);width:100%;min-width:0;border:1px solid #d6d3ce;border-radius:0;color:var(--ink)}
+.portal-filter-panel .spieltipps-filter input{padding:0 12px;background:#fff}
+.portal-filter-panel .spieltipps-filter input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.portal-filter-bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}
+.portal-filter-bottom .spieltipps-toolbar-end{justify-content:flex-end;min-height:30px}
+.portal-filter-bottom .spieltipps-highlight-filter{min-height:30px}
+.calendar-match-links{flex-wrap:wrap;justify-content:flex-end}
+.calendar-match-links button.portal-save{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);padding:7px 9px;min-height:32px;color:var(--ink)}
+.calendar-match-links button.portal-save svg{width:15px;height:15px}
+.calendar-match-links button.portal-save[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.spieltipps-month-title{background:var(--paper);padding:12px 14px;border-top:1px solid var(--line);border-bottom-color:var(--ink)}
+.portal-related-tools{border-left:3px solid var(--red)}
+@media(max-width:1050px){
+ .portal-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .portal-archive-tools{align-items:flex-start;flex-direction:column;gap:14px}
+ .portal-archive-tools .archive-search{flex:auto;width:min(100%,520px)}
+}
+@media(max-width:760px){
+ .portal-home .portal-planning{margin-top:24px}
+ .portal-tools{grid-template-columns:1fr;gap:12px}
+ .portal-tool{display:grid;grid-template-columns:minmax(110px,36%) minmax(0,1fr);border-bottom:1px solid var(--line)}
+ .portal-tool-image{height:auto;min-height:112px}
+ .portal-tool-image img{position:absolute;inset:0}
+ .portal-tool-flight svg{position:absolute;inset:0}
+ .portal-tool-image>span{font-size:10px;left:7px;top:7px;padding:5px 6px}
+ .portal-tool-copy{padding:12px;gap:6px}
+ .portal-tool-copy h3{font-size:25px;overflow-wrap:anywhere}
+ .portal-tool-copy p{font-size:13px}
+ .portal-tool-arrow{width:26px;height:26px;font-size:18px}
+ .portal-home .portal-quick{grid-template-columns:1fr}
+ .portal-home .portal-quick a+a{border-left:0;border-top:1px solid var(--line)}
+ .portal-home .latest{padding-top:28px}
+ .portal-editorial-grid{gap:14px}
+ .portal-editorial-grid .story-card h3{font-size:22px}
+ .portal-archive-tools .filterbar{gap:12px 16px}
+ .portal-archive-tools .filterbar a{font-size:14px;padding:8px 0}
+ .portal-calendar-tabs button,.portal-calendar-tabs a{font-size:14px;padding:10px 12px}
+ .portal-calendar-tabs a{margin-left:0}
+ .spieltipps-toolbar.portal-filter-panel{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:12px}
+ .portal-query-field{grid-column:1/-1}
+ .portal-filter-bottom{flex-wrap:wrap}
+ .calendar-match-foot{flex-wrap:wrap;align-items:center}
+ .calendar-match-links{justify-content:flex-start}
+ .spieltipps-month-title{padding:10px 12px}
+}
+@media(max-width:360px){.portal-tool-copy{grid-template-columns:minmax(0,1fr)}.portal-tool-arrow{display:none}.portal-editorial-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.portal-tool-image img{transition:none}}

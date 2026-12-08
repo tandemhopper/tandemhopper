@@ -98,13 +98,15 @@ export default async function Stories({searchParams}){
       <p className="eyebrow">TANDEMHOPPER ARCHIV</p>
       <h1>{view.title.toUpperCase()}</h1>
       <p>{view.description}</p>
+      <div className="portal-archive-tools">
       <div className="filterbar">{filters.map(item=><Link aria-current={filter===item.key?'page':undefined} className={filter===item.key?'active':''} key={item.key||'all'} href={archiveHref(item.key,q)}>{item.label}</Link>)}</div>
       <form className="archive-search" id="suche" action="/geschichten" method="get" role="search">
         {filter&&<input type="hidden" name="filter" value={filter}/>}
         <label htmlFor="archive-query">BERICHTE SUCHEN</label>
-        <div><input id="archive-query" type="search" name="q" defaultValue={q} placeholder="Verein, Stadion, Land, Thema …" maxLength={120}/><button type="submit">SUCHEN →</button></div>
+        <div><svg className="portal-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5 5"/></svg><input id="archive-query" type="search" name="q" defaultValue={q} placeholder="Verein, Stadion, Land, Thema …" maxLength={120}/><button type="submit">SUCHEN →</button></div>
         {q&&<p>{list.length} Treffer für „{q}“ · <Link href={archiveHref(filter)}>Suche zurücksetzen</Link></p>}
       </form>
+      </div>
     </div>
     {visible.length>0?<div className="archive-grid">
       {visible.map(a=>{

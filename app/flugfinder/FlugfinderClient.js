@@ -77,7 +77,7 @@ function NetworkMap({data,selected,mode,airline,country,query,season,weekday,mon
    const highlighted=(mode==='outbound'?r[0]===selected:r[1]===selected)&&
     (airline==='ALL'||r[2]===airline)&&
     (country==='ALL'||other?.[3]===country)&&
-    (season==='ALL'||r[3]===1)&&(windowFilter==='ALL'||fitsMonth(r,month))&&(windowFilter==='ALL'||fitsMonth(r,month))&&dayMatch&&
+    (season==='ALL'||r[3]===1)&&(windowFilter==='ALL'||fitsMonth(r,month))&&dayMatch&&
     (!q||otherCode.toLowerCase().includes(q)||other?.[2].toLocaleLowerCase('de').includes(q));
    line.setStyle({color:highlighted?(LINE_COLORS[r[2]]||ORANGE):'#b8b8b8',weight:highlighted?3.5:1.2,opacity:highlighted?.94:.08});
    if(highlighted)line.bringToFront();
@@ -137,6 +137,7 @@ export default function FlugfinderClient({network}){
    (airline==='ALL'||r[2]===airline)&&
    (country==='ALL'||data.airports[r[otherIndex]]?.[3]===country)&&
    (season==='ALL'||r[3]===1)&&
+   (windowFilter==='ALL'||fitsMonth(r,month))&&
    (!q||r[otherIndex].toLowerCase().includes(q)||data.airports[r[otherIndex]]?.[2].toLocaleLowerCase('de').includes(q)))
    .sort((a,b)=>(data.airports[a[otherIndex]]?.[2]||a[otherIndex]).localeCompare(data.airports[b[otherIndex]]?.[2]||b[otherIndex],'de'));
  },[data,mode,origin,target,airline,country,query,season,windowFilter,month]);
@@ -184,7 +185,7 @@ export default function FlugfinderClient({network}){
  return <><Header/><main className="ghf">
   <header className="ghf-hero"><div className="ghf-eyebrow">TANDEMHOPPER / GROUNDHOPPING-TOOL</div>
    <h1>FLUGFINDER<br/><span>FÜR GROUNDHOPPER.</span></h1>
-   <p>Wohin geht der nächste Fußballtrip? Hier findest du die aktuell in den Streckennetzen von Ryanair, easyJet, Eurowings und Volotea erfassten Direktverbindungen ab Deutschland, Eindhoven, Brüssel, Charleroi, Luxemburg, Österreich und der Schweiz.</p>
+   <p>Wohin geht der nächste Fußballtrip? Hier findest du erfasste Direktverbindungen von Ryanair, easyJet, Eurowings, Volotea, Vueling und Wizz Air ab Deutschland, den Niederlanden, Belgien, Luxemburg, Österreich und der Schweiz – einschließlich recherchierter Saisonstrecken.</p>
    <div className="ghf-meta">{data?<><b>{data.routes.length.toLocaleString('de-DE')} Strecken</b><span>·</span><b>{origins.length} Abflughäfen</b><span>·</span>Datensnapshot vom {date}</>:'Die Streckendaten konnten nicht geladen werden.'}</div>
   </header>
   <div className="ghf-explainer"><b>SO FUNKTIONIERT'S:</b> Suche entweder nach allen Zielen ab deinem Abflughafen – oder wähle ein Ziel und entdecke, von welchen Flughäfen aus Deutschland und den Nachbarländern du direkt dorthin fliegen kannst. Ein Klick auf die entsprechenden Marker öffnet die Strecken.</div>
@@ -233,12 +234,12 @@ export default function FlugfinderClient({network}){
     <p className="ghf-hint ghf-hint-muted">Nicht als saisonal markiert bedeutet nicht automatisch ganzjährig. Die konkreten Flugtage sind entscheidend.</p>
     <label htmlFor="gh-month">Reisemonat</label>
     <select id="gh-month" value={month} onChange={e=>setMonth(e.target.value)}>{months.map(m=><option value={m.value} key={m.value}>{m.label}</option>)}</select>
-    <label htmlFor="gh-period">Angebotszeitraum</label>
+    <label htmlFor="gh-period">Quellenbestätigter Zeitraum</label>
     <select id="gh-period" value={windowFilter} onChange={e=>{setWindowFilter(e.target.value);if(e.target.value==='VERIFIED')setWeekday('ALL')}}>
      <option value="ALL">Alle Strecken (Zeitraum teilweise ungeprüft)</option>
-     <option value="VERIFIED">Nur mit ausgewiesenem Buchungsfenster im gewählten Monat</option>
+     <option value="VERIFIED">Nur Strecken mit bestätigtem Zeitfenster im gewählten Monat</option>
     </select>
-    <p className="ghf-hint ghf-hint-muted">Der Monatsfilter für belegte Buchungsfenster betrifft zunächst Eurowings und Volotea. Er bedeutet nicht, dass die Airline täglich fliegt. Ryanair und easyJet besitzen hier noch keine vergleichbaren Zeitfenster.</p>
+    <p className="ghf-hint ghf-hint-muted">Der strenge Monatsfilter berücksichtigt Eurowings, Volotea und jetzt auch Wizz-Air-Routen mit konkretem Winterzeitraum. Alle Strecken ohne solchen Zeitraum werden dabei ausgeblendet – nicht als gestrichen bewertet. Auch ein bestätigter Monat garantiert keinen Flug am gewünschten Tag.</p>
     <label htmlFor="gh-weekday">Wochentag (nur mit geprüftem Flugplan)</label>
     <select id="gh-weekday" value={weekday} onChange={e=>{setWeekday(e.target.value);if(e.target.value!=='ALL')setWindowFilter('ALL')}}>
      <option value="ALL">Alle Wochentage / Flugtage nicht filtern</option>
@@ -263,7 +264,7 @@ export default function FlugfinderClient({network}){
        <span className="ghf-airline" style={{color:LINE_COLORS[r[2]]||ORANGE}}>{r[2]}</span>
        <strong>{other?.[2]||otherCode} <small>{otherCode}</small></strong>
        <span className="ghf-country">{countryName(other?.[3])}{r[3]===1?' · Saisonal gemeldet':''}{weekday!=='ALL'&&r[2]==='Ryanair'?' · Flug am '+WEEKDAYS[Number(weekday)]+' im '+months.find(m=>m.value===month)?.label+' bestätigt':''}</span>
-       {r[4]&&r[5]&&<span className="ghf-country">Angebotsfenster laut Partnerdaten: {formatDate(r[4])} – {formatDate(r[5])}. Flugtage bitte prüfen.</span>}
+       {r[4]&&r[5]&&<span className="ghf-country">{r[2]==='Wizz Air'?'Zeitraum laut Flughafen-Winterflugplan':'Quellenbestätigter Angebotszeitraum'}: {formatDate(r[4])} – {formatDate(r[5])}. Einzelne Flugtage bitte prüfen.</span>}
        {routeEvidence?.sourceUrl?.includes('Winterziele-2026_2027')&&<span className="ghf-country">Im offiziellen Memminger Winterflugplan 2026/27 gelistet (25.10.2026–27.03.2027) · einzelne Flugtage ungeprüft</span>}
        <em>{routeEvidence?'Quellennachweis ansehen ↗':'Strecke bei der Airline prüfen ↗'}</em>
       </a>
@@ -276,7 +277,7 @@ export default function FlugfinderClient({network}){
    <h2>WICHTIG VOR DER BUCHUNG</h2>
    <p>Beim Wochentagsfilter prüft der Flugfinder Ryanairs veröffentlichten Monatsflugplan. Eine veröffentlichte Flugzeit ist keine Buchungs- oder Preisgarantie. Für easyJet, Eurowings, Volotea, Vueling und Wizz Air ist diese genaue Prüfung noch nicht verfügbar.</p>
    <p>Die Karte zeigt Strecken, die in den offiziellen Netzübersichten der Airlines geführt werden – keine live geprüften Flugtage, Preise oder freie Sitzplätze. Saisonale Verbindungen sind möglicherweise nur für Teile des Jahres buchbar. easyJet stellt in der verwendeten Streckenübersicht keine durchgehenden Saisondaten bereit; dort verzichten wir bewusst auf die Kennzeichnung „ganzjährig“.</p>
-   <p>Die Hauptdaten stammen aus den Streckennetzen von <a href={airlineSource.Ryanair} target="_blank" rel="noopener noreferrer">Ryanair</a> und <a href={airlineSource.easyJet} target="_blank" rel="noopener noreferrer">easyJet</a>. Die zusätzlich erfassten Eurowings- und Volotea-Verbindungen stammen aus einer <a href="https://json.volotea.com/dist/stations/stations.json" target="_blank" rel="noopener noreferrer">öffentlich angezeigten Volotea-Partnerübersicht</a> (Stand: 09.12.2026), die Direktflüge und Angebotsfenster benennt. Insbesondere Eurowings ist nur teilweise abgedeckt. Vueling umfasst bisher sechs offiziell bestätigte Direktstrecken nach Barcelona. Wizz Air umfasst 36 Verbindungen aus offiziellen Airline- und Flughafenmeldungen einschließlich des Memminger Winterflugplans 2026/27. Die Wizz-Air-Gesellschaften werden gemeinsam dargestellt; beide Teilnetze sind unvollständig. Die Saison- und Wochentagsfilter sind hier noch nicht verfügbar. Die Angaben sind weder ein vollständiger Flugplan noch eine Garantie für buchbare Sitzplätze. Flughafenkoordinaten: <a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a>.</p>
+   <p>Die Hauptdaten stammen aus den Streckennetzen von <a href={airlineSource.Ryanair} target="_blank" rel="noopener noreferrer">Ryanair</a> und <a href={airlineSource.easyJet} target="_blank" rel="noopener noreferrer">easyJet</a>. Die zusätzlich erfassten Eurowings- und Volotea-Verbindungen stammen aus einer <a href="https://json.volotea.com/dist/stations/stations.json" target="_blank" rel="noopener noreferrer">öffentlich angezeigten Volotea-Partnerübersicht</a> (Stand: 09.12.2026), die Direktflüge und Angebotsfenster benennt. Insbesondere Eurowings ist nur teilweise abgedeckt. Vueling umfasst bisher sechs offiziell bestätigte Direktstrecken nach Barcelona. Wizz Air umfasst 36 Verbindungen aus offiziellen Airline- und Flughafenmeldungen einschließlich des Memminger Winterflugplans 2026/27. Die Wizz-Air-Gesellschaften werden gemeinsam dargestellt; beide Teilnetze sind unvollständig. Der strenge Monatsfilter berücksichtigt inzwischen die datierten Wizz-Air-Winterverbindungen; der Wochentagsfilter bleibt auf Ryanair beschränkt. Die Angaben sind weder ein vollständiger Flugplan noch eine Garantie für buchbare Sitzplätze. Flughafenkoordinaten: <a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a>.</p>
    <h2>NOCH MEHR FÜR GROUNDHOPPER</h2><p>Als Nächstes sollen eine Umkreissuche und die Verknüpfung mit Spielterminen folgen. Bis dahin findest du weitere Reiseinformationen im <a href="/laender">Länderkompass</a> und Fußballtermine bei unseren <a href="/kalender">Spieltipps</a>.</p>
   </section>
  </main><Footer/>

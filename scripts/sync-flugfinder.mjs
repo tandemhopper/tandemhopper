@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {gzipSync} from 'node:zlib';
 
 const sources = {
   ryanairRoutes:'https://services-api.ryanair.com/views/locate/3/routes',
@@ -95,4 +96,5 @@ const snapshot={
 if(cleaned.length<500||counts.Ryanair<300||counts.easyJet<200||stats.missingCoordinates>30)throw Error('Bad output: '+JSON.stringify(stats));
 await fs.mkdir('data',{recursive:true});
 await fs.writeFile('data/flugfinder-routes-snapshot.json',JSON.stringify(snapshot));
+await fs.writeFile('data/flugfinder-routes-current.json.gz.b64',gzipSync(Buffer.from(JSON.stringify(snapshot)),{level:9}).toString('base64'));
 console.log(JSON.stringify({stats,bytes:JSON.stringify(snapshot).length,first:cleaned.slice(0,4)}));

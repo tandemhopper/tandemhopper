@@ -1,13 +1,13 @@
 import {NextResponse} from 'next/server';
 export const dynamic='force-dynamic';
-const URL='https://services-api.ryanair.com/mcp-server/mcp';
+const MCP_URL='https://services-api.ryanair.com/mcp-server/mcp';
 const H={'Accept':'application/json, text/event-stream','Content-Type':'application/json'};
 const REQUEST={jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'Tandemhopper-route-research',version:'0.1.0'}}};
 async function send(payload,sessionId){
   const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),16000);
   try{
     const headers={...H};if(sessionId)headers['Mcp-Session-Id']=sessionId;
-    const r=await fetch(URL,{method:'POST',headers,body:JSON.stringify(payload),signal:ctrl.signal,cache:'no-store'});
+    const r=await fetch(MCP_URL,{method:'POST',headers,body:JSON.stringify(payload),signal:ctrl.signal,cache:'no-store'});
     const t=await r.text();
     return {status:r.status,session:r.headers.get('mcp-session-id'),contentType:r.headers.get('content-type'),body:t.slice(0,12000)};
   }catch(e){return {error:String(e)}}finally{clearTimeout(timeout)}

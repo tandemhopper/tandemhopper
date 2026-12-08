@@ -1,0 +1,107 @@
+import fs from 'node:fs/promises';
+import {gzipSync,gunzipSync} from 'node:zlib';
+
+const sources = {
+  ryanairRoutes:'https://services-api.ryanair.com/views/locate/3/routes',
+  ryanairAirports:'https://www.ryanair.com/api/views/locate/3/airports/en/active',
+  easyjet:'https://www.easyjet.com/en/routemap?rmo=MAN',
+  airportCoordinates:'https://ourairports.com/data/airports.csv'
+};
+const names={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',BE:'Belgien',LU:'Luxemburg',NL:'Niederlande'};
+const permitted=['DE','AT','CH'];
+const special=new Set(['EIN','BRU','CRL','LUX','BSL']);
+const manuallyKnown=['BER','BRE','CGN','DTM','DUS','NRN','FRA','HHN','HAM','HAJ','FKB','KSF','LEJ','LBC','FMM','MUC','FMO','NUE','PAD','SCN','FDH','STR','DRS','ERF','RLG','EIN','CRL','BRU','LUX','VIE','SZG','INN','GRZ','LNZ','KLU','ZRH','BSL','GVA','BRN','ACH','LUG','SIR'];
+function csvRows(data){
+  const out=[];let field='',row=[],quote=false;
+  for(let i=0;i<data.length;i++){
+    const c=data[i];
+    if(c==='"'){if(quote&&data[i+1]==='"'){field+='"';i++}else quote=!quote}
+    else if(c===','&&!quote){row.push(field);field=''}
+    else if((c==='\n'||c==='\r')&&!quote){if(c==='\r'&&data[i+1]==='\n')i++;row.push(field);if(row.length>1)out.push(row);row=[];field=''}
+    else field+=c
+  }
+  if(field||row.length){row.push(field);out.push(row)}
+  return out
+}
+async function get(url){
+ const r=await fetch(url,{headers:{'User-Agent':'Tandemhopper/1.0 (informational route network)'},signal:AbortSignal.timeout(60000)});
+ if(!r.ok)throw Error('HTTP '+r.status+' '+url);
+ return r.text()
+}
+const [ryanairText, ryanairAirportsText, easyjetHTML, airportCSV]=await Promise.all(Object.values(sources).map(get));
+const ryanairRoutes=JSON.parse(ryanairText);
+const ryanairAirports=JSON.parse(ryanairAirportsText);
+const prefix='new RouteMap.RouteMap(';
+const start=easyjetHTML.indexOf(prefix)+prefix.length;
+const end=easyjetHTML.indexOf(');',start);
+if(start<prefix.length||end<0)throw Error('easyJet map payload not found');
+const easyjet=JSON.parse(easyjetHTML.slice(start,end));
+if(ryanairRoutes.length<3000 || easyjet.airports.length<120 || easyjet.airports.reduce((n,a)=>n+a.dests.length,0)<1500)throw Error('Suspiciously short route network; refusing to publish');
+const rows=csvRows(airportCSV),header=rows.shift();
+const col=Object.fromEntries(header.map((k,i)=>[k,i]));
+const byCode=new Map();
+for(const row of rows){
+ const iata=row[col.iata_code];
+ if(!/^[A-Z]{3}$/.test(iata||''))continue;
+ const lat=Number(row[col.latitude_deg]),lon=Number(row[col.longitude_deg]);
+ if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
+ const country=row[col.iso_country],type=row[col.type],service=row[col.scheduled_service];
+ const priority=(type==='large_airport'?8:type==='medium_airport'?6:0)+(service==='yes'?4:0);
+ if(!byCode.has(iata)||byCode.get(iata).priority<priority)byCode.set(iata,{code:iata,lat,lon,name:row[col.name],country,priority});
+}
+const ryAir=new Map(ryanairAirports.map(a=>[a.iataCode,a]));
+const ejAir=new Map(easyjet.airports.map(a=>[a.code,a]));
+const targets=new Set();
+for(const a of ryanairAirports)if(permitted.includes(a.countryCode?.toUpperCase()))targets.add(a.iataCode);
+for(const a of easyjet.airports)if(permitted.includes(byCode.get(a.code)?.country)||special.has(a.code))targets.add(a.code);
+for(const x of special)targets.add(x);
+for(const x of manuallyKnown)targets.add(x);
+// Keep only airfields with relevant direct service or explicitly supported base codes.
+const needed=new Set(targets);
+const routes=[];
+const seen=new Set();
+const add=(from,to,airline,seasonal)=>{
+ if(!targets.has(from)||!to||from===to||!byCode.has(from)&&!ryAir.has(from)&&!ejAir.has(from))return;
+ const key=[from,to,airline].join(':');
+ if(seen.has(key))return;
+ seen.add(key);
+ routes.push([from,to,airline,seasonal]);
+ needed.add(to);
+};
+for(const r of ryanairRoutes)if(!r.connectingAirport&&['FR','RK'].includes(r.carrierCode)&&r.operator==='RYANAIR')add(r.airportFrom,r.airportTo,'Ryanair',r.seasonalRoute===true?1:0);
+for(const a of easyjet.airports)for(const d of a.dests||[])add(a.code,d,'easyJet',null);
+const airports={};
+for(const code of Array.from(needed).sort()){
+ const oa=byCode.get(code),ra=ryAir.get(code),ea=ejAir.get(code);
+ if(!oa&&!ra&&!ea)continue;
+ const lat=oa?.lat??ra?.coordinates?.latitude??ea?.lat,lon=oa?.lon??ra?.coordinates?.longitude??ea?.long;
+ if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
+ const name=ra?.name||ea?.name?.replace(/ \([A-Z]{3}\)$/,'')||oa.name;
+ const country=special.has(code)?({EIN:'NL',BRU:'BE',CRL:'BE',LUX:'LU',BSL:'CH'}[code]):(oa?.country||ra?.countryCode?.toUpperCase()||'');
+ airports[code]=[Math.round(lat*100000)/100000,Math.round(lon*100000)/100000,name,country];
+}
+const cleaned=routes.filter(([from,to])=>airports[from]&&airports[to]).sort((a,b)=>a[0].localeCompare(b[0])||a[2].localeCompare(b[2])||a[1].localeCompare(b[1]));
+const origins=Array.from(targets).filter(x=>airports[x]).sort((a,b)=>{
+ const c=(airports[a][3]||'').localeCompare(airports[b][3]||'');
+ return c||airports[a][2].localeCompare(airports[b][2])
+});
+const counts=Object.fromEntries(['Ryanair','easyJet'].map(a=>[a,cleaned.filter(r=>r[2]===a).length]));
+const stats={origins:origins.length,airports:Object.keys(airports).length,missingCoordinates:routes.length-cleaned.length,byAirline:counts,originCountries:Object.fromEntries(Object.keys(names).map(c=>[c,origins.filter(x=>airports[x][3]===c).length]))};
+const snapshot={
+ schemaVersion:1,
+ generatedAt:new Date().toISOString(),
+ coverage:'Official network listings; not confirmation of bookability on a specific date',
+ sources, stats, origins, airports, routes:cleaned
+};
+if(cleaned.length<500||counts.Ryanair<300||counts.easyJet<200||stats.missingCoordinates>30)throw Error('Bad output: '+JSON.stringify(stats));
+try{
+ const previous=JSON.parse(gunzipSync(Buffer.from((await fs.readFile('data/flugfinder-routes-current.json.gz.b64','utf8')).trim(),'base64')).toString('utf8'));
+ if(previous?.routes?.length && cleaned.length < previous.routes.length * .85)
+  throw new Error('More than 15% of published routes disappeared; manual review required');
+}catch(e){
+ if(e.code !== 'ENOENT')throw e;
+}
+await fs.mkdir('data',{recursive:true});
+await fs.writeFile('data/flugfinder-routes-snapshot.json',JSON.stringify(snapshot));
+await fs.writeFile('data/flugfinder-routes-current.json.gz.b64',gzipSync(Buffer.from(JSON.stringify(snapshot)),{level:9}).toString('base64'));
+console.log(JSON.stringify({stats,bytes:JSON.stringify(snapshot).length,first:cleaned.slice(0,4)}));

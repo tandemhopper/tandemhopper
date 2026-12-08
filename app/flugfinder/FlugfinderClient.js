@@ -1,0 +1,134 @@
+'use client';
+import {useEffect,useMemo,useRef,useState} from 'react';
+import Header from '../../components/Header';
+import Footer from '../../components/Footer';
+
+const RED='#b02a20',ORANGE='#f27c22';
+const COUNTRY_NAMES={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',BE:'Belgien',LU:'Luxemburg',NL:'Niederlande'};
+const priority=['DE','NL','BE','LU','AT','CH'];
+const intlNames=typeof Intl!=='undefined'&&Intl.DisplayNames?new Intl.DisplayNames(['de'],{type:'region'}):null;
+const countryName=code=>{if(!code)return 'Land nicht angegeben';try{return COUNTRY_NAMES[code]||intlNames?.of(code)||code}catch{return code}};
+const airlineSource={Ryanair:'https://www.ryanair.com/gb/en/flights',easyJet:'https://www.easyjet.com/en/routemap'};
+function NetworkMap({data,selected,airline,destination,query,onSelect}){
+ const el=useRef(null),mapRef=useRef(null),lines=useRef([]),markers=useRef([]),pick=useRef(onSelect);
+ const [ready,setReady]=useState(false);
+ pick.current=onSelect;
+ useEffect(()=>{
+  if(!data?.routes?.length)return;
+  let cancelled=false,interval=null;
+  const init=()=>{
+   if(cancelled||mapRef.current||!el.current||!window.L)return;
+   const L=window.L;
+   const map=L.map(el.current,{scrollWheelZoom:false,preferCanvas:true,zoomControl:true}).setView([46.5,9],4);
+   mapRef.current=map;
+   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© OpenStreetMap-Mitwirkende'}).addTo(map);
+   const renderer=L.canvas();
+   for(let i=0;i<data.routes.length;i++){
+    const r=data.routes[i],a=data.airports[r[0]],b=data.airports[r[1]];
+    if(!a||!b)continue;
+    const line=L.polyline([[a[0],a[1]],[b[0],b[1]]],{renderer,color:'#b9b9b9',opacity:.12,weight:1.3,interactive:false}).addTo(map);
+    lines.current.push({r,line});
+   }
+   for(const code of data.origins){
+    const a=data.airports[code];if(!a)continue;
+    const marker=L.circleMarker([a[0],a[1]],{renderer,radius:5,color:'#fff',weight:1.5,fillColor:'#242424',fillOpacity:1}).addTo(map);
+    marker.bindTooltip(a[2]+' ('+code+')');
+    marker.on('click',()=>pick.current(code));
+    markers.current.push({code,marker});
+   }
+   map.fitBounds([[29,-18],[57,38]],{padding:[15,15]});
+   setReady(true);setTimeout(()=>{if(!cancelled)map.invalidateSize()},200);
+  };
+  if(!document.querySelector('link[data-tandem-leaflet]')){
+   const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';css.dataset.tandemLeaflet='1';document.head.appendChild(css);
+  }
+  let script=document.querySelector('script[data-tandem-leaflet]');
+  if(!script){
+   script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+   script.dataset.tandemLeaflet='1';document.body.appendChild(script);
+  }
+  script.addEventListener('load',init);
+  if(window.L)init();
+  interval=setInterval(()=>{if(window.L){clearInterval(interval);init()}},250);
+  return ()=>{cancelled=true;clearInterval(interval);script?.removeEventListener('load',init);mapRef.current?.remove();mapRef.current=null;lines.current=[];markers.current=[];setReady(false)};
+ },[data]);
+ useEffect(()=>{
+  if(!ready)return;
+  const q=query.trim().toLocaleLowerCase('de');
+  for(const {r,line} of lines.current){
+   const b=data.airports[r[1]],highlight=r[0]===selected&&(airline==='ALL'||r[2]===airline)&&
+    (destination==='ALL'||b?.[3]===destination)&&
+    (!q||r[1].toLowerCase().includes(q)||b?.[2].toLocaleLowerCase('de').includes(q));
+   line.setStyle({color:highlight?(r[2]==='Ryanair'?RED:ORANGE):'#b8b8b8',weight:highlight?3.5:1.2,opacity:highlight?.91:.11});
+   if(highlight)line.bringToFront();
+  }
+  for(const {code,marker} of markers.current)marker.setStyle({radius:code===selected?8:5,fillColor:code===selected?RED:'#252525'});
+ },[ready,data,selected,airline,destination,query]);
+ return <div ref={el} className="ghf-map" aria-label="Interaktive Landkarte mit Direktflugrouten. Abflughäfen sind anklickbar." role="region"/>;
+}
+export default function FlugfinderClient({network}){
+ const data=network?.routes?.length?network:null;
+ const origins=data?.origins||[];
+ const [selected,setSelected]=useState('NUE'),[airline,setAirline]=useState('ALL'),[destination,setDestination]=useState('ALL'),[query,setQuery]=useState('');
+ const routeCount=useMemo(()=>data?.routes?.reduce((acc,r)=>({...acc,[r[0]]:(acc[r[0]]||0)+1}),{})||{},[data]);
+ const origin=origins.includes(selected)?selected:origins[0]||'';
+ const visible=useMemo(()=>{
+  if(!data)return[];
+  const q=query.trim().toLocaleLowerCase('de');
+  return data.routes.filter(r=>r[0]===origin&&(airline==='ALL'||r[2]===airline)&&
+   (destination==='ALL'||data.airports[r[1]]?.[3]===destination)&&
+   (!q||r[1].toLowerCase().includes(q)||data.airports[r[1]]?.[2].toLocaleLowerCase('de').includes(q)))
+   .sort((a,b)=>(data.airports[a[1]]?.[2]||a[1]).localeCompare(data.airports[b[1]]?.[2]||b[1],'de'));
+ },[data,origin,airline,destination,query]);
+ const countries=useMemo(()=>data?[...new Set(data.routes.map(r=>data.airports[r[1]]?.[3]).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'de')):[],[data]);
+ const groups=useMemo(()=>priority.map(code=>({code,list:origins.filter(i=>data?.airports[i]?.[3]===code)})),[data,origins]);
+ const date=data?.generatedAt?new Date(data.generatedAt).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+ return <><Header/><main className="ghf">
+  <header className="ghf-hero"><div className="ghf-eyebrow">TANDEMHOPPER / GROUNDHOPPING-TOOL</div>
+   <h1>FLUGFINDER<br/><span>FÜR GROUNDHOPPER.</span></h1>
+   <p>Wohin geht der nächste Fußballtrip? Hier findest du die aktuell in den Streckennetzen von Ryanair und easyJet geführten Direktverbindungen ab Deutschland, Eindhoven, Brüssel, Charleroi, Luxemburg, Österreich und der Schweiz.</p>
+   <div className="ghf-meta">{data?<><b>{data.routes.length.toLocaleString('de-DE')} Strecken</b><span>·</span><b>{origins.length} Abflughäfen</b><span>·</span>Datensnapshot vom {date}</>:'Die Streckendaten konnten nicht geladen werden.'}</div>
+  </header>
+  <div className="ghf-explainer"><b>SO FUNKTIONIERT'S:</b> Abflughafen auswählen oder auf einen Flughafenpunkt auf der Karte klicken. Die passenden Linien leuchten rot für Ryanair und orange für easyJet auf. Alle anderen Verbindungen treten in den Hintergrund.</div>
+  {!data?<div className="ghf-error">Die Flugroutendaten stehen gerade nicht zur Verfügung. Bitte versuche es erneut.</div>:
+  <section className="ghf-workspace" aria-label="Interaktiver Flugfinder">
+   <div className="ghf-mapcol"><div className="ghf-maphead"><b>STRECKENKARTE</b><span>Direktflüge · nicht tatsächlicher Flugweg</span></div>
+    <NetworkMap data={data} selected={origin} airline={airline} destination={destination} query={query} onSelect={setSelected}/>
+    <div className="ghf-legend"><span><i style={{background:RED}}/> Ryanair</span><span><i style={{background:ORANGE}}/> easyJet</span><small>Karte: © OpenStreetMap-Mitwirkende · Flughafenpositionen: OurAirports</small></div>
+   </div>
+   <div className="ghf-panel"><h2>FLÜGE FINDEN</h2>
+    <label htmlFor="gh-origin">Abflughafen</label>
+    <select id="gh-origin" value={origin} onChange={e=>setSelected(e.target.value)}>
+     {groups.map(g=><optgroup key={g.code} label={countryName(g.code)}>{g.list.map(code=><option key={code} value={code}>{data.airports[code][2]} ({code}) · {routeCount[code]||0}</option>)}</optgroup>)}
+    </select>
+    <label htmlFor="gh-airline">Airline</label>
+    <select id="gh-airline" value={airline} onChange={e=>setAirline(e.target.value)}><option value="ALL">Ryanair und easyJet</option><option value="Ryanair">Ryanair</option><option value="easyJet">easyJet</option></select>
+    <label htmlFor="gh-country">Zielland</label>
+    <select id="gh-country" value={destination} onChange={e=>setDestination(e.target.value)}><option value="ALL">Alle Länder</option>{countries.map(code=><option key={code} value={code}>{countryName(code)}</option>)}</select>
+    <label htmlFor="gh-query">Zielort oder Flughafen-Code</label>
+    <input id="gh-query" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="z. B. Manchester, Bari, RBA"/>
+    <div className="ghf-count"><strong>{visible.length} {visible.length===1?'Verbindung':'Verbindungen'}</strong><span>ab {data.airports[origin]?.[2]}</span></div>
+    <div className="ghf-list">
+     {visible.map((r,i)=>{
+      const to=data.airports[r[1]];
+      const url=r[2]==='Ryanair'?airlineSource.Ryanair:airlineSource.easyJet+'?rmo='+r[0];
+      return <a className="ghf-card" href={url} target="_blank" rel="noopener noreferrer" key={r.join('-')+'-'+i}>
+       <span className="ghf-airline" style={{color:r[2]==='Ryanair'?RED:ORANGE}}>{r[2]}</span>
+       <strong>{to?.[2]||r[1]} <small>{r[1]}</small></strong>
+       <span className="ghf-country">{countryName(to?.[3])}{r[2]==='Ryanair'&&r[3]===1?' · Saisonal gemeldet':''}</span>
+       <em>Strecke bei der Airline prüfen ↗</em>
+      </a>
+     })}
+     {!visible.length&&<p className="ghf-empty">Für diesen Flughafen und diese Filter sind im erfassten Streckennetz keine Direktverbindungen aufgeführt. Das ist keine Aussage über Verbindungen an einem konkreten Reisetag.</p>}
+    </div>
+   </div>
+  </section>}
+  <section className="ghf-footer">
+   <h2>WICHTIG VOR DER BUCHUNG</h2>
+   <p>Die Karte zeigt Strecken, die in den offiziellen Netzübersichten der Airlines geführt werden – keine live geprüften Flugtage, Preise oder freie Sitzplätze. Saisonale Verbindungen sind möglicherweise nur für Teile des Jahres buchbar. easyJet stellt in der verwendeten Streckenübersicht keine durchgehenden Saisondaten bereit; dort verzichten wir bewusst auf die Kennzeichnung „ganzjährig“.</p>
+   <p>Die Daten stammen aus den Streckennetzen von <a href={airlineSource.Ryanair} target="_blank" rel="noopener noreferrer">Ryanair</a> und <a href={airlineSource.easyJet} target="_blank" rel="noopener noreferrer">easyJet</a>. Die Standorte wurden anhand der Flughafenkoordinaten von <a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a> abgeglichen. Der Datensatz kann sich zwischen Aktualisierungen ändern.</p>
+   <h2>NOCH MEHR FÜR GROUNDHOPPER</h2><p>Als Nächstes sollen eine Umkreissuche und die Verknüpfung mit Spielterminen folgen. Bis dahin findest du weitere Reiseinformationen im <a href="/laender">Länderkompass</a> und Fußballtermine bei unseren <a href="/kalender">Spieltipps</a>.</p>
+  </section>
+ </main><Footer/>
+ <style>{` .ghf{background:#fbfaf7;color:#191919;min-height:75vh}.ghf-hero{max-width:1450px;padding:70px 28px 48px;margin:auto}.ghf-eyebrow{font:800 13px Inter,Arial,sans-serif;letter-spacing:.11em;color:#b02a20}.ghf-hero h1{font:900 clamp(59px,7vw,118px)/.87 'Barlow Condensed',Impact,sans-serif;margin:26px 0}.ghf-hero h1 span{color:#b02a20}.ghf-hero>p{max-width:930px;font:500 clamp(18px,2vw,24px)/1.5 Inter,Arial,sans-serif}.ghf-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font:500 13px Inter,Arial,sans-serif;color:#666;margin-top:30px}.ghf-meta b{color:#222}.ghf-explainer{background:#efece5;padding:20px max(3vw,20px);font:500 14px/1.6 Inter,Arial,sans-serif}.ghf-explainer b{color:#b02a20}.ghf-error{padding:80px;text-align:center}.ghf-workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(335px,.85fr);max-width:1550px;margin:auto;padding:36px 22px 65px;gap:0}.ghf-mapcol,.ghf-panel{background:white;border:1px solid #d5d5d5;min-width:0}.ghf-panel{border-left:0;padding:24px}.ghf-maphead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px;font:800 13px Inter,Arial,sans-serif}.ghf-maphead span{font:500 12px Inter,Arial,sans-serif;color:#858585}.ghf-map{height:670px;background:#e6e9e9}.ghf-legend{display:flex;flex-wrap:wrap;gap:16px;padding:14px;font:700 12px Inter,Arial,sans-serif}.ghf-legend span{display:flex;gap:6px;align-items:center}.ghf-legend i{width:24px;height:3px;display:inline-block}.ghf-legend small{font:400 11px/1.5 Inter,Arial,sans-serif;color:#888}.ghf-panel h2,.ghf-footer h2{font:900 37px/1.1 'Barlow Condensed',Impact,sans-serif;margin:0 0 16px}.ghf-panel label{display:block;font:800 12px Inter,Arial,sans-serif;margin:15px 0 7px}.ghf-panel select,.ghf-panel input{padding:12px;width:100%;border:1px solid #c9c9c9;border-radius:0;background:#fff;color:#161616;font:500 14px Inter,Arial,sans-serif;min-height:45px}.ghf-count{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:2px solid #222;margin-top:24px;padding-top:15px}.ghf-count strong{font:900 23px 'Barlow Condensed',Impact,sans-serif}.ghf-count span{font:500 12px Inter,Arial,sans-serif;color:#666}.ghf-list{overflow-y:auto;max-height:420px;scrollbar-color:#bbb transparent}.ghf-card{display:block;border-bottom:1px solid #e2e2e2;padding:15px 3px;text-decoration:none;color:inherit}.ghf-card:hover{background:#fbf6f1}.ghf-airline{font:800 11px Inter,Arial,sans-serif}.ghf-card strong{display:block;font:800 26px 'Barlow Condensed',Impact,sans-serif;margin:4px 0}.ghf-card strong small{font:600 11px Inter,Arial,sans-serif;color:#888}.ghf-country{display:block;color:#777;font:500 12px Inter,Arial,sans-serif}.ghf-card em{display:block;font:700 11px Inter,Arial,sans-serif;color:#b02a20;font-style:normal;margin-top:8px}.ghf-empty{font:400 14px/1.6 Inter,Arial,sans-serif;color:#666;padding:15px 2px}.ghf-footer{max-width:950px;margin:auto;padding:25px 24px 95px}.ghf-footer h2{margin-top:30px}.ghf-footer p{font:400 17px/1.75 Inter,Arial,sans-serif}.ghf-footer a{color:#b02a20;font-weight:700}@media(max-width:980px){.ghf-workspace{grid-template-columns:1fr}.ghf-panel{border-left:1px solid #ddd;border-top:0}.ghf-map{height:490px}}@media(max-width:600px){.ghf-hero{padding:48px 18px 30px}.ghf-hero h1{font-size:58px}.ghf-workspace{padding:18px 12px 40px}.ghf-map{height:360px}.ghf-maphead{align-items:flex-start;flex-direction:column}.ghf-panel{padding:18px}.ghf-list{max-height:450px}} `}</style></>;
+}

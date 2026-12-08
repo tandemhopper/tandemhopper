@@ -4,12 +4,16 @@ import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 
 const RED='#b02a20',ORANGE='#f27c22',TEAL='#087f82';
+const WEEKDAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+const AIRLINES={Ryanair:{url:'https://www.ryanair.com/gb/en/flights',status:'active'},easyJet:{url:'https://www.easyjet.com/en/routemap',status:'active'},Transavia:{url:'https://www.transavia.com/destinations/en-nl',status:'pending'},Vueling:{url:'https://www.vueling.com/en/deals-destination-map',status:'pending'},Volotea:{url:'https://www.volotea.com/en/destinations/',status:'pending'},Eurowings:{url:'https://www.eurowings.com/de/entdecken/reiseziele/flugplan.html',status:'pending'}};
+const monthOptions=()=>{const d=new Date();return Array.from({length:12},(_,i)=>{const a=new Date(d.getFullYear(),d.getMonth()+i,1);return {value:a.getFullYear()+'-'+String(a.getMonth()+1).padStart(2,'0'),label:a.toLocaleDateString('de-DE',{month:'long',year:'numeric'})}})};
+const verifiedDaysKey=(r,month)=>r[0]+'-'+r[1]+'-'+month;
 const COUNTRY_NAMES={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',BE:'Belgien',LU:'Luxemburg',NL:'Niederlande'};
 const priority=['DE','NL','BE','LU','AT','CH'];
 const intlNames=typeof Intl!=='undefined'&&Intl.DisplayNames?new Intl.DisplayNames(['de'],{type:'region'}):null;
 const countryName=code=>{if(!code)return 'Land nicht angegeben';try{return COUNTRY_NAMES[code]||intlNames?.of(code)||code}catch{return code}};
-const airlineSource={Ryanair:'https://www.ryanair.com/gb/en/flights',easyJet:'https://www.easyjet.com/en/routemap'};
-function NetworkMap({data,selected,mode,airline,country,query,onSelect}){
+const airlineSource=Object.fromEntries(Object.entries(AIRLINES).map(([key,v])=>[key,v.url]));
+function NetworkMap({data,selected,mode,airline,country,query,season,weekday,month,scheduleCache,scheduleReady,onSelect}){
  const el=useRef(null),mapRef=useRef(null),lines=useRef([]),markers=useRef([]),pick=useRef(onSelect);
  const [ready,setReady]=useState(false);
  const destinationCodes=useMemo(()=>data?[...new Set(data.routes.map(r=>r[1]))].sort():[],[data]);
@@ -66,9 +70,11 @@ function NetworkMap({data,selected,mode,airline,country,query,onSelect}){
   const q=query.trim().toLocaleLowerCase('de');
   for(const {r,line} of lines.current){
    const otherCode=mode==='outbound'?r[1]:r[0],other=data.airports[otherCode];
+   const dayMatch=weekday==='ALL'||(scheduleReady&&r[2]==='Ryanair'&&Array.isArray(scheduleCache[verifiedDaysKey(r,month)])&&scheduleCache[verifiedDaysKey(r,month)].includes(Number(weekday)));
    const highlighted=(mode==='outbound'?r[0]===selected:r[1]===selected)&&
     (airline==='ALL'||r[2]===airline)&&
     (country==='ALL'||other?.[3]===country)&&
+    (season==='ALL'||(r[2]==='Ryanair'&&r[3]===1))&&dayMatch&&
     (!q||otherCode.toLowerCase().includes(q)||other?.[2].toLocaleLowerCase('de').includes(q));
    line.setStyle({color:highlighted?(r[2]==='Ryanair'?RED:ORANGE):'#b8b8b8',weight:highlighted?3.5:1.2,opacity:highlighted?.94:.08});
    if(highlighted)line.bringToFront();
@@ -84,7 +90,7 @@ function NetworkMap({data,selected,mode,airline,country,query,onSelect}){
     node.style.pointerEvents=kind===activeKind?'auto':'none';
    }
   }
- },[ready,data,selected,mode,airline,country,query]);
+ },[ready,data,selected,mode,airline,country,query,season,weekday,month,scheduleCache,scheduleReady]);
  return <div ref={el} className="ghf-map" aria-label="Interaktive Landkarte: schwarze Quadrate für Abflughäfen, türkise Kreise für Ziele. Je nach Suchrichtung sind Flughäfen anklickbar." role="region"/>;
 }
 export default function FlugfinderClient({network}){
@@ -94,6 +100,12 @@ export default function FlugfinderClient({network}){
  const [selectedOrigin,setSelectedOrigin]=useState('NUE');
  const [selectedTarget,setSelectedTarget]=useState('MAN');
  const [airline,setAirline]=useState('ALL'),[country,setCountry]=useState('ALL'),[query,setQuery]=useState('');
+ const [season,setSeason]=useState('ALL');
+ const [weekday,setWeekday]=useState('ALL');
+ const [month,setMonth]=useState(()=>monthOptions()[0].value);
+ const [scheduleCache,setScheduleCache]=useState({});
+ const [scheduleStatus,setScheduleStatus]=useState('idle');
+ const months=useMemo(monthOptions,[]);
  const routeCount=useMemo(()=>{
   const counts={};
   if(data)for(const r of data.routes)counts[r[0]]=(counts[r[0]]||0)+1;
@@ -113,16 +125,50 @@ export default function FlugfinderClient({network}){
   if(mode==='outbound'&&kind==='origin')setSelectedOrigin(code);
   if(mode==='inbound'&&kind==='destination')setSelectedTarget(code);
  };
- const visible=useMemo(()=>{
+ const baseVisible=useMemo(()=>{
   if(!data)return[];
   const q=query.trim().toLocaleLowerCase('de');
   const otherIndex=mode==='outbound'?1:0;
   return data.routes.filter(r=>(mode==='outbound'?r[0]===origin:r[1]===target)&&
    (airline==='ALL'||r[2]===airline)&&
    (country==='ALL'||data.airports[r[otherIndex]]?.[3]===country)&&
+   (season==='ALL'||(r[2]==='Ryanair'&&r[3]===1))&&
    (!q||r[otherIndex].toLowerCase().includes(q)||data.airports[r[otherIndex]]?.[2].toLocaleLowerCase('de').includes(q)))
    .sort((a,b)=>(data.airports[a[otherIndex]]?.[2]||a[otherIndex]).localeCompare(data.airports[b[otherIndex]]?.[2]||b[otherIndex],'de'));
- },[data,mode,origin,target,airline,country,query]);
+ },[data,mode,origin,target,airline,country,query,season]);
+ useEffect(()=>{
+  if(weekday==='ALL'){setScheduleStatus('idle');return;}
+  let cancelled=false;
+  const ry=baseVisible.filter(r=>r[2]==='Ryanair');
+  const missing=ry.filter(r=>!(verifiedDaysKey(r,month) in scheduleCache));
+  if(!missing.length){setScheduleStatus('ready');return;}
+  setScheduleStatus('loading');
+  (async()=>{
+   const fetched={};
+   let cursor=0;
+   async function worker(){
+    while(cursor<missing.length&&!cancelled){
+     const r=missing[cursor++],key=verifiedDaysKey(r,month);
+     try{
+      const response=await fetch('/api/flugfinder/ryanair-timetable?from='+r[0]+'&to='+r[1]+'&month='+month);
+      if(!response.ok)throw Error('Timetable HTTP '+response.status);
+      const schedule=await response.json();
+      fetched[key]=Array.isArray(schedule.days)?[...new Set(schedule.days.map(d=>d.weekday).filter(d=>Number.isInteger(d)&&d>=0&&d<=6))]:null;
+     }catch{fetched[key]=null}
+    }
+   }
+   await Promise.all(Array.from({length:Math.min(6,missing.length)},()=>worker()));
+   if(!cancelled){setScheduleCache(old=>({...old,...fetched}));setScheduleStatus('ready');}
+  })();
+  return()=>{cancelled=true};
+ // Cache is intentionally omitted: adding results during this request must not restart it.
+ },[weekday,month,baseVisible]);
+ const scheduleReady=weekday==='ALL'||scheduleStatus==='ready';
+ const visible=useMemo(()=>{
+  if(weekday==='ALL'||!scheduleReady)return baseVisible;
+  return baseVisible.filter(r=>r[2]==='Ryanair'&&Array.isArray(scheduleCache[verifiedDaysKey(r,month)])&&scheduleCache[verifiedDaysKey(r,month)].includes(Number(weekday)));
+ },[baseVisible,weekday,month,scheduleCache,scheduleReady]);
+ const unknownDays=weekday==='ALL'?0:baseVisible.filter(r=>r[2]!=='Ryanair'||(scheduleReady&&scheduleCache[verifiedDaysKey(r,month)]===null)).length;
  const countries=useMemo(()=>data?[...new Set(data.routes.map(r=>data.airports[r[mode==='outbound'?1:0]]?.[3]).filter(Boolean))].sort((a,b)=>countryName(a).localeCompare(countryName(b),'de')):[],[data,mode]);
  const groups=useMemo(()=>priority.map(code=>({code,list:origins.filter(i=>data?.airports[i]?.[3]===code)})),[data,origins]);
  const targetGroups=useMemo(()=>{

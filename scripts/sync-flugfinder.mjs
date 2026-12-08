@@ -94,13 +94,13 @@ for(const row of extra.routes){
 // is explicitly partial; neither carrier's day-by-day flights are verified here.
 const partnerSnapshotPath='data/flugfinder-partner-routes.json.gz.b64';
 const partner=JSON.parse(gunzipSync(Buffer.from((await fs.readFile(partnerSnapshotPath,'utf8')).trim(),'base64')).toString('utf8'));
-if(!/^20\\d\\d-\\d\\d-\\d\\d$/.test(partner.verifiedAt||'')||!Array.isArray(partner.routes))throw Error('Invalid partner routes snapshot');
+if(!/^20\d\d-\d\d-\d\d$/.test(partner.verifiedAt||'')||!Array.isArray(partner.routes))throw Error('Invalid partner routes snapshot');
 const partnerSources={url:partner.source,verifiedAt:partner.verifiedAt,description:partner.sourceDescription};
 for(const entry of partner.routes){
  const [from,to,airline,startDate,endDate]=entry;
  if(!['Volotea','Eurowings'].includes(airline)||!/^[A-Z]{3}$/.test(from||'')||!/^[A-Z]{3}$/.test(to||''))
    throw Error('Malformed partner market');
- if(!/^20\\d\\d-\\d\\d-\\d\\d$/.test(startDate||'')||!/^20\\d\\d-\\d\\d-\\d\\d$/.test(endDate||'')||startDate>endDate)
+ if(!/^20\d\d-\d\d-\d\d$/.test(startDate||'')||!/^20\d\d-\d\d-\d\d$/.test(endDate||'')||startDate>endDate)
    throw Error('Invalid partner market dates '+from+'-'+to);
  if(!targets.has(from))throw Error('Invalid partner market origin '+from);
  if(endDate<new Date().toISOString().slice(0,10))continue;

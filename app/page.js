@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import HeroRotator from '../components/HeroRotator'
-import {getArticles} from '../lib/sanity'
+import {getArticles,sanityClient} from '../lib/sanity'
 import {imageUrl} from '../lib/imageUrl'
 import {absoluteUrl} from '../lib/site'
 
@@ -62,8 +62,12 @@ export async function generateMetadata(){
 export default async function Home(){
   const articles = await getArticles()
   const heroArticles = selectHeroArticles(articles)
-  const news = articles.filter(article => article.categoryKey==='fankultur').slice(0,4)
-  const latest = articles.filter(article => article.categoryKey==='spielbericht').slice(0,4)
+  const latest = [...articles].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,6)
+  let flightImage='/assets/flugrouten-airplane-start.svg'
+  try{
+    const settings=await sanityClient.fetch('*[_id == "flightRoutesSettings" && _type == "flightRoutesSettings"][0]{"url":heroImage.asset->url}',{},{next:{revalidate:300}})
+    if(settings?.url)flightImage=imageUrl(settings.url,900,80)
+  }catch{}
   const heroItems = heroArticles.map(article=>({
     slug:article.slug,
     title:article.title,
@@ -76,38 +80,27 @@ export default async function Home(){
 
   return <><Header/><main className="portal-home">
     <HeroRotator items={heroItems}/>
-    <section className="portal-planning" aria-labelledby="planning-title">
-      <div className="portal-section-head"><h2 id="planning-title">DEINE NÄCHSTE FUSSBALLREISE</h2><Link href="/ueber-uns">UNSER PROJEKT →</Link></div>
-      <div className="portal-tools">
-        <Link className="portal-tool" href="/kalender">
-          <div className="portal-tool-image"><img src="/assets/grounds-oldschool.jpg" alt="" loading="lazy" decoding="async"/><span>01 / SPIELE</span></div>
-          <div className="portal-tool-copy"><div><h3>SPIELTIPPS</h3><p>Derbys, Fanszenen und besondere Termine.</p></div><span className="portal-tool-arrow" aria-hidden="true">→</span></div>
-        </Link>
-        <Link className="portal-tool" href="/laender">
-          <div className="portal-tool-image"><img src="/assets/unterwegs.jpg" alt="" loading="lazy" decoding="async"/><span>02 / LÄNDER</span></div>
-          <div className="portal-tool-copy"><div><h3>LÄNDERKOMPASS</h3><p>Stadien, Tickets und Reisetipps weltweit.</p></div><span className="portal-tool-arrow" aria-hidden="true">→</span></div>
-        </Link>
-        <Link className="portal-tool" href="/flugfinder">
-          <div className="portal-tool-image portal-tool-flight">
-            <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="route-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" strokeOpacity=".09"/></pattern></defs><rect width="360" height="150" fill="url(#route-grid)"/><g fill="none" stroke="#d9948a" strokeWidth="1.5" strokeDasharray="4 5"><path d="M58 123Q115 -8 294 43M120 133Q175 15 294 43M231 119Q245 71 294 43M294 43Q325 47 350 13"/></g><g fill="#f3eee6"><circle cx="58" cy="123" r="3"/><circle cx="120" cy="133" r="3"/><circle cx="231" cy="119" r="3"/></g><circle cx="294" cy="43" r="15" fill="none" stroke="#d9948a" strokeOpacity=".6"/><circle cx="294" cy="43" r="6" fill="#d9948a"/><path d="m210 28-12 24 6 2 9-9 13 8 4-2-10-12 9-9-3-4-10 5-6-3Z" fill="#fff" opacity=".8"/></svg>
-            <span>03 / ANREISE</span>
-          </div>
-          <div className="portal-tool-copy"><div><h3>FLUGFINDER</h3><p>Direktverbindungen für die nächste Tour.</p></div><span className="portal-tool-arrow" aria-hidden="true">→</span></div>
-        </Link>
-      </div>
-      <div className="portal-quick"><Link href="/geschichten#suche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5 5"/></svg> BERICHTE SUCHEN <span>→</span></Link><a href="https://whatsapp.com/channel/0029Vb8tvGq29756PquCbC1F" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z"/><path d="M9 8c0 3 3 6 6 7"/></svg> NEWS PER WHATSAPP <span>→</span></a></div>
+    <section className="home-tools" aria-label="Groundhopping-Reiseplanung">
+      {[
+        {href:'/kalender',image:'/assets/grounds-oldschool.jpg',title:'SPIELTIPPS',text:'Derbys, Fanszenen & besondere Termine'},
+        {href:'/laender',image:'/assets/unterwegs.jpg',title:'LÄNDERKOMPASS',text:'Stadien, Tickets & Reisetipps'},
+        {href:'/flugfinder',image:flightImage,title:'FLUGFINDER',text:'Direktverbindungen für deine nächste Tour'}
+      ].map(tool=><Link className="home-tool" href={tool.href} key={tool.href}>
+        <img src={tool.image} alt="" loading="lazy" decoding="async"/>
+        <div className="home-tool-copy"><div><h2>{tool.title}</h2><p>{tool.text}</p></div><span aria-hidden="true">→</span></div>
+      </Link>)}
     </section>
-
-    <section className="latest">
-      <div className="section-head"><h2>AKTUELLE KURZMELDUNGEN</h2><Link href="/geschichten?filter=fankultur">ALLE MELDUNGEN →</Link></div>
-      <div className="story-grid portal-editorial-grid">{news.map(a=><Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero&&<img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/>}<div><span className="tag">{a.tag.toUpperCase()}</span><h3>{a.title.toUpperCase()}</h3><time>{a.dateDisplay||a.displayDate}</time></div></Link>)}</div>
-    </section>
-
-    <section className="latest">
-      <div className="section-head"><h2>NEUESTE SPIELBERICHTE</h2><Link href="/geschichten?filter=spielbericht">ALLE SPIELBERICHTE →</Link></div>
-      <div className="story-grid portal-editorial-grid">{latest.map(a=>{
-        const facts=[a.result,a.attendance?`${a.attendance} ZUSCHAUER`:null].filter(Boolean).join(' · ')
-        return <Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero && <img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/>}<div><span className="tag">{a.tag.toUpperCase()}</span><h3>{a.shortTitle.toUpperCase()}</h3>{facts&&<p className="story-facts">{facts}</p>}<time>{a.displayDate || a.dateDisplay}</time></div></Link>
+    <section className="latest home-latest" aria-labelledby="latest-title">
+      <div className="home-latest-head"><h2 id="latest-title">NEUESTE BERICHTE</h2><Link href="/geschichten">ALLE BERICHTE →</Link></div>
+      <nav className="home-archive-links" aria-label="Berichte nach Kategorie">
+        <Link href="/geschichten">ALLE</Link><Link href="/geschichten?filter=spielbericht">SPIELBERICHTE</Link><Link href="/geschichten?filter=fankultur">KURZMELDUNGEN</Link><Link href="/geschichten?filter=reisen">REISEN</Link><Link className="home-search-link" href="/geschichten#suche">BERICHTE SUCHEN →</Link>
+      </nav>
+      <div className="story-grid portal-editorial-grid home-article-grid">{latest.map(a=>{
+        const category=a.categoryKey==='spielbericht'?'SPIELBERICHT':a.categoryKey==='fankultur'?'KURZMELDUNG':a.categoryKey==='reisen'?'REISEN':(a.category||'BERICHT').toUpperCase()
+        return <Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>
+          {a.hero?<img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/>:<div className="home-article-placeholder" aria-hidden="true">TANDEMHOPPER</div>}
+          <div><span className="tag">{category}</span><h3>{a.title}</h3><time>{a.dateDisplay||a.displayDate}</time></div>
+        </Link>
       })}</div>
     </section>
   </main><Footer/></>

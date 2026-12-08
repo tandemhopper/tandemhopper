@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
 
 const sources = {
   ryanairRoutes:'https://services-api.ryanair.com/views/locate/3/routes',
@@ -94,6 +94,13 @@ const snapshot={
  sources, stats, origins, airports, routes:cleaned
 };
 if(cleaned.length<500||counts.Ryanair<300||counts.easyJet<200||stats.missingCoordinates>30)throw Error('Bad output: '+JSON.stringify(stats));
+try{
+ const previous=JSON.parse(gunzipSync(Buffer.from((await fs.readFile('data/flugfinder-routes-current.json.gz.b64','utf8')).trim(),'base64')).toString('utf8'));
+ if(previous?.routes?.length && cleaned.length < previous.routes.length * .85)
+  throw new Error('More than 15% of published routes disappeared; manual review required');
+}catch(e){
+ if(e.code !== 'ENOENT')throw e;
+}
 await fs.mkdir('data',{recursive:true});
 await fs.writeFile('data/flugfinder-routes-snapshot.json',JSON.stringify(snapshot));
 await fs.writeFile('data/flugfinder-routes-current.json.gz.b64',gzipSync(Buffer.from(JSON.stringify(snapshot)),{level:9}).toString('base64'));

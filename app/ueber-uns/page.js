@@ -5,7 +5,7 @@ import styles from './about.module.css'
 
 export const metadata={
   title:'Über Tandemhopper',
-  description:'Tandemhopper steht für Groundhopping, Fankultur, Fußballreisen und Geschichten, die dort anfangen, wo die normale Spielberichterstattung oft aufhört.',
+  description:'Tandemhopper ist ein privates Groundhopping-Projekt: Spieltipps, Fankultur, Länderkompass, Reiseplanung und aktuelle Informationen für Fußballreisende.',
   alternates:{canonical:'/ueber-uns'},
   openGraph:{
     type:'website',
@@ -32,7 +32,7 @@ export default function About(){
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>ÜBER TANDEMHOPPER</p>
           <h1>GEHT’S RAUS,<br/>SCHAUT’S FUSSBALL.</h1>
-          <p className={styles.heroIntro}>Grounds sammeln. Hinschauen, was rundherum passiert. Geschichten erzählen.</p>
+          <p className={styles.heroIntro}>Grounds sammeln. Geschichten erzählen. Und anderen dabei helfen, ihre nächste Fußballreise zu planen.</p>
         </div>
         <div className={styles.heroImage}>
           <img src="/assets/grounds-oldschool.jpg" alt="Zuschauer an einem alten Fußballplatz"/>
@@ -40,20 +40,20 @@ export default function About(){
       </section>
 
       <section className={styles.intro}>
-        <p className={styles.lead}>Tandemhopper ist mein Projekt rund um Groundhopping, Fankultur und Fußballreisen. Natürlich geht es um Stadien und Spiele. Mindestens genauso interessieren mich aber die Dinge daneben: Fanszenen, besondere Spieltage, ungewöhnliche Orte und Geschichten, die in keinem Liveticker auftauchen.</p>
+        <p className={styles.lead}>Tandemhopper ist ein privates Hobbyprojekt rund um Groundhopping, Fankultur und Fußballreisen. Unsere Idee ist es, nach und nach ein Portal aufzubauen, das anderen Hoppern wirklich weiterhilft – von der ersten Reiseidee bis zur Eintrittskarte. Informationen, die man sich sonst mühsam aus verschiedenen Quellen zusammensuchen muss, möchten wir möglichst übersichtlich an einem Ort bündeln.</p>
         <div className={styles.split}>
           <div className={styles.copyBlock}>
             <p className={styles.eyebrow}>MEHR ALS EIN WEITERER GROUND</p>
-            <h2>NICHT NUR ABHAKEN, WO ICH WAR.</h2>
-            <p>Ich fahre zu großen Europapokalabenden genauso wie in Ligen, Regionen und Wettbewerbe, die in der üblichen Fußballberichterstattung kaum auftauchen.</p>
-            <p>Mich interessiert nicht nur, dass irgendwo gespielt wird, sondern warum ein Spiel, ein Stadion oder eine Fanszene gerade interessant ist. Deshalb darf ein Bericht hier auch mal deutlich tiefer gehen als Groundnummer, Bierpreis und ein kurzer Satz zur Stimmung.</p>
+            <h2>NICHT NUR ABHAKEN, WO WIR WAREN.</h2>
+            <p>Wir sind bei großen Europapokalabenden genauso gerne unterwegs wie in Ligen, Regionen und Wettbewerben, die in der üblichen Fußballberichterstattung kaum auftauchen.</p>
+            <p>Uns interessiert nicht nur, dass irgendwo gespielt wird, sondern warum ein Spiel, ein Stadion oder eine Fanszene gerade interessant ist. Deshalb darf ein Bericht hier auch mal deutlich tiefer gehen als Groundnummer, Bierpreis und ein kurzer Satz zur Stimmung.</p>
           </div>
           <div className={styles.copyBlock}>
             <p className={styles.eyebrow}>WENN AM ANFANG EINE FRAGE STEHT</p>
             <h2>MANCHMAL WIRD AUS EINEM SPIEL EINE RECHERCHE.</h2>
-            <p>Bei manchen Themen habe ich bewusst einen journalistischeren Anspruch. Dann steht am Anfang nicht unbedingt ein Spielplan, sondern eine Frage.</p>
+            <p>Bei manchen Themen haben wir bewusst einen journalistischen Anspruch. Dann steht am Anfang nicht unbedingt ein Spielplan, sondern eine Frage.</p>
             <p className={styles.question}>Was passiert dort gerade? Warum passiert es? Und was sagen die Menschen vor Ort dazu?</p>
-            <p>Wenn es dafür sinnvoll ist, reise ich hin, suche lokale Quellen, spreche mit Leuten und versuche ein Bild zu bekommen, das über die schnelle Mainstream-Meldung hinausgeht – und auch über den klassischen Groundhopping-Bericht.</p>
+            <p>Wenn es dafür sinnvoll ist, reisen wir hin, suchen lokale Quellen, sprechen mit Leuten und versuchen, ein Bild zu bekommen, das über die schnelle Mainstream-Meldung hinausgeht – und auch über den klassischen Groundhopping-Bericht.</p>
           </div>
         </div>
       </section>
@@ -79,8 +79,8 @@ export default function About(){
           <p className={styles.statement}>KEIN GROSSES MEDIUM. KEINE REDAKTION.</p>
         </div>
         <div className={styles.storyText}>
-          <p>Hinter Tandemhopper steckt ein persönliches Projekt. Das meiste entsteht unterwegs: Spielpläne durchforsten, Zugverbindungen zusammensetzen, fotografieren, recherchieren, schreiben – und gelegentlich feststellen, dass das interessanteste Spiel des Wochenendes selbstverständlich an einem Ort stattfindet, von dem sonntags kein Zug mehr zurückfährt.</p>
-          <p>Von den Niederlanden aus geht es regelmäßig zu Fußballspielen in den Benelux-Ländern, Deutschland, Europa und darüber hinaus. Manche Reisen sind lange geplant. Andere beginnen mit einem Spiel, das am selben Morgen irgendwo aufgetaucht ist.</p>
+          <p>Wir sind selbst Groundhopper und betreiben Tandemhopper in unserer Freizeit. Wir sind weder ein professionelles Fußballmedium noch ein Reisebüro. Vieles lernen wir erst beim Ausprobieren. Die Idee dahinter ist ziemlich einfach: Wenn wir ohnehin Spielpläne durchforsten, nach Tickets suchen und Reisen planen, können wir das Wissen auch mit anderen teilen.</p>
+          <p>Von den Niederlanden aus geht es regelmäßig zu Fußballspielen in den Benelux-Ländern, Deutschland, Europa und darüber hinaus. Dabei kennen wir auch die weniger unterhaltsame Seite des Hobbys: unauffindbare Spielpläne, unklare Ticketregeln und die Feststellung, dass sonntags natürlich kein Zug mehr zurückfährt.</p>
           <p><strong>Der rote Faden bleibt derselbe:</strong> hinfahren, genau hinschauen und hinterher möglichst etwas erzählen, das man nicht schon überall gelesen hat.</p>
         </div>
       </section>
@@ -104,40 +104,46 @@ export default function About(){
         <div className={styles.formatsHead}>
           <div>
             <p className={styles.eyebrow}>WAS DU HIER FINDEST</p>
-            <h2>FUSSBALL HAT MEHR ALS EINE GUTE GESCHICHTE.</h2>
+            <h2>EIN PORTAL FÜR GROUNDHOPPER.</h2>
           </div>
-          <p>Deshalb ist Tandemhopper bewusst nicht auf eine Liga, ein Land oder eine Art von Ground festgelegt. Interessant ist, was etwas zu erzählen hat – nicht, wie groß der Name auf dem Ticket ist.</p>
+          <p>Wir möchten nicht nur von unseren eigenen Reisen erzählen, sondern euch auch bei euren helfen. Dafür entstehen verschiedene Angebote, die sich gegenseitig ergänzen. Manche laufen bereits, andere sind noch im Versuchsstadium.</p>
         </div>
         <div className={styles.formatGrid}>
           <article className={styles.formatCard}>
             <span className={styles.formatNo}>01</span>
             <h3>SPIELBERICHTE</h3>
-            <p>Nicht zwingend Minute 1 bis 90. Lieber die Dinge, die einen Spieltag wirklich besonders gemacht haben.</p>
+            <p>Eigene Eindrücke aus Stadien und Kurven, Hintergründe zu Fanszenen und Geschichten aus Fußballregionen, über die sonst wenig berichtet wird.</p>
             <Link href="/geschichten?filter=spielbericht">BERICHTE LESEN →</Link>
           </article>
           <article className={styles.formatCard}>
             <span className={styles.formatNo}>02</span>
-            <h3>FANKULTUR</h3>
-            <p>Fanszenen, Ultras, Choreos, Pyro, Proteste und Entwicklungen – möglichst mit lokalen Quellen und Kontext.</p>
-            <Link href="/geschichten?filter=fankultur">KURZMELDUNGEN →</Link>
+            <h3>KURZMELDUNGEN</h3>
+            <p>Aktuelles aus der Fußballwelt, das für Hopper relevant ist: Terminierungen, Gästefanverbote, Boykotte, Stadionwechsel, neue Wettbewerbe und Entwicklungen in Fanszenen.</p>
+            <Link href="/geschichten?filter=fankultur">KURZMELDUNGEN LESEN →</Link>
           </article>
           <article className={styles.formatCard}>
             <span className={styles.formatNo}>03</span>
-            <h3>GROUNDHOPPING</h3>
-            <p>Alte Stadien, moderne Sportparks, untere Ligen, große Arenen und Plätze, für die sich der Umweg lohnt.</p>
-            <Link href="/geschichten">GESCHICHTEN →</Link>
+            <h3>SPIELTIPPS</h3>
+            <p>Unser Groundhopping-Kalender sammelt ausgewählte Derbys, besondere Stadien, interessante Fanszenen und seltene Begegnungen – mit Gründen, warum sich ein Besuch lohnen könnte.</p>
+            <Link href="/kalender">SPIELTIPPS ENTDECKEN →</Link>
           </article>
           <article className={styles.formatCard}>
             <span className={styles.formatNo}>04</span>
-            <h3>REISEN & RECHERCHE</h3>
-            <p>Geschichten, für die manchmal etwas mehr nötig ist als eine Eintrittskarte und ein Haken in einer App.</p>
-            <Link href="/geschichten?filter=reisen">REISEN →</Link>
+            <h3>LÄNDERKOMPASS</h3>
+            <p>Wo findet man verlässliche Spieltermine? Wie kommt man an Tickets? Welche Stadien und Fanszenen sind interessant? Mit Hongkong und Macau testen wir ein Format, das langfristig die wichtigsten Länderpunkte abdecken soll – inklusive praktischer Reise- und Insidertipps.</p>
+            <Link href="/laender">LÄNDER ENTDECKEN →</Link>
           </article>
           <article className={styles.formatCard}>
             <span className={styles.formatNo}>05</span>
-            <h3>KALENDER & TIPPS</h3>
-            <p>Spiele, Termine und Wettbewerbe, die aus Groundhopping- oder Fankultur-Sicht einen zweiten Blick verdienen.</p>
-            <Link href="/kalender">KALENDER ÖFFNEN →</Link>
+            <h3>FLUGFINDER</h3>
+            <p>Neue Flugverbindungen und Möglichkeiten für Fußballreisen entdecken. Wir möchten den Flugfinder weiterentwickeln, damit er bei der Planung von Groundhopping-Touren noch nützlicher wird.</p>
+            <Link href="/flugfinder">FLUGFINDER ÖFFNEN →</Link>
+          </article>
+          <article className={styles.formatCard}>
+            <span className={styles.formatNo}>06</span>
+            <h3>WHATSAPP-KANAL</h3>
+            <p>Die nützlichsten Meldungen, Spieltipps und Reiseinfos regelmäßig direkt aufs Handy. Nicht jedes Ergebnis, sondern vor allem Dinge, die für die nächste Tour interessant sein könnten.</p>
+            <a href="https://whatsapp.com/channel/0029Vb8tvGq29756PquCbC1F" target="_blank" rel="noreferrer">KANAL FOLGEN →</a>
           </article>
         </div>
       </section>
@@ -148,19 +154,22 @@ export default function About(){
             <div>
               <p className={styles.eyebrow}>NICHT FERTIG. SOLL ES AUCH NICHT SEIN.</p>
               <h2>TANDEMHOPPER<br/>SOLL SICH<br/>WEITERENTWICKELN.</h2>
-              <p>Ich probiere neue Formate aus, möchte bei manchen Themen noch tiefer recherchieren und bewusst auch in Teile der Fußballwelt reisen, die sonst wenig Beachtung bekommen.</p>
+              <p>Wir wissen noch nicht, welche Ideen langfristig funktionieren und welche weniger. Deshalb probieren wir vieles aus: weitere Länderguides, einen besseren Flugfinder und vielleicht irgendwann eine Plattform, auf der sich Hopper direkt austauschen und gegenseitig mit ihrem Wissen helfen können.</p>
             </div>
             <div className={styles.feedback}>
               <strong>FEEDBACK IST AUSDRÜCKLICH ERWÜNSCHT.</strong>
-              <p>Wenn irgendwo etwas fehlt, eine Information falsch ist, ihr einen interessanten Hinweis habt oder findet, dass ein Thema einen zweiten Blick verdient: meldet euch.</p>
-              <p className={styles.smallNote}>Die besten Geschichten beginnen schließlich nicht immer mit einem Spielplan.</p>
+              <p>Was hilft euch bei der Planung? Was fehlt noch? Was ist überflüssig? Gerade weil wir keine Profis sind, sind wir auf eure Erfahrungen, Hinweise, Korrekturen und ehrliche Kritik angewiesen. Schreibt uns gerne – auch wenn ihr einfach eine Idee für Tandemhopper habt.</p>
+              <p className={styles.smallNote}>Wir möchten gemeinsam mit euch etwas aufbauen, das für die Groundhopping-Szene tatsächlich nützlich ist.</p>
             </div>
           </div>
-          <div className={styles.closingActions}>
-            <Link href="/geschichten">GESCHICHTEN ENTDECKEN →</Link>
-            <Link href="/kalender">KALENDER ÖFFNEN →</Link>
-            <a href="https://www.instagram.com/tandemhopper/" target="_blank" rel="noreferrer">FEEDBACK AUF INSTAGRAM →</a>
-            <a href="https://whatsapp.com/channel/0029Vb8tvGq29756PquCbC1F" target="_blank" rel="noreferrer">WHATSAPP-KANAL →</a>
+          <div className={styles.contact}>
+            <h3>SO ERREICHT IHR UNS.</h3>
+            <div className={styles.closingActions}>
+              <a href="mailto:kontakt@tandemhopper.de">KONTAKT@TANDEMHOPPER.DE →</a>
+              <a href="https://www.instagram.com/tandemhopper/" target="_blank" rel="noreferrer">INSTAGRAM →</a>
+              <a href="https://www.facebook.com/dietandemhopper/" target="_blank" rel="noreferrer">FACEBOOK →</a>
+              <a href="https://whatsapp.com/channel/0029Vb8tvGq29756PquCbC1F" target="_blank" rel="noreferrer">WHATSAPP-KANAL →</a>
+            </div>
           </div>
           <p className={styles.lastLine}>GEHT’S RAUS, SCHAUT’S FUSSBALL.</p>
         </section>

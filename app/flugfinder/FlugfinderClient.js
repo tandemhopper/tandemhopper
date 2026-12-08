@@ -184,7 +184,7 @@ export default function FlugfinderClient({network}){
  return <><Header/><main className="ghf">
   <header className="ghf-hero"><div className="ghf-eyebrow">TANDEMHOPPER / GROUNDHOPPING-TOOL</div>
    <h1>FLUGFINDER<br/><span>FÜR GROUNDHOPPER.</span></h1>
-   <p>Wohin geht der nächste Fußballtrip? Hier findest du die aktuell in den Streckennetzen von Ryanair und easyJet geführten Direktverbindungen ab Deutschland, Eindhoven, Brüssel, Charleroi, Luxemburg, Österreich und der Schweiz.</p>
+   <p>Wohin geht der nächste Fußballtrip? Hier findest du die aktuell in den Streckennetzen von Ryanair, easyJet, Eurowings und Volotea erfassten Direktverbindungen ab Deutschland, Eindhoven, Brüssel, Charleroi, Luxemburg, Österreich und der Schweiz.</p>
    <div className="ghf-meta">{data?<><b>{data.routes.length.toLocaleString('de-DE')} Strecken</b><span>·</span><b>{origins.length} Abflughäfen</b><span>·</span>Datensnapshot vom {date}</>:'Die Streckendaten konnten nicht geladen werden.'}</div>
   </header>
   <div className="ghf-explainer"><b>SO FUNKTIONIERT'S:</b> Suche entweder nach allen Zielen ab deinem Abflughafen – oder wähle ein Ziel und entdecke, von welchen Flughäfen aus Deutschland und den Nachbarländern du direkt dorthin fliegen kannst. Ein Klick auf die entsprechenden Marker öffnet die Strecken.</div>

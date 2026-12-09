@@ -4,11 +4,11 @@ import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 
 const RED='#b02a20',ORANGE='#f27c22',TEAL='#087f82';
-const LINE_COLORS={Ryanair:RED,easyJet:ORANGE,Eurowings:'#673AB7',Volotea:'#15935B',Vueling:'#E5B721','Wizz Air':'#D21C86'};
+const LINE_COLORS={Ryanair:RED,easyJet:ORANGE,Eurowings:'#673AB7',Volotea:'#15935B',Vueling:'#E5B721','Wizz Air':'#D21C86',Pegasus:'#F6B51C',AJet:'#2373BE'};
 const fitsMonth=(r,month)=>Boolean(r[4]&&r[5]&&r[4]<=month+'-31'&&r[5]>=month+'-01');
 const formatDate=date=>{if(!date)return '';const [year,mon,day]=date.split('-');return day+'.'+mon+'.'+year};
 const WEEKDAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
-const AIRLINES={'Wizz Air':{url:'https://wizzair.com/',status:'active'},Ryanair:{url:'https://www.ryanair.com/gb/en/flights',status:'active'},easyJet:{url:'https://www.easyjet.com/en/routemap',status:'active'},Transavia:{url:'https://www.transavia.com/destinations/en-nl',status:'pending'},Vueling:{url:'https://www.vueling.com/en/deals-destination-map',status:'active'},Volotea:{url:'https://www.volotea.com/en/destinations/',status:'active'},Eurowings:{url:'https://www.eurowings.com/de/entdecken/reiseziele/flugplan.html',status:'active'}};
+const AIRLINES={Pegasus:{url:'https://www.flypgs.com/en/route-map',status:'active'},AJet:{url:'https://ajet.com/en/flights',status:'active'},'Wizz Air':{url:'https://wizzair.com/',status:'active'},Ryanair:{url:'https://www.ryanair.com/gb/en/flights',status:'active'},easyJet:{url:'https://www.easyjet.com/en/routemap',status:'active'},Transavia:{url:'https://www.transavia.com/destinations/en-nl',status:'pending'},Vueling:{url:'https://www.vueling.com/en/deals-destination-map',status:'active'},Volotea:{url:'https://www.volotea.com/en/destinations/',status:'active'},Eurowings:{url:'https://www.eurowings.com/de/entdecken/reiseziele/flugplan.html',status:'active'}};
 const monthOptions=()=>{const d=new Date();return Array.from({length:12},(_,i)=>{const a=new Date(d.getFullYear(),d.getMonth()+i,1);return {value:a.getFullYear()+'-'+String(a.getMonth()+1).padStart(2,'0'),label:a.toLocaleDateString('de-DE',{month:'long',year:'numeric'})}})};
 const verifiedDaysKey=(r,month)=>r[0]+'-'+r[1]+'-'+month;
 const COUNTRY_NAMES={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',BE:'Belgien',LU:'Luxemburg',NL:'Niederlande'};
@@ -185,7 +185,7 @@ export default function FlugfinderClient({network}){
  return <><Header/><main className="ghf">
   <header className="ghf-hero"><div className="ghf-eyebrow">TANDEMHOPPER / GROUNDHOPPING-TOOL</div>
    <h1>FLUGFINDER<br/><span>FÜR GROUNDHOPPER.</span></h1>
-   <p>Wohin geht der nächste Fußballtrip? Hier findest du erfasste Direktverbindungen von Ryanair, easyJet, Eurowings, Volotea, Vueling und Wizz Air ab Deutschland, den Niederlanden, Belgien, Luxemburg, Österreich und der Schweiz – einschließlich recherchierter Saisonstrecken.</p>
+   <p>Wohin geht der nächste Fußballtrip? Hier findest du erfasste Direktverbindungen von Ryanair, easyJet, Eurowings, Volotea, Vueling, Wizz Air, Pegasus und AJet ab Deutschland, den Niederlanden, Belgien, Luxemburg, Österreich und der Schweiz – einschließlich recherchierter Saisonstrecken.</p>
    <div className="ghf-meta">{data?<><b>{data.routes.length.toLocaleString('de-DE')} Strecken</b><span>·</span><b>{origins.length} Abflughäfen</b><span>·</span>Datensnapshot vom {date}</>:'Die Streckendaten konnten nicht geladen werden.'}</div>
   </header>
   <div className="ghf-explainer"><b>SO FUNKTIONIERT'S:</b> Suche entweder nach allen Zielen ab deinem Abflughafen – oder wähle ein Ziel und entdecke, von welchen Flughäfen aus Deutschland und den Nachbarländern du direkt dorthin fliegen kannst. Ein Klick auf die entsprechenden Marker öffnet die Strecken.</div>
@@ -197,7 +197,7 @@ export default function FlugfinderClient({network}){
      <span><i className="ghf-legend-origin"/> Abflughafen</span><span><i className="ghf-legend-target"/> Zielflughafen</span>
      <span><i className="ghf-legend-line" style={{background:RED}}/> Ryanair</span><span><i className="ghf-legend-line" style={{background:ORANGE}}/> easyJet</span>
      <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Eurowings}}/> Eurowings</span>
-     <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Volotea}}/> Volotea</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.Vueling}}/> Vueling</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS["Wizz Air"]}}/> Wizz Air</span>
+     <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Volotea}}/> Volotea</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.Vueling}}/> Vueling</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS["Wizz Air"]}}/> Wizz Air</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.Pegasus}}/> Pegasus</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.AJet}}/> AJet</span>
      <small>Karte: © OpenStreetMap-Mitwirkende · Flughafenpositionen: OurAirports</small>
     </div>
    </div>
@@ -223,7 +223,7 @@ export default function FlugfinderClient({network}){
      <option value="ALL">Alle erfassten Airlines</option>
      {Object.keys(AIRLINES).map(name=><option key={name} value={name} disabled={!data.routes.some(r=>r[2]===name)}>{name}{!data.routes.some(r=>r[2]===name)?' · Daten folgen':''}</option>)}
     </select>
-    <p className="ghf-hint ghf-hint-muted">Eurowings und Volotea stammen aus einem geprüften Partner-Teilnetz. Bei Vueling sind sechs direkte Barcelona-Strecken erfasst. Wizz Air umfasst inzwischen 36 belegte Verbindungen aus aktuellen Flughafen-Winterflugplänen und Airline-Mitteilungen; das Netz ist trotzdem noch unvollständig. Transavia ist noch nicht angebunden.</p>
+    <p className="ghf-hint ghf-hint-muted">Eurowings und Volotea stammen aus einem geprüften Partner-Teilnetz. Bei Vueling sind sechs direkte Barcelona-Strecken erfasst. Wizz Air umfasst ein wachsendes, aber unvollständiges Teilnetz. Pegasus und AJet sind mit den ersten offiziell belegten Nonstopstrecken ergänzt. Für mehrere Airlines fehlen weiterhin Flugtage und vollständige Saisonangaben. Transavia ist noch nicht angebunden.</p>
     <label htmlFor="gh-country">{mode==='outbound'?'Zielland':'Abflugland'}</label>
     <select id="gh-country" value={country} onChange={e=>setCountry(e.target.value)}><option value="ALL">Alle Länder</option>{countries.map(code=><option key={code} value={code}>{countryName(code)}</option>)}</select>
     <label htmlFor="gh-season">Saisonstatus</label>
@@ -258,7 +258,7 @@ export default function FlugfinderClient({network}){
      {weekday!=='ALL'&&!scheduleReady&&<p className="ghf-empty">Die Flugtage werden geprüft; die Ergebnisse erscheinen nach der Abfrage.</p>}
      {scheduleReady&&visible.map((r,i)=>{
       const otherCode=mode==='outbound'?r[1]:r[0],other=data.airports[otherCode];
-      const routeEvidence=['Vueling','Wizz Air'].includes(r[2])?data.additionalSources?.find(x=>x.from===r[0]&&x.to===r[1]&&x.airline===r[2]):null;
+      const routeEvidence=['Vueling','Wizz Air','Pegasus','AJet'].includes(r[2])?data.additionalSources?.find(x=>x.from===r[0]&&x.to===r[1]&&x.airline===r[2]):null;
       const url=routeEvidence?.sourceUrl||(r[2]==='easyJet'?airlineSource.easyJet+'?rmo='+r[0]:(airlineSource[r[2]]||airlineSource.Ryanair));
       return <a className="ghf-card" href={url} target="_blank" rel="noopener noreferrer" key={r.join('-')+'-'+i}>
        <span className="ghf-airline" style={{color:LINE_COLORS[r[2]]||ORANGE}}>{r[2]}</span>
@@ -275,7 +275,7 @@ export default function FlugfinderClient({network}){
   </section>}
   <section className="ghf-footer">
    <h2>WICHTIG VOR DER BUCHUNG</h2>
-   <p>Beim Wochentagsfilter prüft der Flugfinder Ryanairs veröffentlichten Monatsflugplan. Eine veröffentlichte Flugzeit ist keine Buchungs- oder Preisgarantie. Für easyJet, Eurowings, Volotea, Vueling und Wizz Air ist diese genaue Prüfung noch nicht verfügbar.</p>
+   <p>Beim Wochentagsfilter prüft der Flugfinder Ryanairs veröffentlichten Monatsflugplan. Eine veröffentlichte Flugzeit ist keine Buchungs- oder Preisgarantie. Für easyJet, Eurowings, Volotea, Vueling, Wizz Air, Pegasus und AJet ist diese genaue Prüfung noch nicht verfügbar.</p>
    <p>Die Karte zeigt Strecken, die in den offiziellen Netzübersichten der Airlines geführt werden – keine live geprüften Flugtage, Preise oder freie Sitzplätze. Saisonale Verbindungen sind möglicherweise nur für Teile des Jahres buchbar. easyJet stellt in der verwendeten Streckenübersicht keine durchgehenden Saisondaten bereit; dort verzichten wir bewusst auf die Kennzeichnung „ganzjährig“.</p>
    <p>Die Hauptdaten stammen aus den Streckennetzen von <a href={airlineSource.Ryanair} target="_blank" rel="noopener noreferrer">Ryanair</a> und <a href={airlineSource.easyJet} target="_blank" rel="noopener noreferrer">easyJet</a>. Die zusätzlich erfassten Eurowings- und Volotea-Verbindungen stammen aus einer <a href="https://json.volotea.com/dist/stations/stations.json" target="_blank" rel="noopener noreferrer">öffentlich angezeigten Volotea-Partnerübersicht</a> (Stand: 09.12.2026), die Direktflüge und Angebotsfenster benennt. Insbesondere Eurowings ist nur teilweise abgedeckt. Vueling umfasst bisher sechs offiziell bestätigte Direktstrecken nach Barcelona. Wizz Air umfasst neue Verbindungen aus offiziellen Airline- und Flughafenmeldungen, darunter die Memminger <a href="https://www.memmingen-airport.com/wp-content/uploads/2026/11/Winterziele-2026_2027-1.pdf" target="_blank" rel="noopener noreferrer">Winterflugziele 2026/27</a> und den <a href="https://www.memmingen-airport.com/wp-content/uploads/2026/11/Sommerziele-2027-1.pdf" target="_blank" rel="noopener noreferrer">Sommerflugplan 2027</a> sowie den <a href="https://www.airport-nuernberg.de/de/winterflugplan-2026-27" target="_blank" rel="noopener noreferrer">Nürnberger Winterflugplan</a>. Die Wizz-Air-Gesellschaften werden gemeinsam dargestellt; beide Teilnetze sind unvollständig. Der strenge Monatsfilter berücksichtigt die datierten Wizz-Air-Saisonverbindungen; der Wochentagsfilter bleibt auf Ryanair beschränkt. Die Angaben sind weder ein vollständiger Flugplan noch eine Garantie für buchbare Sitzplätze. Flughafenkoordinaten: <a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a>.</p>
    <h2>NOCH MEHR FÜR GROUNDHOPPER</h2><p>Als Nächstes sollen eine Umkreissuche und die Verknüpfung mit Spielterminen folgen. Bis dahin findest du weitere Reiseinformationen im <a href="/laender">Länderkompass</a> und Fußballtermine bei unseren <a href="/kalender">Spieltipps</a>.</p>

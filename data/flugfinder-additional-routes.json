@@ -519,6 +519,76 @@
       "seasonal": null,
       "startDate": "2026-10-25",
       "endDate": "2027-03-27"
+    },
+    {
+      "from": "DTM",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.dortmund-airport.com/en/new-flight-schedule-at-dortmund-airport",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null,
+      "startDate": "2026-10-25",
+      "endDate": "2027-03-27"
+    },
+    {
+      "from": "NUE",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.airport-nuernberg.de/de/erstmals-deutlich-ueber-800-000-reisende-am-airport-nuernberg-814c09e32c5043d0",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null,
+      "startDate": "2026-10-25",
+      "endDate": "2027-03-27"
+    },
+    {
+      "from": "NUE",
+      "to": "AYT",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.airport-nuernberg.de/de/noch-mehr-reisefreude-dank-neuer-angebote-ab-nuernberg-bb664705b43c1a99",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null,
+      "startDate": "2026-10-25",
+      "endDate": "2027-03-27"
+    },
+    {
+      "from": "BER",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://ber.berlin-airport.de/de/fliegen/direktfluege-ab-ber.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.flypgs.com/en/cities/flights-to-Cologne",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "ESB",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.flypgs.com/en/cities/flights-to-Cologne",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://ber.berlin-airport.de/de/am_flughafen/news/2025-06-02-ajet-istanbul.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "ESB",
+      "airline": "AJet",
+      "sourceUrl": "https://ber.berlin-airport.de/de/am_flughafen/news/2025-06-02-ajet-istanbul.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
     }
   ]
 }

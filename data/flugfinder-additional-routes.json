@@ -589,6 +589,140 @@
       "sourceUrl": "https://ber.berlin-airport.de/de/am_flughafen/news/2025-06-02-ajet-istanbul.html",
       "verifiedAt": "2026-12-09",
       "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "ESB",
+      "airline": "Pegasus",
+      "sourceUrl": "https://ber.berlin-airport.de/de/fliegen/direktfluege-ab-ber.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "AYT",
+      "airline": "Pegasus",
+      "sourceUrl": "https://ber.berlin-airport.de/de/fliegen/direktfluege-ab-ber.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "ADB",
+      "airline": "Pegasus",
+      "sourceUrl": "https://ber.berlin-airport.de/de/fliegen/direktfluege-ab-ber.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "GZT",
+      "airline": "Pegasus",
+      "sourceUrl": "https://ber.berlin-airport.de/de/fliegen/direktfluege-ab-ber.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "COV",
+      "airline": "Pegasus",
+      "sourceUrl": "https://ber.berlin-airport.de/de/fliegen/direktfluege-ab-ber.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "AMS",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.schiphol.nl/en/departures/PC7252/",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "AMS",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://www.schiphol.nl/en/departures/VF002/",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "AMS",
+      "to": "ESB",
+      "airline": "AJet",
+      "sourceUrl": "https://www.schiphol.nl/en/departures/VF502/",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null,
+      "startDate": "2026-12-11",
+      "endDate": "2027-01-03"
+    },
+    {
+      "from": "MUC",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.munich-airport.de/istanbulsaw",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null,
+      "startDate": "2026-12-09",
+      "endDate": "2027-01-07"
+    },
+    {
+      "from": "MUC",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://www.munich-airport.de/istanbulsaw",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null,
+      "startDate": "2026-12-09",
+      "endDate": "2027-01-07"
+    },
+    {
+      "from": "DUS",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.dus.com/de-de/fliegen/flightdetail?id=3675109&returntab=false",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "FRA",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.frankfurt-airport.com/en/flights-and-transfer/departures.html/PC%2B998",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "FRA",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://www.frankfurt-airport.com/en/flights-and-transfer/departures.html/VF%2B034",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "VIE",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://viennaairport.com/jart/prj3/va/data/cache/abflug_en.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "VIE",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://viennaairport.com/jart/prj3/va/data/cache/abflug_en.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "BRU",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://www.brusselsairport.be/en/passenger/destinations/istanbul-sabiha-gokcen",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
     }
   ]
 }

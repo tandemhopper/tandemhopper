@@ -723,6 +723,121 @@
       "sourceUrl": "https://www.brusselsairport.be/en/passenger/destinations/istanbul-sabiha-gokcen",
       "verifiedAt": "2026-12-09",
       "seasonal": null
+    },
+    {
+      "from": "STR",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.stuttgart-airport.com/de/reisende-besucher/fliegen/ankunft-abflug",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "STR",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://www.stuttgart-airport.com/de/reisende-besucher/fliegen/ankunft-abflug",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://www.koeln-bonn-airport.de/fluggaeste/fluege/flugziele/detail/istanbul-sabiha-goekcen.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "ESB",
+      "airline": "AJet",
+      "sourceUrl": "https://www.koeln-bonn-airport.de/fluggaeste/fluege/airlines/detail/ajet.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "BSL",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.euroairport.com/en/vols-au-depart?flight_type=passagers&page=4",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "BSL",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://www.euroairport.com/en/vols-au-depart?flight_type=passagers&page=4",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "HAJ",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.hannover-airport.de/abflug/",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "HAJ",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://www.hannover-airport.de/abflug/",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "HAM",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://www.hamburg-airport.de/de/unternehmen/presse/ajet-erweitert-streckennetz-in-die-tuerkei-91904",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "HAM",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.flightconnections.com/flights-from-ham-to-saw",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null,
+      "additionalSourceUrl": "https://www.directflights.com/HAM-SAW"
+    },
+    {
+      "from": "BRE",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.flightconnections.com/flights-from-bre-to-saw",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null,
+      "additionalSourceUrl": "https://www.directflights.com/BRE-SAW"
+    },
+    {
+      "from": "ZRH",
+      "to": "SAW",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.flughafen-zuerich.ch/de/passengers",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "ZRH",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://www.flughafen-zuerich.ch/de/passengers",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "DUS",
+      "to": "SAW",
+      "airline": "AJet",
+      "sourceUrl": "https://www.dus.com/en/flights/flightdetail?id=3605262",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null,
+      "additionalSourceUrl": "https://www.flightconnections.com/flights-to-istanbul-sabiha-saw"
     }
   ]
 }

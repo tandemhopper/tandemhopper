@@ -838,6 +838,143 @@
       "verifiedAt": "2026-12-09",
       "seasonal": null,
       "additionalSourceUrl": "https://www.flightconnections.com/flights-to-istanbul-sabiha-saw"
+    },
+    {
+      "from": "DUS",
+      "to": "ESB",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.dus.com/de-de/fliegen/airlines/pegasus-airlines",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "DUS",
+      "to": "AYT",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.dus.com/de-de/fliegen/airlines/pegasus-airlines",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "DUS",
+      "to": "COV",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.dus.com/de-de/fliegen/airlines/pegasus-airlines",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "DUS",
+      "to": "GZT",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.dus.com/de-de/fliegen/airlines/pegasus-airlines",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "DUS",
+      "to": "ADB",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.dus.com/de-de/fliegen/airlines/pegasus-airlines",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "DUS",
+      "to": "ASR",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.dus.com/de-de/fliegen/airlines/pegasus-airlines",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "DUS",
+      "to": "SZF",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.dus.com/de-de/fliegen/airlines/pegasus-airlines",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "DUS",
+      "to": "TZX",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.dus.com/de-de/fliegen/airlines/pegasus-airlines",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "AYT",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.koeln-bonn-airport.de/fluggaeste/fluege/airlines/detail/pegasus-airlines.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "COV",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.koeln-bonn-airport.de/fluggaeste/fluege/airlines/detail/pegasus-airlines.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "DIY",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.koeln-bonn-airport.de/fluggaeste/fluege/airlines/detail/pegasus-airlines.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "EZS",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.koeln-bonn-airport.de/fluggaeste/fluege/airlines/detail/pegasus-airlines.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "GZT",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.koeln-bonn-airport.de/fluggaeste/fluege/airlines/detail/pegasus-airlines.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "ADB",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.koeln-bonn-airport.de/fluggaeste/fluege/airlines/detail/pegasus-airlines.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "ASR",
+      "airline": "Pegasus",
+      "sourceUrl": "https://www.koeln-bonn-airport.de/fluggaeste/fluege/airlines/detail/pegasus-airlines.html",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "DUS",
+      "to": "ESB",
+      "airline": "AJet",
+      "sourceUrl": "https://www.dus.com/en/flights/airlines/a-jet",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null
+    },
+    {
+      "from": "STR",
+      "to": "ESB",
+      "airline": "AJet",
+      "sourceUrl": "https://www.stuttgart-airport.com/de/reisende-besucher/fliegen/ankunft-abflug/3629362",
+      "verifiedAt": "2026-12-09",
+      "seasonal": null,
+      "additionalSourceUrl": "https://www.stuttgart-airport.com/de/reisende-besucher/fliegen/ankunft-abflug?traffic=departures"
     }
   ]
 }

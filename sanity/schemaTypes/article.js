@@ -1,5 +1,10 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+// Treat existing documents with no new field as enabled, in both the UI and the site.
+function DefaultOnHomepageInput(props) {
+  return props.renderDefault({...props, value: props.value ?? true})
+}
+
 export const article = defineType({
   name: 'article',
   title: 'Geschichte',
@@ -57,20 +62,16 @@ export const article = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: 'featured',
-      title: 'Im Startseiten-Hero anzeigen',
-      description: 'Ausgewählte Beiträge laufen im großen Aufmacher der Startseite durch. Bis zu sechs sind sinnvoll.',
+      name: 'showOnHomepage',
+      title: 'Auf der Startseite anzeigen',
+      description: 'Standardmäßig an. Die fünf neuesten Beiträge (auch Kurzmeldungen) werden automatisch nach Veröffentlichungsdatum angezeigt. Ausschalten, um diesen Beitrag nur aus dem großen Aufmacherbereich auszublenden.',
       type: 'boolean',
-      initialValue: false,
+      initialValue: true,
+      components: {input: DefaultOnHomepageInput},
     }),
-    defineField({
-      name: 'featuredOrder',
-      title: 'Position im Startseiten-Hero',
-      description: '1 steht zuerst. Bei gleicher Position entscheidet das Veröffentlichungsdatum.',
-      type: 'number',
-      hidden: ({document}) => !document?.featured,
-      validation: (rule) => rule.integer().min(1).max(6),
-    }),
+    // Legacy values are retained in Sanity but no longer influence the order.
+    defineField({name: 'featured', type: 'boolean', hidden: true}),
+    defineField({name: 'featuredOrder', type: 'number', hidden: true}),
     defineField({
       name: 'heroImage',
       title: 'Titelbild – eigenes Foto',

@@ -3,11 +3,11 @@ import ClubMarks from './ClubMarks'
 import {weekendRange,isWeekendMatch} from '../lib/weekend'
 import {categoryLabels} from '../lib/calendarTaxonomy'
 
-export default function WeekendTips({matches=[]}){
+export default function WeekendTips({matches=[],excludeId}){
   const range=weekendRange()
   const format=d=>new Intl.DateTimeFormat('de-DE',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'))
   const all=matches.filter(m=>isWeekendMatch(m,range)&&m.sport!=='speedway')
-  const selected=all
+  const selected=all.filter(m=>m._id!==excludeId)
     .sort((a,b)=>(b.priority||0)-(a.priority||0)||a.matchDate.localeCompare(b.matchDate)||(a.kickoffTime||'99').localeCompare(b.kickoffTime||'99'))
     .slice(0,3).sort((a,b)=>a.matchDate.localeCompare(b.matchDate)||(a.kickoffTime||'99').localeCompare(b.kickoffTime||'99'))
   return <section className="weekend-tips" aria-labelledby="weekend-heading">
@@ -17,7 +17,7 @@ export default function WeekendTips({matches=[]}){
       <h3>{m.homeTeam} – {m.awayTeam}</h3>
       {m.categories?.length>0&&<div className="weekend-tags">{m.categories.slice(0,2).map(key=><span key={key}>{categoryLabels[key]||key}</span>)}</div>}
       <div className="weekend-card-foot"><span>{[m.city,m.stadium].filter(Boolean).join(" · ")}</span><span className="weekend-arrow" aria-hidden="true">↗</span></div>
-    </Link>)}</div>:<p className="weekend-empty">Für dieses Wochenende haben wir aktuell keine fest datierten Empfehlungen. Weitere ausgewählte Spiele findest du im Kalender.</p>}
+    </Link>)}</div>:<p className="weekend-empty">{all.length>0?'Unser Wochentipp oben ist auch an diesem Wochenende angesetzt. Die Details findest du im Kalender.':'Für dieses Wochenende haben wir aktuell keine fest datierten Empfehlungen. Weitere ausgewählte Spiele findest du im Kalender.'}</p>}
     <div className="weekend-footer"><p>Handverlesen von uns: Derbys, Fanszenen und besondere Grounds.</p><Link href="/kalender">ALLE KOMMENDEN SPIELE ENTDECKEN <span aria-hidden="true">→</span></Link></div>
   </section>
 }

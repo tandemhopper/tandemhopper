@@ -3,9 +3,7 @@ import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import WeekendTips from '../../components/WeekendTips'
 import MagazineRotator from '../../components/MagazineRotator'
-import WeeklyTip from '../../components/WeeklyTip'
 import PopularArticles from '../../components/PopularArticles'
-import {selectWeeklyTip} from '../../lib/weeklyTip'
 import {getCalendarData} from '../../lib/calendar'
 import {getArticles} from '../../lib/sanity'
 import {imageUrl} from '../../lib/imageUrl'
@@ -91,7 +89,6 @@ function ToolIcon({type}){
 export default async function Home(){
   const [articles,{matches}] = await Promise.all([getArticles(),getCalendarData()])
   const heroArticles = selectHeroArticles(articles)
-  const {match:weeklyTip}=selectWeeklyTip(matches)
   const featuredSlugs=new Set(heroArticles.map(a=>a.slug))
   const news = articles.filter(a=>a.categoryKey==='fankultur'&&!featuredSlugs.has(a.slug)).slice(0,4)
   const latest = articles.filter(a=>a.categoryKey==='spielbericht'&&!featuredSlugs.has(a.slug)).slice(0,4)
@@ -104,8 +101,7 @@ export default async function Home(){
       <div className="magazine-heading"><div><p className="eyebrow">TANDEMHOPPER · MAGAZIN</p><h1 id="magazine-title">BERICHTE & NEWS</h1></div><Link href="/geschichten">ALLE GESCHICHTEN →</Link></div>
       <MagazineRotator key={items.map(a=>a.slug).join('|')} items={items}/>
     </section>
-    <WeeklyTip match={weeklyTip}/>
-    <WeekendTips matches={matches} excludeId={weeklyTip?._id}/>
+    <WeekendTips matches={matches}/>
     {news.length>0&&<section className="latest">
       <div className="section-head"><h2>AKTUELLE KURZMELDUNGEN</h2><Link href="/geschichten?filter=fankultur">ALLE MELDUNGEN →</Link></div>
       <div className="story-grid portal-editorial-grid">{news.map(a=><Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero&&<img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/>}<div><span className="tag">{articleTag(a).toUpperCase()}</span><h3>{a.title.toUpperCase()}</h3><time>{a.dateDisplay||a.displayDate}</time></div></Link>)}</div>

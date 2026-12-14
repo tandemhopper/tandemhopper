@@ -440,7 +440,7 @@
  .site-header:has(+.portal-home){height:96px;min-height:0}
  .site-header:has(+.portal-home) .brand-mark{height:60px}
 }
-@media(min-width:1200px) and (max-width:1399px){.site-header .social-nav{display:none}.site-header{grid-template-columns:max-content minmax(0,1fr)}}
+@media(min-width:1200px) and (max-width:1399px){.site-header .main-nav{font-size:16px;gap:10px}.site-header .social-nav{gap:3px}.site-header .brand-copy strong{font-size:32px}}
 @media(max-width:900px){
  .magazine-rotator{grid-template-columns:1fr}
  .magazine-rail .magazine-secondary{grid-template-rows:none;grid-auto-rows:minmax(78px,auto)}
@@ -470,3 +470,5 @@
  .portal-editorial-grid .story-card:hover img{filter:brightness(.93)}
 }
 @media(prefers-reduced-motion:reduce){.magazine-rotator *,.magazine-tools a,.magazine-tools i,.weekend-arrow{transition:none!important;animation:none!important}}
+
+.archive-search{scroll-margin-top:100px}

@@ -1,11 +1,29 @@
+import {sanityClient} from '../../../lib/sanity'
+
 const REVALIDATE_SECONDS = 60 * 60 * 24 * 30
 
 const TEAM_IDS = {
+  'al ahly tripoli': '142451',
   'paris saint germain': '133714',
   'fenerbahce': '133807',
 }
 
 const TEAM_ALIASES = {
+  'al ahly tripoli': 'Al Ahli Tripoli',
+  'crvena zvezda': 'Red Star Belgrade',
+  'aek athen': 'AEK Athens',
+  'olympiakos piraus': 'Olympiacos',
+  'panathinaikos athen': 'Panathinaikos',
+  'gnk dinamo zagreb': 'Dinamo Zagreb',
+  'hnk hajduk split': 'Hajduk Split',
+  'fc bayern munchen': 'Bayern Munich',
+  'ajax amsterdam': 'Ajax',
+  'feyenoord rotterdam': 'Feyenoord',
+  'glentoran fc': 'Glentoran',
+  'linfield fc': 'Linfield',
+  'calcio foggia 1920': 'Foggia',
+  'rsc anderlecht': 'Anderlecht',
+  'olympique marseille': 'Marseille',
   'slavia prag': 'Slavia Praha',
   'dinamo bucuresti': 'Dinamo Bucuresti',
   'fenerbahce': 'Fenerbahce',
@@ -23,6 +41,19 @@ const TEAM_ALIASES = {
 // Nur gezielte Korrekturen für nachweislich falsche/fehlende Vereinswappen.
 // Alle anderen Vereine behalten die bisherige TheSportsDB-Suche unverändert.
 const PINNED_BADGES = {
+  // Exact club identities from TheSportsDB, HollandseVelden and Sofascore team profiles.
+  'vv terneuzen': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_terneuzen_uit_terneuzen.webp?v=20240204165148'],
+  'fc s gravenzande': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_gravenzande-fc-s_uit_s-gravenzande.webp?v=20161109180043'],
+  'bon boys': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_bon-boys_uit_haaksbergen.webp?v=20260722134407'],
+  'croises saint andre bayonne': ['https://img.sofascore.com/api/v1/team/1251748/image','https://api.sofascore.com/api/v1/team/1251748/image'],
+  'fc axel': ['https://img.sofascore.com/api/v1/team/1231215/image','https://api.sofascore.com/api/v1/team/1231215/image'],
+  'virtus bozen': ['https://img.sofascore.com/api/v1/team/230683/image','https://api.sofascore.com/api/v1/team/230683/image'],
+  // Identifizierte niederländische Amateurvereine (HollandseVelden, jeweilige Vereinsseite).
+  'vv siddeburen': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_siddeburen_uit_siddeburen.webp?v=20200320213913'],
+  'vv znc': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_znc_uit_zuidbroek.webp?v=20161111151025'],
+  'dvs 33 ermelo': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_dvs33-ermelo_uit_ermelo.webp?v=20161109165844'],
+  'sv delden': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_delden_uit_delden.webp?v=20161109164020'],
+  'rood zwart delden': ['https://www.hollandsevelden.nl/images/icon64/club_logo_van_voetbalvereniging_rood-zwart_uit_delden.webp?v=20180103163126'],
   // Vereinswappen vom Stadtsportbund und offizieller BSC-Website, kein historisches Emblem.
   'bsc sud 05': [
     'https://www.ssb-brandenburg.de/verein/club/files/content/Vereine/Logos/neu%202025_BSC%20S%C3%BCd%2005.png',
@@ -95,16 +126,18 @@ async function fetchPinnedBadge(url) {
   return {body, contentType}
 }
 
+// External source files keep their long fetch cache. The public route is
+// refreshed frequently so editorial corrections are not stuck in browsers.
 const SUCCESS_CACHE_HEADERS = {
-  'Cache-Control': 'public, max-age=2592000, immutable',
-  'CDN-Cache-Control': 'public, max-age=31536000, stale-while-revalidate=604800',
-  'Vercel-CDN-Cache-Control': 'public, max-age=31536000, stale-while-revalidate=604800',
+  'Cache-Control': 'public, max-age=300',
+  'CDN-Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+  'Vercel-CDN-Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
 }
 
 const FALLBACK_CACHE_HEADERS = {
-  'Cache-Control': 'public, max-age=86400',
-  'CDN-Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
-  'Vercel-CDN-Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
+  'Cache-Control': 'public, max-age=300',
+  'CDN-Cache-Control': 'public, max-age=900, stale-while-revalidate=3600',
+  'Vercel-CDN-Cache-Control': 'public, max-age=900, stale-while-revalidate=3600',
 }
 
 function normalize(value = '') {
@@ -135,7 +168,7 @@ function initials(team) {
 
 function fallbackSvg(team) {
   const label = initials(team).replace(/[<>&"']/g, '')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img"><rect x="4" y="4" width="88" height="88" rx="18" fill="#fff" stroke="#d8d8d8" stroke-width="4"/><text x="48" y="55" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="800" fill="#111">${label}</text></svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img"><rect x="4" y="4" width="88" height="88" rx="6" fill="#eeece8" stroke="#e0ddd7" stroke-width="2"/><text x="48" y="55" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="600" fill="#686764">${label}</text></svg>`
 }
 
 async function fetchTeamData(team) {
@@ -163,7 +196,21 @@ async function fetchTeamData(team) {
   return Array.isArray(data?.teams) ? data.teams : []
 }
 
+async function editorialBadge(team){
+  try{
+    // One cached registry query for all teams; no additional write token needed.
+    const rows=await sanityClient.fetch('*[_type == "clubBadge" && !(_id in path("drafts.**"))]{name,aliases,"src":badge.asset->url}',{},{next:{revalidate:300}})
+    const key=normalize(team)
+    const matches=(rows||[]).filter(row=>[row.name,...(row.aliases||[])].some(name=>normalize(name)===key))
+    if(matches.length!==1)return null
+    const src=matches[0].src
+    if(typeof src!=='string'||!src.startsWith('https://cdn.sanity.io/images/90kx3kio/production/'))return null
+    return await fetchPinnedBadge(src)
+  }catch{return null}
+}
 async function fetchBadge(team) {
+  const override=await editorialBadge(team)
+  if(override)return override
   const pinned = PINNED_BADGES[normalize(team)]
   if (pinned) {
     // Bei diesen Vereinen keinesfalls das erste ähnlich benannte API-Ergebnis
@@ -184,13 +231,12 @@ async function fetchBadge(team) {
   if (!teams.length) return null
 
   const wanted = normalize(query)
-  const soccerTeams = teams.filter((item) => item?.strSport === 'Soccer')
-  const candidate = soccerTeams.find((item) => normalize(item?.strTeam) === wanted)
-    || soccerTeams.find((item) => normalize(item?.strTeamShort) === wanted)
-    || soccerTeams[0]
-    || teams[0]
+  const soccerTeams = teams.filter((item) => item?.strSport === 'Soccer' || item?.strSport === 'Football')
+  const exact = soccerTeams.filter(item=>normalize(item?.strTeam)===wanted||normalize(item?.strTeamShort)===wanted||String(item?.strTeamAlternate||'').split(/[;,]/).some(name=>normalize(name)===wanted))
+  const uniqueExact=[...new Map(exact.map(item=>[item.idTeam,item])).values()]
+  const candidate = TEAM_IDS[normalize(team)] ? soccerTeams.find(item=>String(item.idTeam)===TEAM_IDS[normalize(team)]) : uniqueExact.length===1 ? uniqueExact[0] : null
 
-  if (!candidate?.strBadge) return null
+  if (!candidate?.strBadge || /(?:default|placeholder|no[-_]?badge)/i.test(candidate.strBadge)) return null
 
   const badgeResponse = await fetch(candidate.strBadge, {next: {revalidate: REVALIDATE_SECONDS}})
   if (!badgeResponse.ok) return null
@@ -223,6 +269,7 @@ export async function GET(request) {
       return new Response(badge.body, {
         headers: {
           'Content-Type': badge.contentType,
+          'X-Club-Mark-Status': 'badge',
           ...SUCCESS_CACHE_HEADERS,
         },
       })
@@ -234,6 +281,7 @@ export async function GET(request) {
   return new Response(fallbackSvg(team), {
     headers: {
       'Content-Type': 'image/svg+xml; charset=utf-8',
+      'X-Club-Mark-Status': 'missing',
       ...FALLBACK_CACHE_HEADERS,
     },
   })

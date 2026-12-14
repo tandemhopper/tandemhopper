@@ -34,6 +34,7 @@ export default defineConfig({
                   .title('Kalender')
                   .items([
                     S.documentTypeListItem('calendarMatch').title('Spieltipps'),
+                    S.documentTypeListItem('clubBadge').title('Vereinswappen'),
                     S.documentTypeListItem('calendarCompetition').title('Wettbewerbsphasen'),
                   ]),
               ),

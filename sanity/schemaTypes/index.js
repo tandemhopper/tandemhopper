@@ -10,4 +10,6 @@ import {calendarMatch} from './calendarMatch'
 
 import {landingPageSettings} from './landingPageSettings'
 
-export const schemaTypes = [article, landingPageSettings, flightRoutesSettings, calendarMatch, calendarCompetition, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]
+import {clubBadge} from './clubBadge'
+
+export const schemaTypes = [clubBadge, article, landingPageSettings, flightRoutesSettings, calendarMatch, calendarCompetition, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]

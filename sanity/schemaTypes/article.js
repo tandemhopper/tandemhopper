@@ -55,6 +55,14 @@ export const article = defineType({
       validation: (rule) => rule.required().max(260),
     }),
     defineField({
+      name: 'homepageTeaser',
+      title: 'Aufmacher-Text (optional)',
+      description: 'Etwas ausführlichere Vorschau für die Magazin-Startseite. Wenn leer, verwendet die Webseite den vorhandenen Teaser und bei Bedarf einen kurzen Auszug aus dem Artikel.',
+      type: 'text',
+      rows: 4,
+      validation: rule=>rule.max(300),
+    }),
+    defineField({
       name: 'publishedAt',
       title: 'Veröffentlichungsdatum',
       type: 'datetime',

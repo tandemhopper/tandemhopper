@@ -1,5 +1,8 @@
 import Link from 'next/link'
-import EntryPhotography from '../components/EntryPhotography'
+import EntryPhotography, {EntryMotionToggle} from '../components/EntryPhotography'
+import {getLandingPhotos} from '../lib/landingPhotos'
+
+export const revalidate=60
 
 export const metadata={
   title:{absolute:'Tandemhopper – Groundhopping & Fankultur'},
@@ -24,10 +27,11 @@ function EntryIcon({type}){
   </svg>
 }
 
-export default function Landing(){
+export default async function Landing(){
+  const photos=await getLandingPhotos()
   return <main className="entry-page">
     <section className="stadium-entry" aria-labelledby="entry-title">
-      <EntryPhotography/>
+      <EntryPhotography photos={photos}>
       <div className="entry-overlay" aria-hidden="true"/>
       <header className="entry-header">
         <details className="entry-menu">
@@ -36,6 +40,7 @@ export default function Landing(){
             {destinations.map(item=><Link key={item.href} href={item.href} prefetch={false}>{item.title}<span aria-hidden="true">↗</span></Link>)}
             <Link href="/geschichten" prefetch={false}>Alle Geschichten <span aria-hidden="true">↗</span></Link>
             <Link href="/ueber-uns" prefetch={false}>Über uns <span aria-hidden="true">↗</span></Link>
+            <EntryMotionToggle/>
             <div className="entry-menu-meta"><Link href="/datenschutz" prefetch={false}>Datenschutz</Link><a href="mailto:kontakt@tandemhopper.de">Kontakt</a></div>
           </nav>
         </details>
@@ -56,6 +61,7 @@ export default function Landing(){
         </nav>
       </div>
       <div className="entry-bottom"><span>VON GROUNDHOPPERN FÜR GROUNDHOPPER.</span><a className="entry-scroll" href="#projekt">DAS PROJEKT <span aria-hidden="true">↓</span></a></div>
+      </EntryPhotography>
     </section>
     <section className="entry-about" id="projekt" aria-labelledby="entry-about-title">
       <div className="entry-about-inner">

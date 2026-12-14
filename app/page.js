@@ -12,10 +12,10 @@ export const metadata={
 }
 
 const destinations=[
-  {number:'01',title:'Berichte & News',copy:'Spielberichte, Fankultur und aktuelle Meldungen.',href:'/startseite',icon:'news',action:'Zum Magazin'},
-  {number:'02',title:'Spieltipps',copy:'Handverlesene Spiele, Derbys und besondere Stadien.',href:'/kalender',icon:'calendar',action:'Zum Kalender'},
-  {number:'03',title:'Flugfinder',copy:'Direktverbindungen für deine nächste Tour.',href:'/flugfinder',icon:'flight',action:'Flüge finden'},
-  {number:'04',title:'Länderkompass',copy:'Groundhopping-Guides, Tickets und Reisetipps.',href:'/laender',icon:'guide',action:'Länder entdecken'},
+  {number:'01',title:'Berichte & News',copy:'Entdecke unsere Spielberichte, Fankultur und aktuellen Meldungen.',href:'/startseite',icon:'news'},
+  {number:'02',title:'Spieltipps',copy:'Unser Kalender mit handverlesenen Spielen, Derbys und besonderen Stadien.',href:'/kalender',icon:'calendar'},
+  {number:'03',title:'Flugfinder',copy:'Finde Direktflugverbindungen für deine nächste Tour.',href:'/flugfinder',icon:'flight'},
+  {number:'04',title:'Länderkompass',copy:'Entdecke Groundhopping-Guides, Ticketinfos und Reisetipps weltweit.',href:'/laender',icon:'guide'},
 ]
 
 function EntryIcon({type}){
@@ -51,12 +51,12 @@ export default async function Landing(){
         <h1 id="entry-title">FUSSBALL DORT, WO’S SPANNEND WIRD<span>.</span></h1>
       </div>
       <div className="entry-destinations">
-        <p className="entry-destination-label"><span>WO SOLL’S HINGEHEN?</span><span>01 — 04</span></p>
+        <p className="entry-destination-label"><span>WO SOLL’S HINGEHEN?</span></p>
         <nav className="entry-options" aria-label="Unsere Angebote">
           {destinations.map(item=><Link className="entry-option" key={item.href} href={item.href} prefetch={false}>
             <div className="entry-option-top"><span>{item.number}</span><EntryIcon type={item.icon}/></div>
             <h2>{item.title}</h2><p>{item.copy}</p>
-            <span className="entry-action">{item.action}<span className="entry-arrow" aria-hidden="true">↗</span></span>
+            <span className="entry-arrow" aria-hidden="true">↗</span>
           </Link>)}
         </nav>
       </div>

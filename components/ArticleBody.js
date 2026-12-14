@@ -94,6 +94,31 @@ function extractSocialMedia(url) {
   return null
 }
 
+function CupFixture({value}) {
+  const match = String(value || '').match(/^(.+?)\s+[–—]\s+(.+?)(?:\s+·\s+(.+))?$/)
+  if (!match) return <span>{value}</span>
+  return <div style={{display:'flex',alignItems:'center',gap:10,minWidth:0}}>
+    <ClubMarks homeTeam={match[1]} awayTeam={match[2]} variant="article"/>
+    <span>{match[1]} – {match[2]}{match[3] && <small style={{display:'block',fontWeight:500,opacity:.7}}>{match[3]}</small>}</span>
+  </div>
+}
+
+function CupRoute({block, showDay}) {
+  const [day, ...region] = block.title.split(' · ')
+  const isRoute = day === 'SAMSTAG' || day === 'SONNTAG'
+  return <>
+    {showDay && <h3 style={{margin:'1.4rem 0 .65rem'}}>{day === 'SAMSTAG' ? 'Samstag · 9. Januar' : 'Sonntag · 10. Januar'}</h3>}
+    <section style={{background:'#f5f3ef',borderLeft:'3px solid var(--red)',padding:'12px 16px',margin:'0 0 10px',borderRadius:3}}>
+      <div style={{fontWeight:700,fontSize:'1rem',marginBottom:8}}>{isRoute ? region.join(' · ') : block.title}</div>
+      {(block.items || []).map((item,i) => item.label === 'Transfer'
+        ? <div key={i} style={{fontSize:'.82rem',lineHeight:1.45,color:'var(--muted)',marginTop:8}}>↳ {item.value}</div>
+        : <div key={i} style={{display:'grid',gridTemplateColumns:isRoute?'3.5rem minmax(0,1fr)':'minmax(5rem,25%) minmax(0,1fr)',alignItems:'center',gap:8,padding:'6px 0',borderTop:'1px solid var(--line)',fontWeight:600,fontSize:'.95rem',lineHeight:1.35}}>
+          <span style={{color:'var(--red)',fontVariantNumeric:'tabular-nums'}}>{item.label}</span><CupFixture value={item.value}/>
+        </div>)}
+    </section>
+  </>
+}
+
 export default function ArticleBody({blocks = [], slug}) {
   const visibleBlocks = blocks.filter(block => !isEmptyTextBlock(block))
 
@@ -160,6 +185,12 @@ export default function ArticleBody({blocks = [], slug}) {
         </div>
       }
       if (block._type === 'factBox') {
+        if (slug === 'fa-cup-groundhopping-januar-2027' && /^(SAMSTAG ·|SONNTAG ·|5 Spiele in 4 Tagen)/.test(block.title || '')) {
+          const day = block.title.split(' · ')[0]
+          const previous = visibleBlocks[index-1]
+          const showDay = (day === 'SAMSTAG' || day === 'SONNTAG') && !previous?.title?.startsWith(day + ' ·')
+          return <CupRoute key={key} block={block} showDay={showDay}/>
+        }
         return <aside key={key} className="cms-factbox">
           {block.title && <h3>{block.title}</h3>}
           <dl>{(block.items || []).map((item, itemIndex) => <div key={item._key || itemIndex}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>

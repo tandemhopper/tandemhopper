@@ -55,6 +55,28 @@ function countryFlag(a){
 }
 function articleTag(a){return [countryFlag(a),a.tag].filter(Boolean).join(' ')}
 
+function homepageTeaser(a){
+  const custom=a.homepageTeaser?.trim()
+  if(custom)return custom
+  const teaser=(a.teaser||'').trim()
+  if(teaser.length>=180)return teaser
+  const paragraphs=[...(a.openingParagraphs||[]).map(p=>p.text),a.lead].filter(Boolean)
+  const words=t=>new Set(t.toLocaleLowerCase('de-DE').match(/[\p{L}\p{N}]+/gu)?.filter(w=>w.length>3)||[])
+  const existing=words(teaser)
+  const segmenter=new Intl.Segmenter('de',{granularity:'sentence'})
+  for(const p of paragraphs){
+    for(const entry of segmenter.segment(p)){
+      const sentence=entry.segment.trim()
+      if(sentence.length<35||sentence.length>300-teaser.length-1||!/[.!?]$/.test(sentence))continue
+      const nextWords=words(sentence)
+      const shared=[...nextWords].filter(w=>existing.has(w)).length
+      if(shared/Math.max(1,nextWords.size)>.45||teaser.includes(sentence))continue
+      return [teaser,sentence].filter(Boolean).join(' ')
+    }
+  }
+  return teaser
+}
+
 function ToolIcon({type}){
   return <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {type==='calendar'&&<><rect x="4" y="7" width="24" height="22"/><path d="M4 13h24M10 3v7M22 3v7M9 18h4M9 23h4m5 0 3 3 5-7"/></>}
@@ -69,7 +91,7 @@ export default async function Home(){
   const featuredSlugs=new Set(heroArticles.map(a=>a.slug))
   const news = articles.filter(a=>a.categoryKey==='fankultur'&&!featuredSlugs.has(a.slug)).slice(0,4)
   const latest = articles.filter(a=>a.categoryKey==='spielbericht'&&!featuredSlugs.has(a.slug)).slice(0,4)
-  const items=heroArticles.map(a=>({slug:a.slug,href:'/geschichten/'+a.slug,title:a.title,tag:articleTag(a),teaser:a.teaser||'',date:a.dateDisplay||a.displayDate||'',image:imageUrl(a.hero,1400,82),thumbnail:imageUrl(a.hero,480,78),alt:a.heroAlt||a.title}))
+  const items=heroArticles.map(a=>({slug:a.slug,href:'/geschichten/'+a.slug,title:a.title,tag:articleTag(a),teaser:homepageTeaser(a),date:a.dateDisplay||a.displayDate||'',image:imageUrl(a.hero,1400,82),thumbnail:imageUrl(a.hero,480,78),alt:a.heroAlt||a.title}))
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
   const upcoming=matches.filter(m=>(m.dateStatus==='window'?Boolean(m.dateFrom&&m.dateTo&&m.dateTo>=today):Boolean(m.matchDate&&m.matchDate>=today))&&m.sport!=='speedway').length
 

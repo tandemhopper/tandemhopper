@@ -1,5 +1,10 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+// Treat existing documents with no new field as enabled, in both the UI and the site.
+function DefaultOnHomepageInput(props) {
+  return props.renderDefault({...props, value: props.value ?? true})
+}
+
 export const article = defineType({
   name: 'article',
   title: 'Geschichte',
@@ -62,6 +67,7 @@ export const article = defineType({
       description: 'Standardmäßig an. Die fünf neuesten Beiträge (auch Kurzmeldungen) werden automatisch nach Veröffentlichungsdatum angezeigt. Ausschalten, um diesen Beitrag nur aus dem großen Aufmacherbereich auszublenden.',
       type: 'boolean',
       initialValue: true,
+      components: {input: DefaultOnHomepageInput},
     }),
     // Legacy values are retained in Sanity but no longer influence the order.
     defineField({name: 'featured', type: 'boolean', hidden: true}),

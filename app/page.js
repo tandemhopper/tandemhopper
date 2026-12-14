@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import EntryPhotography, {EntryMotionToggle} from '../components/EntryPhotography'
+import EntryPhotography, {EntryMotionToggle,EntryPhotoCaption} from '../components/EntryPhotography'
 import {getLandingPhotos} from '../lib/landingPhotos'
 
 export const revalidate=60
@@ -19,7 +19,7 @@ const destinations=[
 ]
 
 function EntryIcon({type}){
-  return <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  return <svg className={'entry-symbol entry-symbol-'+type} viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {type==='news'&&<><rect x="10" y="12" width="44" height="40"/><path d="M17 20h30M17 27h13v13H17zM36 28h11M36 34h11M36 40h11M17 46h30"/></>}
     {type==='calendar'&&<><rect x="10" y="15" width="44" height="39"/><path d="M10 26h44M21 10v10M43 10v10M20 33h5M31 33h5M42 33h5M20 42h5M31 42h5m5 1 3 3 5-7"/></>}
     {type==='flight'&&<><path d="M9 51c9-4 9-16 20-16s12 11 22 3" strokeDasharray="3 5"/><path d="m30 11 8 15 13-7 4 3-10 11 5 14-4 3-10-12-10 5-4-4 9-9-5-16z"/><circle cx="9" cy="51" r="3"/></>}
@@ -60,7 +60,7 @@ export default async function Landing(){
           </Link>)}
         </nav>
       </div>
-      <div className="entry-bottom"><span>VON GROUNDHOPPERN FÜR GROUNDHOPPER.</span><a className="entry-scroll" href="#projekt">DAS PROJEKT <span aria-hidden="true">↓</span></a></div>
+      <div className="entry-bottom"><EntryPhotoCaption/><a className="entry-scroll" href="#projekt">DAS PROJEKT <span aria-hidden="true">↓</span></a></div>
       </EntryPhotography>
     </section>
     <section className="entry-about" id="projekt" aria-labelledby="entry-about-title">

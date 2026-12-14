@@ -1,4 +1,4 @@
-import {sanityClient} from '../../../lib/sanity'
+import {getClubBadgeLookup,readClubBadges} from '../../../lib/clubBadges'
 
 const REVALIDATE_SECONDS = 60 * 60 * 24 * 30
 
@@ -129,15 +129,15 @@ async function fetchPinnedBadge(url) {
 // External source files keep their long fetch cache. The public route is
 // refreshed frequently so editorial corrections are not stuck in browsers.
 const SUCCESS_CACHE_HEADERS = {
-  'Cache-Control': 'public, max-age=300',
-  'CDN-Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
-  'Vercel-CDN-Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+  'Cache-Control': 'public, max-age=60',
+  'CDN-Cache-Control': 'public, max-age=60',
+  'Vercel-CDN-Cache-Control': 'public, max-age=60',
 }
 
 const FALLBACK_CACHE_HEADERS = {
-  'Cache-Control': 'public, max-age=300',
-  'CDN-Cache-Control': 'public, max-age=900, stale-while-revalidate=3600',
-  'Vercel-CDN-Cache-Control': 'public, max-age=900, stale-while-revalidate=3600',
+  'Cache-Control': 'public, max-age=60',
+  'CDN-Cache-Control': 'public, max-age=60',
+  'Vercel-CDN-Cache-Control': 'public, max-age=60',
 }
 
 function normalize(value = '') {
@@ -196,21 +196,7 @@ async function fetchTeamData(team) {
   return Array.isArray(data?.teams) ? data.teams : []
 }
 
-async function editorialBadge(team){
-  try{
-    // One cached registry query for all teams; no additional write token needed.
-    const rows=await sanityClient.fetch('*[_type == "clubBadge" && !(_id in path("drafts.**"))]{name,aliases,"src":badge.asset->url}',{},{next:{revalidate:300}})
-    const key=normalize(team)
-    const matches=(rows||[]).filter(row=>[row.name,...(row.aliases||[])].some(name=>normalize(name)===key))
-    if(matches.length!==1)return null
-    const src=matches[0].src
-    if(typeof src!=='string'||!src.startsWith('https://cdn.sanity.io/images/90kx3kio/production/'))return null
-    return await fetchPinnedBadge(src)
-  }catch{return null}
-}
 async function fetchBadge(team) {
-  const override=await editorialBadge(team)
-  if(override)return override
   const pinned = PINNED_BADGES[normalize(team)]
   if (pinned) {
     // Bei diesen Vereinen keinesfalls das erste ähnlich benannte API-Ergebnis
@@ -252,7 +238,11 @@ async function fetchBadge(team) {
 
 export async function GET(request) {
   const {searchParams} = new URL(request.url)
-  const team = (searchParams.get('team') || '').trim().slice(0, 80)
+  const team = (searchParams.get('team') || '').trim().slice(0, 120)
+  if(process.env.VERCEL_ENV==='preview'&&searchParams.get('registry')==='1'){
+    const rows=await readClubBadges()
+    return Response.json(rows,{headers:{'Cache-Control':'no-store'}})
+  }
 
   if (!team) {
     return new Response(fallbackSvg('TH'), {
@@ -264,6 +254,9 @@ export async function GET(request) {
   }
 
   try {
+    const lookup=await getClubBadgeLookup()
+    const override=lookup(team)
+    if(override)return new Response(null,{status:307,headers:{Location:override,'Cache-Control':'no-store','X-Club-Mark-Status':'editorial'}})
     const badge = await fetchBadge(team)
     if (badge) {
       return new Response(badge.body, {

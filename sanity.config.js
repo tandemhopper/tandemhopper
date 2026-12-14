@@ -17,6 +17,7 @@ export default defineConfig({
           .title('Tandemhopper Redaktion')
           .items([
             S.documentTypeListItem('article').title('Geschichten'),
+            S.listItem().title('🖼️ Landingpage – Hintergrundbilder').child(S.document().schemaType('landingPageSettings').documentId('landingPageSettings')),
             S.listItem().title('✈️ Flugrouten – Titelbild').child(S.document().schemaType('flightRoutesSettings').documentId('flightRoutesSettings')),
             S.divider(),
             S.listItem().title('Länderkompass').child(S.list().title('Länderkompass').items([

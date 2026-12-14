@@ -68,8 +68,8 @@ export default async function Landing(){
         <div className="entry-about-copy">
           <p className="eyebrow">ÜBER TANDEMHOPPER</p>
           <h2 id="entry-about-title">VON GROUNDHOPPERN.<br/>FÜR GROUNDHOPPER<span>.</span></h2>
-          <p>Wir möchten ein Portal aufbauen, das Fußballreisen einfacher macht, relevantes Wissen bündelt und Groundhopper miteinander vernetzt.</p>
-          <p>Wir betreiben Tandemhopper in unserer Freizeit. Ein privates Projekt, das mit euren Erfahrungen und eurem Feedback wächst.</p>
+          <p>Tandemhopper macht Fußballreisen einfacher: mit handverlesenen Spieltipps, Berichten aus den Kurven und praktischem Reisewissen.</p>
+          <p>Wir betreiben das Projekt in unserer Freizeit und entwickeln es mit euren Erfahrungen und eurem Feedback weiter.</p>
           <div className="entry-about-actions"><Link href="/ueber-uns">MEHR ÜBER UNS <span aria-hidden="true">→</span></Link><Link href="/startseite">ZUM MAGAZIN <span aria-hidden="true">→</span></Link></div>
         </div>
         <figure className="entry-about-photo"><img src="/assets/grounds-oldschool.jpg" alt="Zuschauer an einem alten Fußballplatz" loading="lazy" decoding="async"/><figcaption>FUSSBALL ABSEITS DER GROSSEN ARENEN.</figcaption></figure>

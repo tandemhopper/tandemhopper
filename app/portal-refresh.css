@@ -343,3 +343,28 @@
  .entry-option>.entry-arrow{right:10px;bottom:12px;font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){.entry-option,.entry-option>.entry-arrow{transition:none!important}}
+
+/* Editorial photo caption: never compete with the four main destinations. */
+.entry-bottom{justify-content:space-between;gap:14px}
+.entry-photo-caption{min-width:0;max-width:70%;color:#e8e4de;font:600 13px/1.3 var(--cond);letter-spacing:.065em;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 1px 5px #000}
+.entry-photo-caption:not(:empty){border-left:2px solid #d04b3d;padding-left:9px}
+.entry-photo-caption span{display:block}
+.entry-scroll{flex-shrink:0;margin-left:auto}
+@media(max-width:600px){
+ .entry-bottom{justify-content:space-between}
+ .entry-photo-caption{font-size:11px;max-width:64%;letter-spacing:.03em}
+}
+@media(prefers-reduced-motion:no-preference){
+ .entry-photo-caption span{animation:th-caption-in .45s ease both}
+ @keyframes th-caption-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+ .entry-photography.has-slideshow .entry-photo{transform:scale(1.035)}
+ .entry-photography.has-slideshow .entry-photo.is-current{animation:th-photo-drift 8.7s linear both}
+ .entry-photography.is-paused .entry-photo{animation-play-state:paused}
+ @keyframes th-photo-drift{from{transform:scale(1)}to{transform:scale(1.035)}}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .entry-symbol-flight path:first-child{transition:stroke-dashoffset .65s ease}
+ .entry-option:hover .entry-symbol-flight path:first-child{stroke-dashoffset:-16}
+ .entry-option:hover .entry-symbol-flight{transform:translate(3px,-3px)}
+ .entry-option:hover .entry-symbol-guide{transform:rotate(-8deg)}
+}

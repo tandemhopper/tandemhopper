@@ -13,6 +13,11 @@ export function EntryMotionToggle(){
   return <button className="entry-motion-toggle" type="button" onClick={()=>motion.setPaused(value=>!value)}>{motion.paused?'Hintergrundwechsel fortsetzen':'Hintergrundwechsel anhalten'}</button>
 }
 
+export function EntryPhotoCaption(){
+  const motion=useContext(MotionContext)
+  return <div className="entry-photo-caption">{motion?.caption&&<span key={motion.caption}>{motion.caption}</span>}</div>
+}
+
 export default function EntryPhotography({photos,children}){
   const [current,setCurrent]=useState(0)
   const [loaded,setLoaded]=useState([0])
@@ -54,8 +59,8 @@ export default function EntryPhotography({photos,children}){
     return ()=>{cancelled=true;clearTimeout(timer);if(image){image.onload=null;image.onerror=null}}
   },[photos,current,loaded,failed,paused,reduced,visible,inView])
 
-  return <MotionContext.Provider value={{count:photos.length,paused,setPaused,reduced}}>
-    <div className="entry-photography" ref={section} aria-hidden="true">
+  return <MotionContext.Provider value={{count:photos.length,paused,setPaused,reduced,caption:failed.includes(current)?'':photos[current]?.caption||''}}>
+    <div className={'entry-photography'+(photos.length>1?' has-slideshow':'')+(paused||!visible||!inView?' is-paused':'')} ref={section} aria-hidden="true">
       {failed.includes(current)&&<img className="entry-photo is-current" src="/assets/grounds-oldschool.jpg" alt="" decoding="async"/>}
       {photos.map((photo,index)=>loaded.includes(index)&&!failed.includes(index)&&<img key={photo.src+'-'+index} className={'entry-photo'+(index===current?' is-current':'')} src={url(photo,1920)} srcSet={srcSet(photo)} sizes={sizes} alt="" style={{objectPosition:photo.position}} fetchPriority={index===0?'high':'low'} decoding="async" onError={()=>setFailed(old=>old.includes(index)?old:[...old,index])}/>)}
     </div>

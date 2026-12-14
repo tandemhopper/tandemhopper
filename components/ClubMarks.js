@@ -7,8 +7,8 @@ export default function ClubMarks({homeTeam, awayTeam, variant = 'default', prio
 
   return (
     <div className={`club-marks club-marks-${variant}`} aria-hidden="true">
-      {teams.map((team) => (
-        <span className="club-mark" key={team+'-'+teams.indexOf(team)} title={team}>
+      {teams.map((team,index) => (
+        <span className="club-mark" key={team+'-'+index} title={team}>
           <img
             src={`/api/club-mark?team=${encodeURIComponent(team)}&v=6`}
             alt=""

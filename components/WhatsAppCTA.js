@@ -9,7 +9,7 @@ export default function WhatsAppCTA({variant='article'}){
   const Tag=footer?'div':'aside'
   return <Tag className={footer?'footer-whatsapp':'article-whatsapp'}>
     <div><span className="whatsapp-kicker"><WhatsAppIcon/> WHATSAPP-KANAL · KOSTENLOS</span>
-      <strong>NICHTS NEUES VERPASSEN.</strong>
+      <strong>DEIN KOSTENLOSER GROUNDHOPPING-NEWSSERVICE</strong>
       <p>Stadionwechsel, Fanaktionen, Terminierungen, besondere Spiele und neue Berichte – direkt aufs Handy.</p>
     </div>
     <a className="whatsapp-button" href={channelUrl} target="_blank" rel="noreferrer">KOSTENLOS FOLGEN <span aria-hidden="true">→</span></a>

@@ -559,3 +559,15 @@
 @media(max-width:900px){.weekly-tip-content{grid-template-columns:1fr;gap:18px}.weekly-tip-reason{border-left:0;border-top:1px solid #ffffff25;padding:16px 0 0}.popular-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.weekly-tip-match .club-mark{width:44px;height:44px}.weekly-tip-country{font-size:12px}.weekly-tip-note{font-size:11px}.popular-grid{gap:12px}.popular-image>span{font-size:28px}.popular-copy h3{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.weekly-tip-link,.weekly-tip-link>span,.popular-image img{transition:none!important}}
+
+/* Integrated weekend highlight: same grid, same compact information, one dark card. */
+.weekend-card-highlight{background:#171a1b;color:#fff;border-color:#171a1b;border-top-color:var(--red)}
+.weekend-card-highlight .eyebrow{color:#e6b2a7}
+.weekend-highlight-label{font:800 12px/1.2 var(--cond);letter-spacing:.045em;color:#e6b2a7;margin-bottom:3px}
+.weekend-card-highlight .weekend-tags span{background:transparent;color:#f1dfd9;border-color:#ffffff40}
+.weekend-card-highlight .weekend-card-foot>span:first-child{color:#dedbd7}
+.weekend-card-highlight .weekend-arrow{color:#f3b2a5}
+.weekend-card-highlight .club-mark{background:#fff}
+.weekend-card-highlight:hover,.weekend-card-highlight:focus-visible{background:#292c2e;border-color:var(--red)}
+.weekend-card-highlight:hover h3{color:#fff}
+.weekend-card-highlight:focus-visible{outline:2px solid var(--red);outline-offset:3px}

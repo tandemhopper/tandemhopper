@@ -2,6 +2,7 @@ import {notFound} from 'next/navigation'
 import Link from 'next/link'
 import Header from '../../../components/Header'
 import Footer from '../../../components/Footer'
+import ReportViewCounter from '../../../components/ReportViewCounter'
 import Gallery from '../../../components/Gallery'
 import ArticleBody from '../../../components/ArticleBody'
 import WhatsAppCTA from '../../../components/WhatsAppCTA'
@@ -90,7 +91,7 @@ export default async function Article({params}){
     publisher:{'@type':'Organization',name:'Tandemhopper',url:siteUrl},
   }
 
-  return <><Header/><article>
+  return <><Header/>{a.categoryKey==='spielbericht'&&<ReportViewCounter key={a.slug} slug={a.slug}/>}<article>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
     <header className="article-head">
       <Link href={categoryFilter?`/geschichten?filter=${categoryFilter}`:"/geschichten"} className="back">← {categoryFilter==='spielbericht'?'SPIELBERICHTE':categoryFilter==='fankultur'?'KURZMELDUNGEN':categoryFilter==='reisen'?'REISEN':'ALLE BERICHTE'}</Link>

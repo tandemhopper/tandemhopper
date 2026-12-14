@@ -12,7 +12,7 @@ export default function Datenschutz(){
   return <><Header/><main className="legal-page">
     <p className="eyebrow">RECHTLICHES</p>
     <h1>DATENSCHUTZ</h1>
-    <p className="legal-intro">Hier erklären wir möglichst verständlich, welche technischen Daten beim Besuch von Tandemhopper anfallen und wofür sie genutzt werden. Stand: 2. November 2026.</p>
+    <p className="legal-intro">Hier erklären wir möglichst verständlich, welche technischen Daten beim Besuch von Tandemhopper anfallen und wofür sie genutzt werden. Stand: 14. Dezember 2026.</p>
 
     <section>
       <h2>1. Verantwortlicher</h2>
@@ -35,6 +35,12 @@ export default function Datenschutz(){
       <p>Vercel Web Analytics verwendet nach Angaben von Vercel keine Cookies. Besucher werden über einen aus der eingehenden Anfrage erzeugten Hash unterschieden, der täglich zurückgesetzt wird. Die Analytics-Daten werden aggregiert ausgewertet und laut Vercel nicht mit einer einzelnen Person oder IP-Adresse verknüpft. Eine sitzungsübergreifende Verfolgung über verschiedene Websites hinweg findet damit nicht statt.</p>
       <p>Die Reichweitenmessung erfolgt auf Grundlage unseres berechtigten Interesses, die Nutzung der Website zu verstehen und Inhalte technisch wie redaktionell sinnvoll weiterzuentwickeln (Art. 6 Abs. 1 lit. f DSGVO).</p>
       <p>Weitere Informationen zur Funktionsweise finden sich in den <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noreferrer">Datenschutzhinweisen zu Vercel Web Analytics</a>.</p>
+    </section>
+
+    <section>
+      <h2>3a. Aufrufzähler für Spielberichte</h2>
+      <p>Für die Rubrik „Meistgelesene Spielberichte“ zählen wir zusätzlich sichtbare Aufrufe einzelner Spielberichte. Bei der Zählung speichern wir ausschließlich die öffentliche Kennung des Berichts und einen zusammengefassten Aufrufzähler in Sanity. Es werden hierfür keine Cookies, Besucherkennungen oder IP-Adressen im Zähler gespeichert. Technische Verbindungsdaten können beim Hosting unabhängig davon anfallen (siehe Punkt 2). Die Zählung berücksichtigt die Browser-Signale Do Not Track und Global Privacy Control.</p>
+      <p>Die Auswertung dient der redaktionellen Darstellung beliebter Berichte. Grundlage ist unser berechtigtes Interesse an dieser Reichweitenübersicht (Art. 6 Abs. 1 lit. f DSGVO). Die nicht personenbezogenen Summen werden fortlaufend gespeichert. Es handelt sich nicht um eine Zählung eindeutiger Personen.</p>
     </section>
 
     <section>

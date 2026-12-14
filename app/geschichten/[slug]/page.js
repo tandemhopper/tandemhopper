@@ -15,6 +15,7 @@ export const revalidate = 300
 
 function relatedScore(article, current) {
   let score = 0
+  if(article.place?.country && current.place?.country && article.place.country.toLocaleLowerCase('de-DE')===current.place.country.toLocaleLowerCase('de-DE')) score += 12
   if (article.categoryKey && article.categoryKey === current.categoryKey) score += 5
   if (article.competition && current.competition && article.competition === current.competition) score += 3
   if (article.tag && current.tag && article.tag === current.tag) score += 2
@@ -113,8 +114,18 @@ export default async function Article({params}){
       ? <div className="article-layout"><div className="article-body"><ArticleBody blocks={a.body} slug={slug}/></div></div>
       : <><div className="article-layout"><div className="article-body"><p className="lead">{a.lead}</p>{a.paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div></div>{a.galleryPlacement&&<Gallery images={a.gallery}/>}</>}
 
-    <aside className="portal-related-tools"><strong>DEINE NÄCHSTE FUSSBALLREISE</strong><div>{countryGuide&&<Link href={'/laender/'+countryGuide.slug}>{countryGuide.title} · Länderkompass →</Link>}<Link href="/kalender">Spieltipps entdecken →</Link><Link href="/flugfinder">Flugverbindungen finden →</Link>{!countryGuide&&<Link href="/laender">Länderkompass →</Link>}</div></aside>
-    <WhatsAppCTA/>
+    <div className="article-end">
+      <aside className="portal-related-tools">
+        <h2>DEINE NÄCHSTE FUSSBALLREISE</h2>
+        <p>Von der Spielauswahl bis zur Anreise.</p>
+        <div className="article-tool-grid">
+          <Link href={a.place?.country?'/kalender?land='+encodeURIComponent(a.place.country):'/kalender'}><strong>Spieltipps</strong><small>{a.place?.country?'Spiele in '+a.place.country:'Besondere Spiele entdecken'}</small><span aria-hidden="true">→</span></Link>
+          <Link href="/flugfinder"><strong>Flugfinder</strong><small>Direktverbindungen finden</small><span aria-hidden="true">→</span></Link>
+          <Link href={countryGuide?'/laender/'+countryGuide.slug:'/laender'}><strong>Länderkompass</strong><small>{countryGuide?countryGuide.title+' · Groundhopping-Guide':'Stadien, Tickets und Reisetipps'}</small><span aria-hidden="true">→</span></Link>
+        </div>
+      </aside>
+      <WhatsAppCTA/>
+    </div>
 
     {related.length>0&&<section className="related-stories">
       <div className="related-head"><h2>WEITERE BERICHTE</h2><Link href="/geschichten">ALLE BERICHTE →</Link></div>
@@ -125,5 +136,5 @@ export default async function Article({params}){
         <time>{item.displayDate || item.dateDisplay}</time>
       </Link>)}</div>
     </section>}
-  </article><Footer/></>
+  </article><Footer hideWhatsApp/></>
 }

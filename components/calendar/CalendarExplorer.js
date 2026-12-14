@@ -7,6 +7,7 @@ import CalendarFilters from './CalendarFilters'
 import MatchDetails from './MatchDetails'
 import {categoryLabels, regionsForMatch} from '../../lib/calendarTaxonomy'
 import {findGuide} from '../../lib/guideLinks'
+import {weekendRange,isWeekendMatch} from '../../lib/weekend'
 
 const dateFormatter = new Intl.DateTimeFormat('de-DE', {month: 'long', year: 'numeric'})
 const weekdayFormatter = new Intl.DateTimeFormat('de-DE', {weekday: 'long'})
@@ -96,6 +97,8 @@ export default function CalendarExplorer({matches = [],guides=[]}) {
   const [query,setQuery]=useState('')
   const [season,setSeason]=useState('')
   const [country,setCountry]=useState('')
+  const [weekendOnly,setWeekendOnly]=useState(false)
+  const [range]=useState(weekendRange)
   const [savedIds,setSavedIds]=useState([])
   const [storageReady,setStorageReady]=useState(false)
   const [storageError,setStorageError]=useState(false)
@@ -111,6 +114,7 @@ export default function CalendarExplorer({matches = [],guides=[]}) {
       setQuery(params.get('q')||'')
       setCountry(params.get('land')||'')
       setSeason(params.get('saison')||'')
+      setWeekendOnly(params.get('zeit')==='wochenende' && !['archiv','merkliste'].includes(params.get('ansicht')))
       setActiveMatch(matches.find((match) => match._id === id) || null)
     }
     syncFromUrl()
@@ -137,6 +141,8 @@ export default function CalendarExplorer({matches = [],guides=[]}) {
     if(next==='upcoming')url.searchParams.delete('ansicht')
     else url.searchParams.set('ansicht',next==='archive'?'archiv':'merkliste')
     url.searchParams.delete('saison')
+    url.searchParams.delete('zeit')
+    setWeekendOnly(false)
     window.history.pushState({},'',url)
     setView(next);setSeason('')
   }
@@ -152,6 +158,7 @@ export default function CalendarExplorer({matches = [],guides=[]}) {
   const matchesView=match=>view==='archive'?isPast(match):view==='saved'?savedIds.includes(match._id):!isPast(match)
   const matchesFilters=match=>{
     if(!matchesView(match))return false
+    if(weekendOnly&&!isWeekendMatch(match,range))return false
     if(category&&!(match.categories||[]).includes(category))return false
     if(region&&!regionsForMatch(match).includes(region))return false
     if(onlyHighlights&&match.priority!==3)return false
@@ -172,9 +179,9 @@ export default function CalendarExplorer({matches = [],guides=[]}) {
     const dateCompare=(dateA||'').localeCompare(dateB||'')*(view==='archive'?-1:1)
     if(dateCompare)return dateCompare
     return (a.kickoffTime||'99:99').localeCompare(b.kickoffTime||'99:99')||(b.priority||0)-(a.priority||0)
-  }),[matches,today,category,region,onlyHighlights,view,query,season,country,savedIds])
+  }),[matches,today,category,region,onlyHighlights,view,query,season,country,savedIds,weekendOnly,range])
 
-  const watchlist=useMemo(()=>matches.filter(match=>match.dateStatus==='unscheduled'&&!match.matchDate&&!match.dateFrom&&matchesFilters(match)),[matches,today,category,region,onlyHighlights,view,query,season,country,savedIds])
+  const watchlist=useMemo(()=>matches.filter(match=>match.dateStatus==='unscheduled'&&!match.matchDate&&!match.dateFrom&&matchesFilters(match)),[matches,today,category,region,onlyHighlights,view,query,season,country,savedIds,weekendOnly,range])
 
   const monthGroups = useMemo(() => {
     const months = []
@@ -206,8 +213,8 @@ export default function CalendarExplorer({matches = [],guides=[]}) {
     setCategory('')
     setRegion('')
     setOnlyHighlights(false)
-    setQuery('');setCountry('');setSeason('')
-    const url=new URL(window.location.href);['q','land','saison'].forEach(key=>url.searchParams.delete(key));window.history.replaceState({},'',url)
+    setQuery('');setCountry('');setSeason('');setWeekendOnly(false)
+    const url=new URL(window.location.href);['q','land','saison','zeit'].forEach(key=>url.searchParams.delete(key));window.history.replaceState({},'',url)
   }
 
   return (
@@ -220,11 +227,12 @@ export default function CalendarExplorer({matches = [],guides=[]}) {
       </div>
       {view==='archive'&&<p className="portal-calendar-note">Vergangene Termine aus unseren vorhandenen redaktionellen Spieltipps. Ein Eintrag belegt nicht, dass die Begegnung tatsächlich stattgefunden hat. Ticket- und Gästefaninfos sind historisch.</p>}
       {view==='saved'&&<p className="portal-calendar-note">Deine Merkliste bleibt in diesem Browser, ohne Anmeldung. Vergangene gemerkte Spiele bleiben sichtbar. {storageError?'Die dauerhafte Speicherung ist hier nicht verfügbar.':''}</p>}
+      {view==='upcoming'&&<div className="calendar-weekend-toggle"><button type="button" aria-pressed={weekendOnly} onClick={()=>{const next=!weekendOnly;const url=new URL(window.location.href);if(next)url.searchParams.set('zeit','wochenende');else url.searchParams.delete('zeit');window.history.replaceState({},'',url);setWeekendOnly(next)}}>{weekendOnly?'✓ ':''}DIESES WOCHENENDE</button><span>Freitag bis Sonntag · nur datierte Spiele</span></div>}
       <CalendarFilters
         category={category}
         region={region}
         onlyHighlights={onlyHighlights}
-        extraActive={Boolean(query||country||season)}
+        extraActive={Boolean(query||country||season||weekendOnly)}
         onCategoryChange={setCategory}
         onRegionChange={setRegion}
         onHighlightsChange={setOnlyHighlights}
@@ -266,7 +274,7 @@ export default function CalendarExplorer({matches = [],guides=[]}) {
         <div className="calendar-empty" role="status">
           <h3>{view==='saved'?'Keine passenden gemerkten Spiele.':'Keine passenden Spieltipps.'}</h3>
           <p>{view==='saved'?'Speichere interessante Spiele über „Merken“ in der Spielübersicht.':'Probiere einen anderen Suchbegriff, eine andere Region oder Kategorie.'}</p>
-          {(category || region || onlyHighlights || query || season || country) && <button type="button" onClick={resetFilters}>Alle Spieltipps anzeigen →</button>}
+          {(category || region || onlyHighlights || query || season || country || weekendOnly) && <button type="button" onClick={resetFilters}>Alle Spieltipps anzeigen →</button>}
         </div>
       )}
       <MatchDetails match={activeMatch} onClose={closeDetails} archived={activeMatch?isPast(activeMatch):false} guide={activeMatch?findGuide(activeMatch.country,guides):null} />

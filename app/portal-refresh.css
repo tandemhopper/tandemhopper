@@ -472,3 +472,43 @@
 @media(prefers-reduced-motion:reduce){.magazine-rotator *,.magazine-tools a,.magazine-tools i,.weekend-arrow{transition:none!important;animation:none!important}}
 
 .archive-search{scroll-margin-top:100px}
+
+/* Editorial fine-tuning: compact weekend picks, continuous hero rhythm. */
+.magazine-stage .magazine-lead-image{aspect-ratio:16/10;max-height:520px}
+.magazine-stage .magazine-lead-copy{justify-content:flex-start;gap:0;padding:clamp(16px,2vw,26px)}
+.magazine-stage .magazine-lead h2{margin:8px 0 10px}
+.magazine-stage .magazine-lead p{font-size:clamp(14px,1.15vw,17px);max-width:65ch;padding:0;line-height:1.55}
+.magazine-lead-more{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px;color:var(--red);font:800 16px/1.1 var(--cond)}
+.magazine-lead-more>span{font-size:24px;transition:transform .2s ease}
+.magazine-auto{background:none;border:0;padding:8px 2px;color:var(--muted);font:700 12px/1 var(--cond);letter-spacing:.03em;min-height:32px;cursor:pointer}
+.magazine-auto:hover{color:var(--red)}
+.magazine-auto:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.magazine-progress{position:absolute;height:2px;bottom:0;left:0;right:0;background:var(--red);transform-origin:left;pointer-events:none;animation:th-magazine-progress var(--magazine-duration,5500ms) linear both}
+@keyframes th-magazine-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.weekend-tips .magazine-heading{align-items:center}
+.weekend-tips .weekend-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:15px;min-height:44px;background:var(--red);color:#fff;font:800 16px/1.15 var(--cond);padding:11px 15px;text-align:left;max-width:none;transition:background .2s ease;text-decoration:none}
+.weekend-cta span,.weekend-footer a span{font-size:23px;transition:transform .2s ease}
+.weekend-tips .weekend-cta:hover{background:#8c2119;text-decoration:none}
+.weekend-card{gap:9px;padding:clamp(14px,1.5vw,20px)}
+.weekend-card h3{margin:3px 0 2px}
+.weekend-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:5px}
+.weekend-card-foot>span:first-child{color:var(--muted);font:400 12px/1.4 var(--body);min-width:0;overflow-wrap:anywhere}
+.weekend-card-foot .weekend-arrow{margin:0;flex:none}
+.weekend-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px}
+.weekend-footer p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
+.weekend-footer a{display:inline-flex;align-items:center;gap:10px;font:800 15px/1.2 var(--cond);color:var(--red);min-height:44px;flex-shrink:0}
+.weekend-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+.weekend-cta:focus-visible,.weekend-footer a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .magazine-stage .magazine-lead:hover .magazine-lead-more>span,.weekend-tips .weekend-cta:hover span,.weekend-footer a:hover span{transform:translateX(4px)}
+ .weekend-card:hover{background:#f7f1ed}
+}
+@media(max-width:760px){
+ .weekend-tips .magazine-heading{align-items:flex-start;flex-wrap:wrap}
+ .weekend-tips .weekend-cta{font-size:15px;width:100%}
+ .weekend-footer{align-items:flex-start;flex-direction:column;gap:4px}
+ .weekend-footer a{flex-shrink:1}
+ .magazine-stage .magazine-lead p{font-size:14px}
+ .magazine-lead-more{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.magazine-progress{animation:none;display:none}.magazine-lead-more>span,.weekend-cta,.weekend-cta span,.weekend-footer a span{transition:none!important}}

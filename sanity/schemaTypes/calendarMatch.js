@@ -161,6 +161,14 @@ export const calendarMatch = defineType({
       validation: (rule) => rule.required().integer().min(1).max(3),
     }),
     defineField({
+      name: 'weeklyTipPreference',
+      title: 'Tipp der Woche (optional)',
+      description: 'Normalerweise automatisch. Bevorzugen oder ausschließen wirkt nur in der Woche des Spiels; danach musst du nichts zurücksetzen.',
+      type: 'string',
+      options:{list:[{title:'Automatisch',value:'auto'},{title:'Bevorzugen',value:'prefer'},{title:'Nicht als Wochentipp verwenden',value:'exclude'}],layout:'radio'},
+      initialValue:'auto'
+    }),
+    defineField({
       name: 'shortDescription',
       title: 'Kurzbegründung',
       description: 'Warum gehört genau dieses Spiel in den Kalender? Maximal 300 Zeichen.',

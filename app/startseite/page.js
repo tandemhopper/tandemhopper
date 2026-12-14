@@ -9,32 +9,18 @@ import {absoluteUrl} from '../../lib/site'
 
 export const revalidate = 300
 
+// Old featured flags and positions are deliberately ignored. An unset new field
+// means visible, including articles published before this change.
 function selectHeroArticles(articles){
-  const featured=articles
-    .filter(article=>article.featured && article.hero)
-    .sort((a,b)=>{
-      const orderA=Number.isFinite(a.featuredOrder)?a.featuredOrder:99
-      const orderB=Number.isFinite(b.featuredOrder)?b.featuredOrder:99
-      if(orderA!==orderB) return orderA-orderB
-      return new Date(b.date||0).getTime()-new Date(a.date||0).getTime()
-    })
-    .slice(0,6)
-
-  const selected=[...featured]
-  const selectedSlugs=new Set(selected.map(article=>article.slug))
-  for(const article of articles){
-    if(selected.length>=5) break
-    if(article.hero && !selectedSlugs.has(article.slug)){
-      selected.push(article)
-      selectedSlugs.add(article.slug)
-    }
-  }
-  return selected.slice(0,6)
+  return articles
+    .filter(article=>article.showOnHomepage!==false)
+    .sort((a,b)=>new Date(b.date||0).getTime()-new Date(a.date||0).getTime()||String(a.slug).localeCompare(String(b.slug)))
+    .slice(0,5)
 }
 
 export async function generateMetadata(){
   const articles = await getArticles()
-  const lead = selectHeroArticles(articles)[0] || articles[0]
+  const lead = selectHeroArticles(articles)[0]
   const image = lead?.hero ? absoluteUrl(imageUrl(lead.hero,1600,84)) : null
   const description = 'Groundhopping, Fankultur, Stadien, Fanszenen und Fußballreisen – mit Berichten direkt aus den Kurven und von den Plätzen.'
 
@@ -65,13 +51,13 @@ export default async function Home(){
   const heroArticles = selectHeroArticles(articles)
   const news = articles.filter(article => article.categoryKey==='fankultur').slice(0,4)
   const latest = articles.filter(article => article.categoryKey==='spielbericht').slice(0,4)
-  const lead=heroArticles[0]||articles[0]
-  const secondary=heroArticles.filter(a=>a.slug!==lead?.slug).slice(0,3)
+  const lead=heroArticles[0]
+  const secondary=heroArticles.filter(a=>a.slug!==lead?.slug).slice(0,4)
 
   return <><Header/><main className="portal-home">
     <section className="magazine-front" aria-labelledby="magazine-title">
       <div className="magazine-heading"><div><p className="eyebrow">TANDEMHOPPER · MAGAZIN</p><h1 id="magazine-title">BERICHTE & NEWS</h1></div><Link href="/geschichten">ALLE GESCHICHTEN →</Link></div>
-      {lead&&<div className="magazine-grid"><Link className="magazine-lead" href={'/geschichten/'+lead.slug}>{lead.hero&&<img src={imageUrl(lead.hero,1400,82)} alt={lead.heroAlt||lead.title} fetchPriority="high" decoding="async"/>}<div><span className="eyebrow">IM FOKUS · {lead.tag}</span><h2>{lead.title}</h2><p>{lead.teaser}</p><span className="magazine-read">ARTIKEL LESEN →</span></div></Link><div className="magazine-secondary">{secondary.map(a=><Link className="magazine-small" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero&&<img src={imageUrl(a.hero,480,78)} alt={a.heroAlt||a.title} loading="lazy" decoding="async"/>}<div><span className="eyebrow">{a.tag}</span><h2>{a.title}</h2><time>{a.dateDisplay||a.displayDate}</time></div></Link>)}</div></div>}
+      {lead&&<div className="magazine-grid"><Link className="magazine-lead" href={'/geschichten/'+lead.slug}>{lead.hero&&<img src={imageUrl(lead.hero,1400,82)} alt={lead.heroAlt||lead.title} fetchPriority="high" decoding="async"/>}<div><span className="eyebrow">NEU · {lead.tag}</span><h2>{lead.title}</h2><p>{lead.teaser}</p><span className="magazine-read">ARTIKEL LESEN →</span></div></Link><div className="magazine-secondary">{secondary.map(a=><Link className="magazine-small" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero&&<img src={imageUrl(a.hero,480,78)} alt={a.heroAlt||a.title} loading="lazy" decoding="async"/>}<div><span className="eyebrow">{a.tag}</span><h2>{a.title}</h2><time>{a.dateDisplay||a.displayDate}</time></div></Link>)}</div></div>}
     </section>
     <WeekendTips matches={matches}/>
     <section className="portal-planning" aria-labelledby="planning-title">

@@ -316,3 +316,14 @@
 @media(prefers-reduced-motion:reduce){
  .entry-page *,.entry-photo,.portal-home .portal-editorial-grid .story-card{animation:none!important;transition:none!important}
 }
+
+/* Prevent the single long navigation label breaking on narrow screens. */
+.entry-option:last-child h2{white-space:nowrap;font-size:clamp(22px,2.38vw,39px)}
+@media(max-width:1050px) and (min-width:901px){
+ .entry-option:last-child h2{font-size:clamp(19px,2.16vw,24px)}
+}
+@media(max-width:900px){.entry-option:last-child h2{font-size:clamp(25px,4vw,36px)}}
+@media(max-width:600px){.entry-option:last-child h2{font-size:clamp(18px,4.7vw,27px)}}
+@media(max-width:360px){.entry-option:last-child h2{font-size:clamp(15px,4.7vw,17px)}}
+.entry-menu-panel{max-height:calc(100vh - 100px);max-height:calc(100svh - 100px);overflow-y:auto}
+@media(prefers-reduced-motion:no-preference){html:has(.entry-page){scroll-behavior:smooth}}

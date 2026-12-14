@@ -19,7 +19,7 @@ export default function WeekendTips({matches=[]}){
     {selected.length>0?<div className="weekend-grid">{selected.map(m=>{
       const featured=m._id===highlight?._id
       return <Link className={'weekend-card'+(featured?' weekend-card-highlight':'')} key={m._id} href={'/kalender?spiel='+encodeURIComponent(m._id)+'&zeit=wochenende'}>
-        <div className="weekend-top"><div className="weekend-date">{featured&&<span className="weekend-highlight-label">UNSER TIPP DER WOCHE</span>}<span className="eyebrow">{m.country}</span><strong>{format(m.matchDate)}{m.kickoffTime?' · '+m.kickoffTime+' Uhr':''}{m.dateStatus!=='confirmed'?' · TBC':''}</strong></div><ClubMarks homeTeam={m.homeTeam} awayTeam={m.awayTeam} variant="calendar"/></div>
+        <div className="weekend-top"><div className="weekend-date">{featured&&<span className="weekend-highlight-label">UNSER TIPP DER WOCHE</span>}<span className="eyebrow">{m.country}</span><strong>{format(m.matchDate)}{m.kickoffTime?' · '+m.kickoffTime+' Uhr':''}{m.dateStatus!=='confirmed'?' · TBC':''}</strong></div><ClubMarks homeTeam={m.homeTeam} awayTeam={m.awayTeam} homeBadge={m.homeBadge} awayBadge={m.awayBadge} variant="calendar"/></div>
         <h3>{m.homeTeam} – {m.awayTeam}</h3>
         {m.categories?.length>0&&<div className="weekend-tags">{m.categories.slice(0,2).map(key=><span key={key}>{categoryLabels[key]||key}</span>)}</div>}
         <div className="weekend-card-foot"><span>{[m.city,m.stadium].filter(Boolean).join(" · ")}</span><span className="weekend-arrow" aria-hidden="true">↗</span></div>

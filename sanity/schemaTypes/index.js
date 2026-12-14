@@ -8,4 +8,6 @@ import {hongkongEditorialSettings} from './hongkongEditorialSettings'
 import {calendarCompetition} from './calendarCompetition'
 import {calendarMatch} from './calendarMatch'
 
-export const schemaTypes = [article, flightRoutesSettings, calendarMatch, calendarCompetition, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]
+import {landingPageSettings} from './landingPageSettings'
+
+export const schemaTypes = [article, landingPageSettings, flightRoutesSettings, calendarMatch, calendarCompetition, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]

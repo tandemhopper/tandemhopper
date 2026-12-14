@@ -47,6 +47,14 @@ export async function generateMetadata(){
   }
 }
 
+const countryCodes={Deutschland:'DE',Niederlande:'NL',Belgien:'BE',Polen:'PL',Frankreich:'FR',Italien:'IT',Spanien:'ES',Portugal:'PT',Irland:'IE',Österreich:'AT',Schweiz:'CH',Tschechien:'CZ',Dänemark:'DK',Schweden:'SE',Norwegen:'NO',Finnland:'FI',Kasachstan:'KZ',Tunesien:'TN',Marokko:'MA',Algerien:'DZ',Libanon:'LB',Griechenland:'GR',Türkei:'TR',Kroatien:'HR',Serbien:'RS',Ungarn:'HU',Rumänien:'RO','Saudi-Arabien':'SA'}
+function countryFlag(a){
+  const country=String(a.place?.country||a.tag?.split('·')[0]||'').trim()
+  const code=countryCodes[country]
+  return code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):''
+}
+function articleTag(a){return [countryFlag(a),a.tag].filter(Boolean).join(' ')}
+
 function ToolIcon({type}){
   return <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {type==='calendar'&&<><rect x="4" y="7" width="24" height="22"/><path d="M4 13h24M10 3v7M22 3v7M9 18h4M9 23h4m5 0 3 3 5-7"/></>}
@@ -61,9 +69,9 @@ export default async function Home(){
   const featuredSlugs=new Set(heroArticles.map(a=>a.slug))
   const news = articles.filter(a=>a.categoryKey==='fankultur'&&!featuredSlugs.has(a.slug)).slice(0,4)
   const latest = articles.filter(a=>a.categoryKey==='spielbericht'&&!featuredSlugs.has(a.slug)).slice(0,4)
-  const items=heroArticles.map(a=>({slug:a.slug,href:'/geschichten/'+a.slug,title:a.title,tag:a.tag,teaser:a.teaser||'',date:a.dateDisplay||a.displayDate||'',image:imageUrl(a.hero,1400,82),thumbnail:imageUrl(a.hero,480,78),alt:a.heroAlt||a.title}))
+  const items=heroArticles.map(a=>({slug:a.slug,href:'/geschichten/'+a.slug,title:a.title,tag:articleTag(a),teaser:a.teaser||'',date:a.dateDisplay||a.displayDate||'',image:imageUrl(a.hero,1400,82),thumbnail:imageUrl(a.hero,480,78),alt:a.heroAlt||a.title}))
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
-  const upcoming=matches.filter(m=>(m.matchDate||m.dateTo||m.dateFrom||'')>=today&&m.sport!=='speedway').length
+  const upcoming=matches.filter(m=>(m.dateStatus==='window'?Boolean(m.dateFrom&&m.dateTo&&m.dateTo>=today):Boolean(m.matchDate&&m.matchDate>=today))&&m.sport!=='speedway').length
 
   return <><Header/><main className="portal-home">
     <section className="magazine-front" aria-labelledby="magazine-title">
@@ -73,20 +81,20 @@ export default async function Home(){
     <WeekendTips matches={matches}/>
     {news.length>0&&<section className="latest">
       <div className="section-head"><h2>AKTUELLE KURZMELDUNGEN</h2><Link href="/geschichten?filter=fankultur">ALLE MELDUNGEN →</Link></div>
-      <div className="story-grid portal-editorial-grid">{news.map(a=><Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero&&<img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/>}<div><span className="tag">{a.tag.toUpperCase()}</span><h3>{a.title.toUpperCase()}</h3><time>{a.dateDisplay||a.displayDate}</time></div></Link>)}</div>
+      <div className="story-grid portal-editorial-grid">{news.map(a=><Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero&&<img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/>}<div><span className="tag">{articleTag(a).toUpperCase()}</span><h3>{a.title.toUpperCase()}</h3><time>{a.dateDisplay||a.displayDate}</time></div></Link>)}</div>
     </section>}
 
     {latest.length>0&&<section className="latest">
       <div className="section-head"><h2>NEUESTE SPIELBERICHTE</h2><Link href="/geschichten?filter=spielbericht">ALLE SPIELBERICHTE →</Link></div>
       <div className="story-grid portal-editorial-grid">{latest.map(a=>{
         const facts=[a.stadium,a.result,a.attendance?`${a.attendance} ZUSCHAUER`:null].filter(Boolean).join(' · ')
-        return <Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero && <img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/>}<div><span className="tag">{a.tag.toUpperCase()}</span><h3>{a.shortTitle.toUpperCase()}</h3>{facts&&<p className="story-facts">{facts}</p>}<time>{a.displayDate || a.dateDisplay}</time></div></Link>
+        return <Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero && <img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/>}<div><span className="tag">{articleTag(a).toUpperCase()}</span><h3>{a.shortTitle.toUpperCase()}</h3>{facts&&<p className="story-facts">{facts}</p>}<time>{a.displayDate || a.dateDisplay}</time></div></Link>
       })}</div>
     </section>}
     <section className="portal-planning magazine-planning" aria-labelledby="planning-title">
       <div className="portal-section-head"><h2 id="planning-title">DEINE NÄCHSTE TOUR</h2><Link href="/">ALLE ANGEBOTE →</Link></div>
       <div className="magazine-tools">
-        <Link href="/kalender"><ToolIcon type="calendar"/><span><strong>SPIELTIPPS</strong><small>{upcoming>0?upcoming+' handverlesene kommende Spiele':'Handverlesene Spiele und Derbys'}</small></span><i aria-hidden="true">→</i></Link>
+        <Link href="/kalender"><ToolIcon type="calendar"/><span><strong>SPIELTIPPS</strong><small>{upcoming>0?upcoming+' handverlesene Spiele mit Datum':'Handverlesene Spiele und Derbys'}</small></span><i aria-hidden="true">→</i></Link>
         <Link href="/laender"><ToolIcon type="guide"/><span><strong>LÄNDERKOMPASS</strong><small>Tickets, Stadien und Reisetipps</small></span><i aria-hidden="true">→</i></Link>
         <Link href="/flugfinder"><ToolIcon type="flight"/><span><strong>FLUGFINDER</strong><small>Passende Direktverbindungen</small></span><i aria-hidden="true">→</i></Link>
       </div>

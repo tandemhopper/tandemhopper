@@ -1,0 +1,57 @@
+name: Exeter-Tickethinweis einmalig ergänzen
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/exeter-ticket-hinweis-einmalig.yml']
+permissions:
+  contents: read
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Ausschließlich den Tickethinweis ergänzen und prüfen
+        env:
+          SANITY_WRITE_TOKEN: ${{ secrets.SANITY_WRITE_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import {createClient} from 'next-sanity'
+          import assert from 'node:assert/strict'
+          const token = process.env.SANITY_WRITE_TOKEN
+          assert(token, 'CMS write access unavailable')
+          const client = createClient({projectId:'90kx3kio',dataset:'production',apiVersion:'2026-08-20',useCdn:false,token,perspective:'raw'})
+          const slug='fa-cup-groundhopping-januar-2027'
+          const key='exeter-tickets-20261214'
+          const docs=await client.fetch('*[_type == "article" && slug.current == $slug]{_id,_rev,body}',{slug})
+          const pub=docs.filter(d=>!d._id.startsWith('drafts.')&&!d._id.startsWith('versions.'))
+          assert.equal(pub.length,1,'Expected one published article')
+          const doc=pub[0]
+          assert(Array.isArray(doc.body))
+          const urls=['https://exetercityfc.ktckts.com/','https://www.exetercityfc.co.uk/mcfcinfo']
+          const idx=doc.body.findIndex(b=>b._type==='block'&&b.children?.map(c=>c.text??'').join('').includes('Die Ticketbeschaffung dürfte schwierig werden.'))
+          assert(idx>=0 && doc.body[idx]._key && doc.body[idx].children.map(c=>c.text??'').join('').includes('Exeter City'), 'Expected Exeter paragraph not found')
+          const note={_key:key,_type:'block',style:'normal',markDefs:[
+            {_key:'shop',_type:'link',href:urls[0]}, {_key:'info',_type:'link',href:urls[1]}
+          ],children:[
+            {_key:'label',_type:'span',marks:['strong'],text:'Tickets für Exeter: '},
+            {_key:'date',_type:'span',marks:[],text:'Der freie Verkauf soll am Mittwoch, 23. Dezember, um 10 Uhr britischer Zeit (11 Uhr MEZ) starten, falls noch Karten übrig sind. '},
+            {_key:'shoplink',_type:'span',marks:['shop'],text:'Zum offiziellen Ticketshop'},
+            {_key:'sep',_type:'span',marks:[],text:' · '},
+            {_key:'infolink',_type:'span',marks:['info'],text:'Verkaufsinfos von Exeter City'}
+          ]}
+          if (!doc.body.some(b=>b._key===key)) {
+            await client.patch(doc._id).ifRevisionId(doc._rev).insert('after','body[_key=="'+doc.body[idx]._key+'"]',[note]).commit({visibility:'sync'})
+          }
+          const updated=await client.getDocument(doc._id)
+          assert.deepEqual(updated.body.filter(b=>b._key!==key),doc.body.filter(b=>b._key!==key),'Other article content changed')
+          const persisted=updated.body[idx+1]
+          assert.equal(persisted._key,key)
+          assert.deepEqual(persisted.markDefs.map(m=>m.href),urls)
+          assert(persisted.children.some(s=>s.text.includes('23. Dezember')))
+          console.log('Verified: ticket note inserted after Exeter paragraph; remaining article body unchanged.')
+          JS

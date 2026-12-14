@@ -74,9 +74,9 @@ export default async function Home(){
     {news.length>0&&<section className="latest">
       <div className="section-head"><h2>AKTUELLE KURZMELDUNGEN</h2><Link href="/geschichten?filter=fankultur">ALLE MELDUNGEN →</Link></div>
       <div className="story-grid portal-editorial-grid">{news.map(a=><Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero&&<img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/>}<div><span className="tag">{a.tag.toUpperCase()}</span><h3>{a.title.toUpperCase()}</h3><time>{a.dateDisplay||a.displayDate}</time></div></Link>)}</div>
-    </section>
+    </section>}
 
-    <section className="latest">
+    {latest.length>0&&<section className="latest">
       <div className="section-head"><h2>NEUESTE SPIELBERICHTE</h2><Link href="/geschichten?filter=spielbericht">ALLE SPIELBERICHTE →</Link></div>
       <div className="story-grid portal-editorial-grid">{latest.map(a=>{
         const facts=[a.stadium,a.result,a.attendance?`${a.attendance} ZUSCHAUER`:null].filter(Boolean).join(' · ')

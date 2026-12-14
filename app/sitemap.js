@@ -8,6 +8,7 @@ export default async function sitemap() {
 
   const staticPages = [
     {url: `${siteUrl}/`, changeFrequency: 'weekly', priority: 1},
+    {url: `${siteUrl}/startseite`, changeFrequency: 'daily', priority: 0.95},
     {url: `${siteUrl}/geschichten`, changeFrequency: 'daily', priority: 0.9},
     ...['spielbericht','fankultur','reisen'].map(filter=>({url:`${siteUrl}/geschichten?filter=${filter}`,changeFrequency:'daily',priority:0.8})),
     {url:`${siteUrl}/flugfinder`,changeFrequency:'weekly',priority:0.85},

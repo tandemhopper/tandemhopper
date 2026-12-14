@@ -66,7 +66,7 @@ function MatchCard({match, onOpen, archived=false, saved=false, onSave, guides})
         <div className="calendar-match-visual">
           {match.sport === 'speedway'
             ? <span className="calendar-other-sport-icon" aria-label="Speedway">🏁</span>
-            : <ClubMarks homeTeam={match.homeTeam} awayTeam={match.awayTeam} variant="calendar" />}
+            : <ClubMarks homeTeam={match.homeTeam} awayTeam={match.awayTeam} homeBadge={match.homeBadge} awayBadge={match.awayBadge} variant="calendar" />}
           <span className={`calendar-status calendar-status-${match.dateStatus}`}>
             {archived ? 'ARCHIV' : match.dateStatus === 'confirmed' ? 'FIX' : match.dateStatus === 'unscheduled' ? 'TERMIN OFFEN' : 'TBC'}
           </span>

@@ -3,11 +3,13 @@ import {sanityClient} from '../../../lib/sanity'
 const REVALIDATE_SECONDS = 60 * 60 * 24 * 30
 
 const TEAM_IDS = {
+  'al ahly tripoli': '142451',
   'paris saint germain': '133714',
   'fenerbahce': '133807',
 }
 
 const TEAM_ALIASES = {
+  'al ahly tripoli': 'Al Ahli Tripoli',
   'crvena zvezda': 'Red Star Belgrade',
   'aek athen': 'AEK Athens',
   'olympiakos piraus': 'Olympiacos',
@@ -39,6 +41,13 @@ const TEAM_ALIASES = {
 // Nur gezielte Korrekturen für nachweislich falsche/fehlende Vereinswappen.
 // Alle anderen Vereine behalten die bisherige TheSportsDB-Suche unverändert.
 const PINNED_BADGES = {
+  // Exact club identities from TheSportsDB, HollandseVelden and Sofascore team profiles.
+  'vv terneuzen': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_terneuzen_uit_terneuzen.webp?v=20240204165148'],
+  'fc s gravenzande': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_gravenzande-fc-s_uit_s-gravenzande.webp?v=20161109180043'],
+  'bon boys': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_bon-boys_uit_haaksbergen.webp?v=20260722134407'],
+  'croises saint andre bayonne': ['https://img.sofascore.com/api/v1/team/1251748/image','https://api.sofascore.com/api/v1/team/1251748/image'],
+  'fc axel': ['https://img.sofascore.com/api/v1/team/1231215/image','https://api.sofascore.com/api/v1/team/1231215/image'],
+  'virtus bozen': ['https://img.sofascore.com/api/v1/team/230683/image','https://api.sofascore.com/api/v1/team/230683/image'],
   // Identifizierte niederländische Amateurvereine (HollandseVelden, jeweilige Vereinsseite).
   'vv siddeburen': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_siddeburen_uit_siddeburen.webp?v=20200320213913'],
   'vv znc': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_znc_uit_zuidbroek.webp?v=20161111151025'],
@@ -222,9 +231,10 @@ async function fetchBadge(team) {
   if (!teams.length) return null
 
   const wanted = normalize(query)
-  const soccerTeams = teams.filter((item) => item?.strSport === 'Soccer')
+  const soccerTeams = teams.filter((item) => item?.strSport === 'Soccer' || item?.strSport === 'Football')
   const exact = soccerTeams.filter(item=>normalize(item?.strTeam)===wanted||normalize(item?.strTeamShort)===wanted||String(item?.strTeamAlternate||'').split(/[;,]/).some(name=>normalize(name)===wanted))
-  const candidate = TEAM_IDS[normalize(team)] ? soccerTeams.find(item=>String(item.idTeam)===TEAM_IDS[normalize(team)]) : exact.length===1 ? exact[0] : null
+  const uniqueExact=[...new Map(exact.map(item=>[item.idTeam,item])).values()]
+  const candidate = TEAM_IDS[normalize(team)] ? soccerTeams.find(item=>String(item.idTeam)===TEAM_IDS[normalize(team)]) : uniqueExact.length===1 ? uniqueExact[0] : null
 
   if (!candidate?.strBadge || /(?:default|placeholder|no[-_]?badge)/i.test(candidate.strBadge)) return null
 
@@ -259,6 +269,7 @@ export async function GET(request) {
       return new Response(badge.body, {
         headers: {
           'Content-Type': badge.contentType,
+          'X-Club-Mark-Status': 'badge',
           ...SUCCESS_CACHE_HEADERS,
         },
       })
@@ -270,6 +281,7 @@ export async function GET(request) {
   return new Response(fallbackSvg(team), {
     headers: {
       'Content-Type': 'image/svg+xml; charset=utf-8',
+      'X-Club-Mark-Status': 'missing',
       ...FALLBACK_CACHE_HEADERS,
     },
   })

@@ -41,7 +41,7 @@ export default function MagazineRotator({items}){
 
   function select(i){setLoaded(old=>old.includes(i)?old:[...old,i]);setIndex(i);setPaused(true)}
   if(!count)return null
-  return <div ref={root} className="magazine-grid magazine-rotator" aria-label="Die neuesten Beiträge" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocus={()=>setFocus(true)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocus(false)}}>
+  return <div ref={root} className="magazine-grid magazine-rotator" aria-label="Die neuesten Beiträge" onPointerEnter={event=>{if(event.pointerType==='mouse')setHover(true)}} onPointerLeave={()=>setHover(false)} onFocus={()=>setFocus(true)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocus(false)}}>
     <div className="magazine-stage">
       {items.map((item,i)=><Link className={'magazine-lead'+(active===i?' is-active':'')} href={item.href} key={item.slug} tabIndex={active===i?0:-1} aria-hidden={active!==i}>
         <div className="magazine-lead-image">{item.image&&loaded.includes(i)?<img src={item.image} alt={item.alt||item.title} fetchPriority={i===0?'high':'auto'} decoding="async"/>:<span aria-hidden="true">TANDEMHOPPER</span>}</div>

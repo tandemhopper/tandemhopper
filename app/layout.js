@@ -7,6 +7,7 @@ import './calendar.css';
 import './club-marks.css';
 import './site-grid.css';
 import './portal-refresh.css';
+import './destination-covers.css';
 import SiteAnalytics from '../components/SiteAnalytics';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://tandemhopper.de';
 

@@ -1,5 +1,6 @@
 'use client'
 
+import {useId,useState} from 'react'
 import {categoryOptions, regionOptions} from '../../lib/calendarTaxonomy'
 
 export default function CalendarFilters({
@@ -14,10 +15,18 @@ export default function CalendarFilters({
   children,
   extraActive=false,
 }) {
+  const [expanded,setExpanded]=useState(false)
+  const filterId=useId()
   const filtersActive = Boolean(category || region || onlyHighlights || extraActive)
 
   return (
     <div className="spieltipps-toolbar portal-filter-panel" aria-label="Spieltipps filtern">
+      <div className="calendar-filter-summary">
+        <button type="button" className="calendar-filter-disclosure" aria-expanded={expanded} aria-controls={filterId} onClick={()=>setExpanded(v=>!v)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>{expanded?'FILTER SCHLIESSEN':'FILTER'}{!expanded&&filtersActive?' · AKTIV':''}</span><span className="calendar-filter-chevron" aria-hidden="true">⌄</span></button>
+        <span className="calendar-filter-count" aria-live="polite">{resultCount} {resultCount===1?'Tipp':'Tipps'}</span>
+        {filtersActive&&<button type="button" className="calendar-filter-clear" onClick={onReset}>Zurücksetzen</button>}
+      </div>
+      <div id={filterId} className={'calendar-filter-fields'+(expanded?' is-expanded':'')}>
       {children}
       <label className="spieltipps-filter">
         <span>KATEGORIE</span>
@@ -41,6 +50,7 @@ export default function CalendarFilters({
       <div className="spieltipps-toolbar-end">
         <span aria-live="polite">{resultCount} {resultCount === 1 ? 'Tipp' : 'Tipps'}</span>
         {filtersActive && <button type="button" onClick={onReset}>Zurücksetzen ×</button>}
+      </div>
       </div>
       </div>
     </div>

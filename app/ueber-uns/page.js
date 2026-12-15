@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Header from '../../components/Header'
+import DestinationCover from '../../components/DestinationCover'
 import Footer from '../../components/Footer'
 import styles from './about.module.css'
 
@@ -36,18 +37,14 @@ const offers = [
 export default function About(){
   return <>
     <Header/>
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>ÜBER TANDEMHOPPER</p>
-          <h1>VON GROUNDHOPPERN.<br/>FÜR GROUNDHOPPER.</h1>
-          <p className={styles.heroIntro}>Wir möchten ein Portal aufbauen, das Fußballreisen einfacher macht, relevantes Wissen bündelt und Groundhopper miteinander vernetzt. Wir sind keine Profis, sondern betreiben Tandemhopper in unserer Freizeit. Ein privates Projekt, das mit euren Erfahrungen und eurem Feedback wächst.</p>
-        </div>
-        <div className={styles.heroImage}>
-          <img src="/assets/grounds-oldschool.jpg" alt="Zuschauer an einem alten Fußballplatz"/>
-        </div>
+    <main className="destination-shell about-destination">
+      <DestinationCover variant="about" eyebrow="DAS PROJEKT / TANDEMHOPPER" title="VON HOPPERN." accent="FÜR HOPPER." description="Fußballreisen einfacher machen, Erfahrungen teilen und die Welt abseits der großen Arenen entdecken. Ein privates Projekt aus der Kurve." photo="/assets/grounds-oldschool.jpg" position="50% 46%" target="unser-projekt" action="LERNE UNS KENNEN"/>
+      <div className={styles.page} id="unser-projekt">
+      <section className="about-manifesto">
+        <p className="eyebrow">WAS UNS ANTREIBT</p>
+        <h2>FUSSBALL<span>.</span><br/>FANKULTUR<span>.</span><br/>FERNWEH<span>.</span></h2>
+        <div><p>Wir betreiben Tandemhopper in unserer Freizeit. Uns interessieren nicht nur die großen Spiele, sondern auch die Geschichten neben dem Platz, die kleinen Stadien und die nächste Reise.</p><p>Wir bündeln unser Reisewissen und entwickeln das Projekt mit euren Erfahrungen und eurem Feedback weiter.</p></div>
       </section>
-
       <section className={styles.formats}>
         <h2>WAS DU HIER FINDEST</h2>
         <div className={styles.formatGrid}>
@@ -96,6 +93,7 @@ export default function About(){
           </div>
         </div>
       </section>
+      </div>
     </main>
     <Footer/>
   </>

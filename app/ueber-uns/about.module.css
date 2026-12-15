@@ -185,3 +185,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .formatCard { transition: none; } }
+
+/* Editorial photo journey: existing real photographs, gently brought to life. */
+.page{--section:clamp(42px,6vw,88px)}
+.formatCard{transition:background .22s ease,color .22s ease}
+.formatCard a{transition:color .22s ease}
+.photoGrid img{transition:transform .65s cubic-bezier(.2,.7,.25,1)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .photoGrid figure:hover img{transform:scale(1.055)}
+ .formatCard:hover{background:#f1ece5}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .photoGrid figure{animation:th-about-frame linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  .formatCard{animation:th-about-frame linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes th-about-frame{from{transform:translateY(17px)}to{transform:none}}
+ }
+}
+@media(prefers-reduced-motion:reduce){.photoGrid img,.formatCard,.formatCard a{transition:none!important;animation:none!important}}

@@ -1,0 +1,56 @@
+
+/* Site-wide motion, scoped to public UI. No overlays or simulated loading delays. */
+.site-header.th-scroll-header,.site-header.th-scroll-header:has(+.portal-home){position:sticky;top:0;z-index:45;background:#fff;transform:translateY(0);transition:transform .24s cubic-bezier(.2,.7,.25,1),box-shadow .24s;box-shadow:0 3px 14px #0000000a}
+.site-header.th-scroll-header.th-header-hidden:not(:has(:focus-visible,details[open],button[aria-expanded=true])){transform:translateY(calc(-100% - 3px));box-shadow:none}
+.site-header.th-scroll-header:has(.mobile-menu[open]){transform:none}
+:where(main) :where(a,button,input,select,summary):focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.destination-tool,.destination-shell .th-continent,#unser-projekt,.archive-search{scroll-margin-top:calc(var(--th-header-height,90px) + 12px)}
+.calendar-filter-summary{display:none}
+.calendar-filter-fields{display:contents}
+.th-loading{display:grid;justify-items:center;gap:12px;width:min(240px,85vw);margin:auto;text-align:center;padding:12px;color:var(--ink)}
+.th-page-loading{min-height:65svh;display:grid;place-items:center;padding:24px}
+.th-loading-brand{display:flex;align-items:center;gap:10px}
+.th-loading-brand img{width:63px;height:53px;object-fit:contain}
+.th-loading-brand strong{font:800 27px/1 var(--cond)}
+.th-loading-track{height:3px;width:100%;overflow:hidden;background:var(--line)}
+.th-loading-track span{display:block;width:40%;height:100%;background:var(--red);transform:translateX(70%)}
+.th-loading-label{font:700 14px/1.3 var(--cond);color:var(--muted);letter-spacing:.04em}
+.th-loading--compact{width:100%;max-width:260px;padding:18px 12px;grid-column:1/-1}
+.th-loading--compact .th-loading-brand img{width:48px;height:37px}
+@media(max-width:760px){
+ .spieltipps-toolbar.portal-filter-panel{display:block;padding:10px 12px}
+ .calendar-filter-summary{display:flex;align-items:center;gap:10px;justify-content:space-between}
+ .calendar-filter-disclosure{display:flex;align-items:center;gap:8px;min-height:44px;background:transparent;border:0;color:var(--ink);font:800 17px/1 var(--cond);padding:0 4px;cursor:pointer}
+ .calendar-filter-disclosure svg{width:20px;height:20px}
+ .calendar-filter-chevron{font-size:21px;line-height:1;transition:transform .2s}
+ .calendar-filter-disclosure[aria-expanded=true] .calendar-filter-chevron{transform:rotate(180deg)}
+ .calendar-filter-count{font:700 14px/1.2 var(--cond);color:var(--muted);margin-left:auto}
+ .calendar-filter-clear{border:0;background:transparent;color:var(--red);font:700 13px/1.2 var(--cond);min-height:44px;cursor:pointer}
+ .calendar-filter-fields{display:none}
+ .calendar-filter-fields.is-expanded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:12px;border-top:1px solid var(--line);margin-top:5px}
+ .calendar-filter-fields .portal-filter-bottom .spieltipps-toolbar-end{display:none}
+ .calendar-filter-fields .spieltipps-filter :is(input,select){font-size:16px}
+ .portal-calendar-tabs{gap:4px}
+ .portal-calendar-tabs button,.portal-calendar-tabs a{padding:10px 8px;min-height:44px}
+ .calendar-weekend-toggle{margin-block:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .th-loading-track span{animation:th-loading-slide 1.15s ease-in-out infinite}
+ @keyframes th-loading-slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+ .th-loading-brand img{animation:th-loading-bike 1.15s ease-in-out infinite alternate}
+ @keyframes th-loading-bike{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+ :where(.destination-cover-cta,.entry-scroll)>span{display:inline-block;animation:th-arrow-nudge .7s ease-in-out 2}
+ @keyframes th-arrow-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+ :where(.destination-cover-cta,.entry-option,.weekend-card,.popular-card,.magazine-tools a,.entry-about-actions a,.not-found-links a,.portal-calendar-tabs button,.calendar-filter-disclosure,.calendar-weekend-toggle button,.portal-save,.ghf-mode-toggle button,.nav-reports-toggle){transition:background-color .18s,color .18s,border-color .18s,scale .14s ease}
+ :where(.destination-cover-cta,.entry-option,.weekend-card,.popular-card,.magazine-tools a,.entry-about-actions a,.not-found-links a,.portal-calendar-tabs button,.calendar-filter-disclosure,.calendar-weekend-toggle button,.portal-save,.ghf-mode-toggle button,.nav-reports-toggle):active{scale:.985}
+ .calendar-filter-fields.is-expanded{animation:th-filter-in .2s ease-out both}
+ @keyframes th-filter-in{from{transform:translateY(-4px);opacity:.85}to{transform:none;opacity:1}}
+ @supports(animation-timeline:view()){
+  .th-country-feature-photo,.th-country-list-photo,.popular-image,.article-hero,.not-found-image{animation:th-photo-scroll-in linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  @keyframes th-photo-scroll-in{from{translate:0 9px}to{translate:0 0}}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .site-header.th-scroll-header,.calendar-filter-chevron{transition:none!important}
+ .th-loading *, .destination-cover-cta>span,.entry-scroll>span{animation:none!important}
+}

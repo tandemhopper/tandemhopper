@@ -104,8 +104,8 @@
  html:has(.destination-cover){scroll-behavior:smooth}
  .destination-cover-copy{animation:th-destination-appear .6s cubic-bezier(.2,.7,.25,1) both}
  @keyframes th-destination-appear{from{transform:translateY(12px);opacity:.75}to{transform:none;opacity:1}}
- .destination-route-lines{animation:th-routes-drift 13s linear infinite}
- @keyframes th-routes-drift{to{stroke-dashoffset:-112}}
+ .destination-route-lines{animation:th-routes-drift 4.5s ease-out both}
+ @keyframes th-routes-drift{to{stroke-dashoffset:-56}}
  @supports(animation-timeline:view()){
   .destination-cover{view-timeline-name:--destination-cover;view-timeline-axis:block}
   .destination-cover-photo{animation:th-destination-parallax linear both;animation-timeline:--destination-cover;animation-range:exit 0% exit 100%}

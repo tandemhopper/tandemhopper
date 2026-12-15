@@ -1,3 +1,3 @@
 # Tandemhopper
 
-Website für Tandemhopper – Fußball dort, wo’s spannend wird.
+Website für Tandemhopper – Fußball. Fankultur. Fernweh.

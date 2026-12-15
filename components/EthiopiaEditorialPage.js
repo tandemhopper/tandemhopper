@@ -24,6 +24,7 @@ export default function EthiopiaEditorialPage({settings,communityEnabled=false})
  {s._key==='saison'&&<LeagueSeasonCalendar data={g.leagueSeason}/>}
  {s._key==='saison'&&<div className="hk-fixtures-box"><span>SPIELORT, UHRZEIT & KARTEN</span><h3>ERST DIE ANSETZUNG. DANN DER FLUG.</h3><p>Aktuelle Erstligaspiele direkt im Ticketportal prüfen.</p><a className="hk-fixtures-button" href="https://ticket.ethiosport.pro/home" target="_blank" rel="noopener noreferrer">ETHIOSPORT TICKETS ↗</a></div>}
  {s._key==='zeit'&&<EthiopiaClock/>}
+ {s._key==='stopover'&&<div className="hk-groundhop-plan"><h3>UNSER STOPOVER IN ADDIS ABEBA</h3><div className="hk-groundhop-steps">{[['07:00','Landung aus Sansibar'],['07:30','Hotel-Check-in'],['Vormittag','Frauenfußball an der Sports Academy'],['Nachmittag','Ethiopian Coffee im Addis Ababa Stadium'],['Abend','Hotel, Buffet und Pause'],['Mitternacht','Weiterflug nach Frankfurt']].map(([time,label])=><div key={time} className="hk-groundhop-step"><span>{time}</span><div><h4>{label}</h4></div></div>)}</div></div>}
  {(s.photos||[]).slice(0,1).map(slot=><Photo key={slot} slot={slot}/>)}
  {(s.blocks||[]).map(b=><div key={b._key} className="et-block"><h3>{b.title}</h3><p>{b.text}</p>{(b.links||[]).map(l=><a key={l._key} className="th-source-link" href={l.url} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>)}</div>)}
  {(s.photos||[]).slice(1).map(slot=><Photo key={slot} slot={slot}/>)}

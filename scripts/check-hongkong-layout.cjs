@@ -4,7 +4,7 @@ const {chromium} = require('playwright')
 async function main(){
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']})
  const widths=[320,360,390,768,1024,1440]
- const routes=['/laender/hongkong','/laender/macau','/laender']
+ const routes=['/laender/hongkong','/laender/macau','/laender/aethiopien','/laender']
  const result=[]
  const errors=[]
  fs.mkdirSync('test-results/layout',{recursive:true})
@@ -19,15 +19,16 @@ async function main(){
       const els=[...document.querySelectorAll('h1,h2,h3')]
       const overflow=document.documentElement.scrollWidth-window.innerWidth
       const clipped=els.filter(e=>e.scrollWidth>e.clientWidth+4).map(e=>e.textContent?.trim().slice(0,45))
-      const sel=location.pathname==='/laender/hongkong'?['.th-breadcrumb','.th-hero','.th-facts','.th-intro','.th-critical','.th-content-layout','.th-endbar']:location.pathname==='/laender/macau'?['.th-breadcrumb','.th-hero','.th-facts','.th-intro','.th-critical','.th-content-layout']:['.th-countries-head','.th-continent']
+      const sel=location.pathname==='/laender/aethiopien'?['.th-breadcrumb','.th-hero','.th-facts','.th-intro','.et-overview','.th-content-layout']:location.pathname==='/laender/hongkong'?['.th-breadcrumb','.th-hero','.th-facts','.th-intro','.th-critical','.th-content-layout','.th-endbar']:location.pathname==='/laender/macau'?['.th-breadcrumb','.th-hero','.th-facts','.th-intro','.th-critical','.th-content-layout']:['.th-countries-head','.th-continent']
       const edges=sel.flatMap(k=>{const e=document.querySelector(k);if(!e)return[];const r=e.getBoundingClientRect();return[{selector:k,left:Math.round(r.left),right:Math.round(r.right)}]})
       const missingImgs=[...document.querySelectorAll('img')].filter(e=>e.complete&&!e.naturalWidth).map(e=>e.getAttribute('src'))
-      return {overflow,clipped,edges,missingImgs,sectionCount:document.querySelectorAll('.hk-chapter').length,photos:document.querySelectorAll('.hk-country img').length}
+      const photoUrls=[...document.querySelectorAll('.et-country img')].map(e=>e.getAttribute('src')?.split('?')[0]).filter(Boolean);const duplicatePhotos=photoUrls.filter((url,i)=>photoUrls.indexOf(url)!==i);return {overflow,clipped,edges,missingImgs,duplicatePhotos,sectionCount:document.querySelectorAll('.hk-chapter').length,photos:document.querySelectorAll('.hk-country img').length}
     })
     result.push({width,route,status:response?.status(),...data})
     if(data.overflow>1)errors.push({width,route,error:'Horizontal overflow '+data.overflow})
     if(data.clipped.length)errors.push({width,route,error:'Clipped headings: '+data.clipped.join(', ')})
     if(data.missingImgs.length)errors.push({width,route,error:'Missing images: '+data.missingImgs.join(', ')})
+    if(route==='/laender/aethiopien'){if(data.duplicatePhotos.length)errors.push({width,route,error:'Repeated photos: '+data.duplicatePhotos.join(', ')});const edges=data.edges.filter(e=>width>570||!['.th-hero','.th-facts'].includes(e.selector));if(edges.some(e=>Math.abs(e.left-edges[0].left)>2||Math.abs(e.right-edges[0].right)>2))errors.push({width,route,error:'Inconsistent outer rails'});if(width===390||width===1440){await page.screenshot({path:'test-results/layout/ethiopia-'+width+'.png',fullPage:true});await page.locator('#fans').screenshot({path:'test-results/layout/ethiopia-fans-'+width+'.png'})}}
     if(route==='/laender/hongkong'&&(data.sectionCount!==7||data.photos<12))errors.push({width,route,error:'Missing chapters/photos'})
     if(route==='/laender/hongkong'&&(width===390||width===1440)){
       await page.screenshot({path:'test-results/layout/hongkong-'+width+'.png',fullPage:true})

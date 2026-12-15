@@ -9,7 +9,6 @@ import {imageUrl} from '../../../lib/imageUrl'
 import MacauEditorialPage from '../../../components/MacauEditorialPage'
 import EthiopiaEditorialPage from '../../../components/EthiopiaEditorialPage'
 import {getEthiopiaEditorialSettings} from '../../../lib/ethiopiaEditorialSettings'
-import '../../ethiopia-editorial.css'
 import HongkongEditorialPage from '../../../components/HongkongEditorialPage'
 import LeagueSeasonCalendar from '../../../components/LeagueSeasonCalendar'
 import CountryCommunity from '../../../components/CountryCommunity'
@@ -19,6 +18,7 @@ import '../../macau-editorial.css'
 import '../../hongkong-editorial.css'
 import '../../country-community.css'
 import '../../laenderkompass.css'
+import '../../ethiopia-editorial.css'
 
 export const revalidate = 60
 const topics = {tickets:['🎟️','Fußball & Tickets'],fanszenen:['🔥','Fanszenen & Spiele'],einreise:['✈️','Anreise & Einreise'],verkehr:['🚆','Verkehr vor Ort'],tipps:['💡','Tipps & Tricks'],weiteres:['📌','Weitere Informationen']}

@@ -29,6 +29,9 @@ Internes Arbeitsdokument für **alle** künftigen Länderseiten. Der öffentlich
 ## Ton & Faktentreue
 
 - Persönlich, kompakt, sachlich mit trockener Beobachtung; keine pathetischen Fußballfloskeln.
+- Alle Länderkompasse sprechen die Leser natürlich und direkt mit **ihr/euch** an. Tandemhopper spricht in der **Wir-Perspektive**: „Wir wollen euch bei der Planung helfen“, „Wir würden euch empfehlen …“. Keine unpersönlichen Selbstbeschreibungen wie „Dieser Guide erklärt …“, kein Marketing-Sprech und keine künstlichen Superlative. Empfehlungen konkret begründen, persönliche Erfahrungen als solche kennzeichnen; die direkte Ansprache nicht in jeden Satz erzwingen.
+- Bilder vor der Zuordnung als tatsächliches Motiv prüfen. Pro Länderkompass jedes Originalmotiv nur einmal redaktionell verwenden (Hero, Kapitel, Galerie, Artikelteaser und Videovorschaubild berücksichtigen). Wenn kein passendes Foto vorhanden ist, lieber eine saubere Textlösung als ein fachfremdes Motiv. Bildunterschriften müssen das konkrete Motiv beschreiben.
+- Vor Freigabe den Länderkompass bei Desktop- und Mobilbreiten auf gemeinsame Außenkanten, konsistente Inhaltsbreiten, überlaufende Überschriften, doppelte Bilder und tatsächlich geladene Medien prüfen.
 - Vor-Ort-Eindrücke nur aus Nutzerbeobachtungen. Alle **aktuellen oder nischigen Informationen** – Fangruppen, Rivalitäten, Zuschauerzahlen, Wettkampfmodus, Ticketbedingungen, Einreise, Ligatermine – anhand zuverlässiger lokaler/amtlicher Quellen verifizieren.
 - Eigene Beobachtung ausdrücklich von allgemeiner Regel trennen (z. B. „bei diesem Länderspiel nur englische Gesänge gehört“ ≠ alle Gesänge in Hongkong sind Englisch).
 - Reise- und Spartipps konkret machen (wie hin, wie teuer, aktuelle Quelle, Fallstricke), aber Preise und Visa **nicht als dauerhaft gültig** verkaufen.

@@ -98,7 +98,7 @@ function NetworkMap({data,selected,mode,airline,country,query,season,weekday,mon
  },[ready,data,selected,mode,airline,country,query,season,weekday,month,windowFilter,scheduleCache,scheduleReady]);
  return <div ref={el} className="ghf-map" aria-label="Interaktive Landkarte: schwarze Quadrate für Abflughäfen, türkise Kreise für Ziele. Je nach Suchrichtung sind Flughäfen anklickbar." role="region"/>;
 }
-export default function FlugfinderClient({network}){
+export default function FlugfinderClient({network,background}){
  const data=network?.routes?.length?network:null;
  const origins=data?.origins||[];
  const [mode,setMode]=useState('outbound');
@@ -186,9 +186,9 @@ export default function FlugfinderClient({network}){
  },[data,destinationCodes]);
  const date=data?.generatedAt?new Date(data.generatedAt).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
  return <><Header/><main className="ghf">
-  <DestinationCover variant="flight" eyebrow="TANDEMHOPPER / GROUNDHOPPING-TOOL" title="FLUGFINDER" accent="FÜR HOPPER." description="Wohin kommst du direkt? Entdecke Billigflugstrecken ab Deutschland, Österreich, der Schweiz, den Niederlanden, Belgien und Luxemburg – oder suche rückwärts nach Zielland und Flughafen." target="flug-suche" action="ZUM FLUGFINDER">
+  <DestinationCover variant="flight" background={background} eyebrow="TANDEMHOPPER / GROUNDHOPPING-TOOL" title="FLUGFINDER" accent="FÜR HOPPER." description="Welche Direktflüge gibt es ab deinem Flughafen? Oder finde heraus, von wo du dein Reiseziel erreichst. Billigflugstrecken ab Deutschland, Österreich, der Schweiz und Benelux." target="flug-suche" action="ZUM FLUGFINDER">
     <div className="destination-cover-tags">{data?<><span>{data.routes.length.toLocaleString('de-DE')} STRECKEN</span><span>{origins.length} ABFLUGHÄFEN</span><span>STAND {date}</span></>:<span>STRECKENDATEN NICHT VERFÜGBAR</span>}</div>
-    <p className="destination-cover-note">Nur erfasste Direktverbindungen. Wir bauen die Daten laufend aus; keine Preis- oder Buchungssuche.</p>
+    <p className="destination-cover-note">Die Daten wachsen laufend. Keine Preis- oder Buchungssuche.</p>
   </DestinationCover>
   <div id="flug-suche" className="ghf-tool-start destination-tool">
    <div className="destination-section-heading"><p className="eyebrow">DEINE NÄCHSTE TOUR</p><h2>FLÜGE FINDEN</h2><p>Abflughafen oder Ziel wählen. Die Karte und die Ergebnisse passen sich deinen Filtern an.</p></div>

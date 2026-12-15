@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Header from '../../components/Header'
 import DestinationCover from '../../components/DestinationCover'
+import {getDestinationCover} from '../../lib/destinationCovers'
 import Footer from '../../components/Footer'
 import styles from './about.module.css'
 
@@ -34,11 +35,13 @@ const offers = [
   { title: 'Spielberichte', text: 'Eigene Eindrücke und Hintergründe mit journalistischem Anspruch, auch aus wenig beachteten Ligen, Regionen und Wettbewerben.', href: '/geschichten?filter=spielbericht', link: 'Berichte lesen' },
 ]
 
-export default function About(){
+export const revalidate=60
+export default async function About(){
+  const background=await getDestinationCover('about')
   return <>
     <Header/>
     <main className="destination-shell about-destination">
-      <DestinationCover variant="about" eyebrow="DAS PROJEKT / TANDEMHOPPER" title="VON HOPPERN." accent="FÜR HOPPER." description="Fußballreisen einfacher machen, Erfahrungen teilen und die Welt abseits der großen Arenen entdecken. Ein privates Projekt aus der Kurve." photo="/assets/grounds-oldschool.jpg" position="50% 46%" target="unser-projekt" action="LERNE UNS KENNEN"/>
+      <DestinationCover variant="about" background={background} eyebrow="DAS PROJEKT / TANDEMHOPPER" title="VON HOPPERN." accent="FÜR HOPPER." description="Fußballreisen einfacher machen, Erfahrungen teilen und die Welt abseits der großen Arenen entdecken. Ein privates Projekt aus der Kurve." photo="/assets/grounds-oldschool.jpg" position="50% 46%" target="unser-projekt" action="LERNE UNS KENNEN"/>
       <div className={styles.page} id="unser-projekt">
       <section className="about-manifesto">
         <p className="eyebrow">WAS UNS ANTREIBT</p>

@@ -116,3 +116,46 @@
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.destination-cover-cta:hover>span,.destination-cover-bottom a:hover>span{transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){.destination-cover *{animation:none!important;transition:none!important}}
+
+/* Cover polish: stronger hierarchy, one action, responsive CMS photography. */
+.destination-cover-picture{position:absolute;inset:0;display:block;z-index:-1;overflow:hidden}
+.destination-cover-picture .destination-cover-photo{z-index:auto;object-position:var(--cover-position,center)}
+.destination-cover-inner{padding-block:clamp(36px,5vw,76px)}
+.destination-cover-copy{max-width:min(980px,80%);gap:clamp(15px,1.7vw,24px)}
+.destination-cover h1{font-size:clamp(64px,9vw,138px);line-height:1.01;text-wrap:initial}
+.destination-cover h1>span{color:#ff9b88}
+.destination-cover-description{max-width:53ch}
+.destination-cover--flight:not(.destination-cover--has-photo) .destination-route-art{opacity:1}
+.destination-cover--flight.destination-cover--has-photo .destination-cover-shade{background:linear-gradient(90deg,#0c1316ed,#0c1316a0 48%,#0c131625),linear-gradient(0deg,#111719c0,transparent 40%)}
+.destination-cover-tags>span,.destination-cover-tags>a{min-height:36px;display:inline-flex;align-items:center}
+.destination-cover-tags>a{min-height:44px}
+.destination-cover-note{margin-top:-9px}
+@media(max-width:980px){
+ .destination-cover-copy{max-width:100%}
+}
+@media(max-width:760px){
+ .destination-cover-picture .destination-cover-photo{object-position:var(--cover-mobile-position,var(--cover-position,center))}
+ .destination-cover-inner{padding-block:38px}
+ .destination-cover-copy{gap:17px}
+ .destination-cover h1{font-size:clamp(50px,13.8vw,95px);line-height:1.01}
+ .destination-cover--calendar h1{font-size:clamp(45px,12.4vw,86px)}
+ .destination-cover--about h1{font-size:clamp(45px,12.4vw,86px)}
+ .destination-cover-description{font-size:16px;line-height:1.5}
+ .destination-cover--flight:not(.destination-cover--has-photo) .destination-route-art{right:-15%;opacity:.8}
+ .destination-cover--flight:not(.destination-cover--has-photo) .destination-cover-shade{background:linear-gradient(90deg,#121719e8,#12171960)}
+ .destination-cover--flight.destination-cover--has-photo .destination-cover-shade{background:linear-gradient(90deg,#101719d9,#10171975),linear-gradient(0deg,#101719ed,transparent 90%)}
+ .destination-cover-tags>span,.destination-cover-tags>a{min-height:32px}
+ .destination-cover-tags>a{min-height:44px}
+ .destination-cover-note{margin-top:-6px}
+}
+@media(max-width:420px){
+ .destination-cover h1{font-size:clamp(43px,13.9vw,59px)}
+ .destination-cover--calendar h1,.destination-cover--about h1{font-size:clamp(39px,12.5vw,53px)}
+ .destination-cover-inner{padding-block:32px}
+ .destination-cover-copy{gap:14px}
+ .destination-cover .destination-cover-eyebrow{letter-spacing:.065em}
+}
+@media(max-width:350px){
+ .destination-cover h1{font-size:clamp(36px,13.3vw,46px)}
+ .destination-cover--calendar h1,.destination-cover--about h1{font-size:clamp(35px,12.2vw,43px)}
+}

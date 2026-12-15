@@ -12,4 +12,6 @@ import {landingPageSettings} from './landingPageSettings'
 
 import {clubBadge} from './clubBadge'
 
-export const schemaTypes = [clubBadge, article, landingPageSettings, flightRoutesSettings, calendarMatch, calendarCompetition, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]
+import {destinationCoverSettings} from './destinationCoverSettings'
+
+export const schemaTypes = [destinationCoverSettings, clubBadge, article, landingPageSettings, flightRoutesSettings, calendarMatch, calendarCompetition, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]

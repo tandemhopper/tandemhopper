@@ -1,8 +1,14 @@
 // Shared, lightweight cover for the tools. No extra animation runtime.
-export default function DestinationCover({variant,eyebrow,title,accent,description,photo,position='center',target,action,children}){
-  return <section className={'destination-cover destination-cover--'+variant} aria-labelledby={variant+'-cover-title'}>
-    {photo&&<img className="destination-cover-photo" src={photo} alt="" style={{objectPosition:position}} fetchPriority="high" decoding="async"/>}
-    {variant==='flight'&&<svg className="destination-route-art" viewBox="0 0 760 640" fill="none" aria-hidden="true">
+export default function DestinationCover({variant,eyebrow,title,accent,description,photo,background,position='center',target,action,children}){
+  const desktop=background?.desktop||background?.mobile
+  const mobile=background?.mobile||desktop
+  const hasPhoto=Boolean(desktop||photo)
+  return <section className={'destination-cover destination-cover--'+variant+(hasPhoto?' destination-cover--has-photo':'')} aria-labelledby={variant+'-cover-title'}>
+    {hasPhoto&&<picture className="destination-cover-picture">
+      {background?.mobile&&<source media="(max-width: 760px)" srcSet={mobile.srcSet} sizes="100vw"/>}
+      <img className="destination-cover-photo" src={desktop?.src||photo} srcSet={desktop?.srcSet} sizes={desktop?'100vw':undefined} alt="" style={{'--cover-position':desktop?.position||position,'--cover-mobile-position':mobile?.position||position}} fetchPriority="high" decoding="async"/>
+    </picture>}
+    {variant==='flight'&&!hasPhoto&&<svg className="destination-route-art" viewBox="0 0 760 640" fill="none" aria-hidden="true">
       <defs><pattern id="route-grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" stroke="#fff" strokeOpacity=".09"/></pattern></defs>
       <rect width="760" height="640" fill="url(#route-grid)"/>
       <g stroke="#c3c4bd" strokeOpacity=".23"><circle cx="360" cy="320" r="248"/><circle cx="360" cy="320" r="180"/><circle cx="360" cy="320" r="108"/><path d="M360 42v556M82 320h556M165 125l390 390M165 515l390-390"/></g>
@@ -20,7 +26,6 @@ export default function DestinationCover({variant,eyebrow,title,accent,descripti
         {children}
         <a className="destination-cover-cta" href={'#'+target}>{action}<span aria-hidden="true">↓</span></a>
       </div>
-      <div className="destination-cover-bottom"><span>FUSSBALL. FANKULTUR. FERNWEH.</span><a href={'#'+target} aria-label={action}>WEITER <span aria-hidden="true">↓</span></a></div>
     </div>
   </section>
 }

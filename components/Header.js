@@ -1,5 +1,6 @@
+'use client';
 import Link from 'next/link';
-import {Suspense} from 'react';
+import {Suspense,useEffect,useRef,useState} from 'react';
 import Navigation from './Navigation';
 
 const IconInstagram=()=> <svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="17.6" cy="6.6" r="1.15" fill="currentColor"/></svg>;
@@ -10,7 +11,34 @@ const IconWhatsapp=()=> <svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 const Socials=({className})=> <div className={className}><a href="https://www.instagram.com/tandemhopper/" target="_blank" rel="noreferrer" aria-label="Instagram"><IconInstagram/></a><a href="https://www.facebook.com/dietandemhopper/" target="_blank" rel="noreferrer" aria-label="Facebook"><IconFacebook/></a><a href="https://www.youtube.com/@tandemhopper" target="_blank" rel="noreferrer" aria-label="YouTube"><IconYoutube/></a><a href="https://whatsapp.com/channel/0029Vb8tvGq29756PquCbC1F" target="_blank" rel="noreferrer" aria-label="WhatsApp-Kanal"><IconWhatsapp/></a></div>;
 
 export default function Header(){
- return <header className="site-header">
+ const header=useRef(null);
+ const [hidden,setHidden]=useState(false);
+ useEffect(()=>{
+  let last=Math.max(0,window.scrollY), direction=0, distance=0, frame=0;
+  const root=document.documentElement;
+  const measure=()=>{if(header.current)root.style.setProperty('--th-header-height',header.current.offsetHeight+'px')};
+  measure();
+  const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(measure);
+  if(header.current)observer?.observe(header.current);
+  function update(){
+   frame=0;
+   const y=Math.max(0,window.scrollY), delta=y-last;
+   last=y;
+   if(y<90||header.current?.matches(':focus-within')||header.current?.querySelector('details[open],button[aria-expanded="true"]')){
+    distance=0;setHidden(false);return;
+   }
+   if(!delta)return;
+   const nextDirection=Math.sign(delta);
+   if(nextDirection!==direction){direction=nextDirection;distance=0;}
+   distance+=Math.abs(delta);
+   if(distance>= (direction>0?32:12)){setHidden(direction>0);distance=0;}
+  }
+  function scroll(){if(!frame)frame=requestAnimationFrame(update);}
+  window.addEventListener('scroll',scroll,{passive:true});
+  window.addEventListener('resize',measure,{passive:true});
+  return ()=>{window.removeEventListener('scroll',scroll);window.removeEventListener('resize',measure);observer?.disconnect();if(frame)cancelAnimationFrame(frame);root.style.removeProperty('--th-header-height');};
+ },[]);
+ return <header ref={header} onFocusCapture={()=>setHidden(false)} className={'site-header th-scroll-header'+(hidden?' th-header-hidden':'')}>
   <Link className="brand" href="/"><span className="brand-mark"><img src="/tandem-logo" alt="Tandemhopper Tandem-Signet"/></span><span className="brand-copy"><strong>TANDEMHOPPER</strong><small>FUSSBALL. FANKULTUR. FERNWEH.</small></span></Link>
   <Suspense fallback={<Navigation className="main-nav" staticMode/>}><Navigation className="main-nav"/></Suspense>
   <Socials className="social-nav"/>

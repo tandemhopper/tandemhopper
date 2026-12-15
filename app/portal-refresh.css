@@ -614,3 +614,24 @@
 }
 @media(prefers-reduced-motion:no-preference){.nav-reports-sub:not([hidden]){animation:th-nav-in .16s ease-out both}@keyframes th-nav-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){.nav-reports-toggle svg{transition:none}}
+
+/* Brand polish: shared title baseline, compact copy, stronger mobile identity. */
+.entry-center h1 .entry-motto-last{color:inherit;white-space:nowrap}
+.entry-center h1 .entry-motto-last>span{color:#e2594b}
+.entry-option h2{margin-top:0}
+.entry-option-top{margin-bottom:clamp(8px,1vw,16px)}
+.entry-option p{padding-right:0}
+.entry-option,.entry-option:last-child,.entry-option:nth-child(2),.entry-option:nth-child(-n+2){padding-bottom:clamp(38px,3vw,48px)}
+@media(max-width:600px){
+ .entry-header-note{display:none}
+ .entry-brand{font-size:clamp(30px,9.5vw,49px);gap:8px;max-width:100%;letter-spacing:0}
+ .entry-brand img{width:clamp(57px,17vw,86px);flex:none}
+ .entry-brand>span{white-space:nowrap}
+ .entry-center{gap:12px;padding:4px 0}
+ .entry-center h1{font-size:clamp(28px,7.7vw,42px);line-height:1.04;max-width:100%}
+ .entry-center h1 .entry-motto-last{display:block}
+ .entry-option-top{margin-bottom:4px}
+ .entry-option,.entry-option:last-child,.entry-option:nth-child(2),.entry-option:nth-child(-n+2){padding-bottom:30px}
+ .entry-option p{padding-right:0}
+}
+@media(max-width:360px){.entry-brand{font-size:clamp(26px,9.2vw,33px)}.entry-brand img{width:52px}}

@@ -1,4 +1,5 @@
 import Header from '../../components/Header'
+import DestinationCover from '../../components/DestinationCover'
 import Footer from '../../components/Footer'
 import CalendarExplorer from '../../components/calendar/CalendarExplorer'
 import {getCalendarData} from '../../lib/calendar'
@@ -19,14 +20,12 @@ export default async function Kalender() {
 
   return <>
     <Header />
-    <main className="calendar-page">
-      <section className="calendar-head">
-        <p className="eyebrow">TANDEMHOPPER · GROUNDHOPPING-RADAR</p>
-        <h1>SPIELTIPPS</h1>
-        <p>Derbys, besondere Stadien und aktive Fanszenen. Unsere Auswahl statt eines vollständigen Spielplans – chronologisch sortiert, mit kurzen Gründen und Details für die Reiseplanung.</p>
-      </section>
+    <main className="destination-shell">
+      <DestinationCover variant="calendar" eyebrow="TANDEMHOPPER / GROUNDHOPPING-RADAR" title="SPIELE, DIE SICH" accent="LOHNEN." description="Handverlesene Derbys, aktive Fanszenen und besondere Grounds. Unser Kalender für deine nächste Tour – kein gewöhnlicher Spielplan." photo="/assets/fans-close.jpg" position="50% 45%" target="spieltipps" action="ZU DEN SPIELTIPPS"><div className="destination-cover-tags"><span>DERBYS</span><span>FANKULTUR</span><span>BESONDERE STADIEN</span></div></DestinationCover>
+      <div className="calendar-page destination-tool" id="spieltipps"><div className="destination-section-heading"><p className="eyebrow">HANDVERLESEN VON TANDEMHOPPER</p><h2>SPIELTIPPS</h2></div>
       <CalendarExplorer matches={matches} guides={guides.map(({slug,title})=>({slug,title}))} />
       <p className="calendar-note"><strong>Bewusst unvollständig.</strong> Fehlt ein Derby, ist das kein Datenfehler. Wir nehmen nur Spiele auf, bei denen wir einen konkreten Grund sehen, genauer hinzuschauen. Termine und Gästefanregeln vor der Reise bitte nochmals prüfen.</p>
+      </div>
     </main>
     <Footer />
   </>

@@ -24,7 +24,7 @@ export default function Header(){
    frame=0;
    const y=Math.max(0,window.scrollY), delta=y-last;
    last=y;
-   if(y<90||header.current?.matches(':focus-within')||header.current?.querySelector('details[open],button[aria-expanded="true"]')){
+   if(y<90||header.current?.matches(':has(:focus-visible)')||header.current?.querySelector('details[open],button[aria-expanded="true"]')){
     distance=0;setHidden(false);return;
    }
    if(!delta)return;

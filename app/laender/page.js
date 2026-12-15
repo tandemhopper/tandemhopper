@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Header from '../../components/Header'
 import DestinationCover from '../../components/DestinationCover'
+import {getDestinationCover} from '../../lib/destinationCovers'
 import Footer from '../../components/Footer'
 import {getCountryGuides} from '../../lib/countryGuides'
 import {getMacauEditorialSettings} from '../../lib/macauEditorialSettings'
@@ -18,14 +19,14 @@ export const metadata = {
 const continents=[['europa','Europa'],['asien','Asien'],['afrika','Afrika'],['nordamerika','Nordamerika'],['suedamerika','Südamerika'],['ozeanien','Ozeanien']]
 
 export default async function CountriesPage(){
-  const [sanityGuides,macauSettings,hongkongSettings]=await Promise.all([getCountryGuides(),getMacauEditorialSettings(),getHongkongEditorialSettings()])
+  const [sanityGuides,macauSettings,hongkongSettings,background]=await Promise.all([getCountryGuides(),getMacauEditorialSettings(),getHongkongEditorialSettings(),getDestinationCover('countries')])
   const imageOverride=macauSettings?.images?.find(image=>image.slot==='tile'&&image.url)?.url
   const hkTile=hongkongSettings?.images?.find(image=>image.slot==='tile'&&image.url)?.url
   const hongkong={_id:'static-hongkong-guide',slug:'hongkong',title:'Hongkong',continent:'asien',region:'Ostasien',flag:'🇭🇰',teaser:'Ein Wochenende, viele Grounds: Nationalmannschaft, Rennbahn, Hongkongs Ligakalender und günstige Reisetipps.',tile:hkTile||'/assets/laender/hongkong/kai-tak-hong-kong-fans.webp'}
   const guides=[...sanityGuides.filter(c=>c.slug!=='hongkong'),hongkong]
   const countryTile=country=>country.slug==='macau'&&imageOverride?imageOverride:country.tile
   return <><Header/><main className="destination-shell">
-    <DestinationCover variant="countries" eyebrow="TANDEMHOPPER / LÄNDERKOMPASS" title="FUSSBALL." accent="WELTWEIT." description="Dein nächster Länderpunkt: Stadien, Tickets, Fanszenen und praktische Reisetipps aus eigener Erfahrung." photo="/assets/unterwegs.jpg" position="50% 50%" target="laenderguides" action="LÄNDER ENTDECKEN"><div className="destination-cover-tags">{continents.filter(([key])=>guides.some(g=>g.continent===key)).map(([key,label])=><a key={key} href={'#continent-'+key}>{label} ↘</a>)}<span>{guides.length} LÄNDERGUIDES</span></div></DestinationCover>
+    <DestinationCover variant="countries" background={background} eyebrow="TANDEMHOPPER / LÄNDERKOMPASS" title="FUSSBALL." accent="WELTWEIT." description="Dein nächster Länderpunkt: Stadien, Tickets, Fanszenen und praktische Reisetipps aus eigener Erfahrung." photo="/assets/unterwegs.jpg" position="50% 50%" target="laenderguides" action="LÄNDER ENTDECKEN"><div className="destination-cover-tags">{continents.filter(([key])=>guides.some(g=>g.continent===key)).filter(()=>new Set(guides.map(g=>g.continent)).size>1).map(([key,label])=><a key={key} href={'#continent-'+key}>{label} ↘</a>)}<span>{guides.length} LÄNDERGUIDES</span></div></DestinationCover>
     <div className="th-countries destination-tool" id="laenderguides"><div className="destination-section-heading"><p className="eyebrow">DEIN LÄNDERKOMPASS</p><h2>ENTDECKE DIE GUIDES</h2></div>
     {continents.map(([key,label],ci)=>{
       const countries=guides.filter(g=>g.continent===key)

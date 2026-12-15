@@ -104,14 +104,14 @@ export default async function Home(){
     <WeekendTips matches={matches}/>
     {news.length>0&&<section className="latest">
       <div className="section-head"><h2>AKTUELLE KURZMELDUNGEN</h2><Link href="/geschichten?filter=fankultur">ALLE MELDUNGEN →</Link></div>
-      <div className="story-grid portal-editorial-grid">{news.map(a=><Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero&&<img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/>}<div><span className="tag">{articleTag(a).toUpperCase()}</span><h3>{a.title.toUpperCase()}</h3><time>{a.dateDisplay||a.displayDate}</time></div></Link>)}</div>
+      <div className="story-grid portal-editorial-grid">{news.map(a=><Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero&&<span className="story-card-photo"><img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/></span>}<div><span className="tag">{articleTag(a).toUpperCase()}</span><h3>{a.title.toUpperCase()}</h3><time>{a.dateDisplay||a.displayDate}</time></div></Link>)}</div>
     </section>}
 
     {latest.length>0&&<section className="latest">
       <div className="section-head"><h2>NEUESTE SPIELBERICHTE</h2><Link href="/geschichten?filter=spielbericht">ALLE SPIELBERICHTE →</Link></div>
       <div className="story-grid portal-editorial-grid">{latest.map(a=>{
         const facts=[a.stadium,a.result,a.attendance?`${a.attendance} ZUSCHAUER`:null].filter(Boolean).join(' · ')
-        return <Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero && <img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/>}<div><span className="tag">{articleTag(a).toUpperCase()}</span><h3>{a.shortTitle.toUpperCase()}</h3>{facts&&<p className="story-facts">{facts}</p>}<time>{a.displayDate || a.dateDisplay}</time></div></Link>
+        return <Link className="story-card" href={'/geschichten/'+a.slug} key={a.slug}>{a.hero && <span className="story-card-photo"><img src={imageUrl(a.hero,720,80)} alt={a.heroAlt} loading="lazy" decoding="async"/></span>}<div><span className="tag">{articleTag(a).toUpperCase()}</span><h3>{a.shortTitle.toUpperCase()}</h3>{facts&&<p className="story-facts">{facts}</p>}<time>{a.displayDate || a.dateDisplay}</time></div></Link>
       })}</div>
     </section>}
     <PopularArticles articles={articles}/>

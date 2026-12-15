@@ -12,10 +12,10 @@ export const metadata={
 }
 
 const destinations=[
-  {number:'01',title:'Berichte & News',copy:'Entdecke unsere Spielberichte, Fankultur und aktuellen Meldungen.',href:'/startseite',icon:'news'},
-  {number:'02',title:'Spieltipps',copy:'Unser Kalender mit handverlesenen Spielen, Derbys und besonderen Stadien.',href:'/kalender',icon:'calendar'},
-  {number:'03',title:'Flugfinder',copy:'Finde Direktflugverbindungen für deine nächste Tour.',href:'/flugfinder',icon:'flight'},
-  {number:'04',title:'Länderkompass',copy:'Entdecke Groundhopping-Guides, Ticketinfos und Reisetipps weltweit.',href:'/laender',icon:'guide'},
+  {number:'01',title:'Berichte & News',copy:'Spielberichte, Fankultur und aktuelle Meldungen.',href:'/startseite',icon:'news'},
+  {number:'02',title:'Spieltipps',copy:'Handverlesene Spiele, Derbys und besondere Grounds.',href:'/kalender',icon:'calendar'},
+  {number:'03',title:'Flugfinder',copy:'Direktflüge für deine nächste Fußballreise.',href:'/flugfinder',icon:'flight'},
+  {number:'04',title:'Länderkompass',copy:'Groundhopping-Guides, Tickets und Reisetipps weltweit.',href:'/laender',icon:'guide'},
 ]
 
 function EntryIcon({type}){
@@ -48,7 +48,7 @@ export default async function Landing(){
       </header>
       <div className="entry-center">
         <div className="entry-brand"><img src="/tandem-logo" alt="" width="200" height="193"/><span>TANDEMHOPPER</span></div>
-        <h1 id="entry-title">FUSSBALL DORT, WO’S SPANNEND WIRD<span>.</span></h1>
+        <h1 id="entry-title">FUSSBALL. FANKULTUR. <span className="entry-motto-last">FERNWEH<span>.</span></span></h1>
       </div>
       <div className="entry-destinations">
         <p className="entry-destination-label"><span>WO SOLL’S HINGEHEN?</span></p>

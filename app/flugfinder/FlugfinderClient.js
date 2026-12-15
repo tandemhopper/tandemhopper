@@ -218,7 +218,7 @@ export default function FlugfinderClient({network}){
      <option value="ALL">Alle erfassten Airlines</option>
      {Object.keys(AIRLINES).map(name=><option key={name} value={name} disabled={!data.routes.some(r=>r[2]===name)}>{name}{!data.routes.some(r=>r[2]===name)?' · Daten folgen':''}</option>)}
     </select>
-    <p className="ghf-hint ghf-hint-muted">Eurowings und Volotea stammen aus einem geprüften Partner-Teilnetz. Bei Vueling sind sechs direkte Barcelona-Strecken erfasst. Wizz Air umfasst ein wachsendes, aber unvollständiges Teilnetz. Pegasus und AJet sind mit den ersten offiziell belegten Nonstopstrecken ergänzt. Für mehrere Airlines fehlen weiterhin Flugtage und vollständige Saisonangaben. Transavia ist noch nicht angebunden.</p>
+    <details className="ghf-source-note"><summary>Stand der Airline-Daten</summary><p>Eurowings und Volotea stammen aus einem geprüften Partner-Teilnetz. Bei Vueling sind sechs direkte Barcelona-Strecken erfasst. Wizz Air umfasst ein wachsendes, aber unvollständiges Teilnetz. Pegasus und AJet sind mit den ersten offiziell belegten Nonstopstrecken ergänzt. Für mehrere Airlines fehlen weiterhin Flugtage und vollständige Saisonangaben. Transavia ist noch nicht angebunden.</p></details>
 </div>
 <div className="ghf-field">    <label htmlFor="gh-country">{mode==='outbound'?'Zielland':'Abflugland'}</label>
     <select id="gh-country" value={country} onChange={e=>setCountry(e.target.value)}><option value="ALL">Alle Länder</option>{countries.map(code=><option key={code} value={code}>{countryName(code)}</option>)}</select>
@@ -254,7 +254,7 @@ export default function FlugfinderClient({network}){
      <span>easyJet und weitere Airlines erhalten erst einen Wochentagsfilter, sobald verlässliche Flugpläne verfügbar sind.</span>
     </div>}
 </div></div></details></div>
-   <div className="ghf-mapcol"><div className="ghf-maphead"><b>STRECKENKARTE</b><span>Direktflüge · nicht tatsächlicher Flugweg</span></div>
+   <div className="ghf-mapcol"><div className="ghf-maphead"><b>STRECKENKARTE</b><span>{scheduleReady?visible.length+" Verbindungen": "Flugtage werden geprüft …"} · Direktflüge, keine tatsächlichen Flugwege</span></div>
     <NetworkMap data={data} selected={selected} mode={mode} airline={airline} country={country} query={query} season={season} weekday={weekday} month={month} windowFilter={windowFilter} scheduleCache={scheduleCache} scheduleReady={scheduleReady} onSelect={handleMapPick}/>
     <div className="ghf-legend">
      <span><i className="ghf-legend-origin"/> Abflughafen</span><span><i className="ghf-legend-target"/> Zielflughafen</span>
@@ -280,7 +280,7 @@ export default function FlugfinderClient({network}){
        <em>{routeEvidence?'Quellennachweis ansehen ↗':'Strecke bei der Airline prüfen ↗'}</em>
       </a>
      })}
-     {scheduleReady&&!visible.length&&<p className="ghf-empty">Für diesen Flughafen und diese Filter sind im erfassten Streckennetz keine Direktverbindungen aufgeführt. Das ist keine Aussage über Verbindungen an einem konkreten Reisetag.</p>}
+     {scheduleReady&&!visible.length&&<p className="ghf-empty">Für diese Auswahl und diese Filter sind im erfassten Streckennetz keine Direktverbindungen aufgeführt. Das ist keine Aussage über Verbindungen an einem konkreten Reisetag.</p>}
     </div>
    </div>
   </section>}

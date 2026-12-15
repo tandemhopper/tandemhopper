@@ -11,7 +11,7 @@ const Socials=({className})=> <div className={className}><a href="https://www.in
 
 export default function Header(){
  return <header className="site-header">
-  <Link className="brand" href="/"><span className="brand-mark"><img src="/tandem-logo" alt="Tandemhopper Tandem-Signet"/></span><span className="brand-copy"><strong>TANDEMHOPPER</strong><small>FUSSBALL DORT, WO’S SPANNEND WIRD.</small></span></Link>
+  <Link className="brand" href="/"><span className="brand-mark"><img src="/tandem-logo" alt="Tandemhopper Tandem-Signet"/></span><span className="brand-copy"><strong>TANDEMHOPPER</strong><small>FUSSBALL. FANKULTUR. FERNWEH.</small></span></Link>
   <Suspense fallback={<Navigation className="main-nav" staticMode/>}><Navigation className="main-nav"/></Suspense>
   <Socials className="social-nav"/>
   <details className="mobile-menu">

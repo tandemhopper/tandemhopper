@@ -3,6 +3,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import DestinationCover from '../../components/DestinationCover';
+import LoadingIndicator from '../../components/LoadingIndicator';
 
 const RED='#b02a20',ORANGE='#f27c22',TEAL='#087f82';
 const LINE_COLORS={Ryanair:RED,easyJet:ORANGE,Eurowings:'#673AB7',Volotea:'#15935B',Vueling:'#E5B721','Wizz Air':'#D21C86',Pegasus:'#F6B51C',AJet:'#2373BE'};
@@ -266,7 +267,7 @@ export default function FlugfinderClient({network,background}){
    </div>
    <div className="ghf-panel ghf-results">    <div className="ghf-count"><strong>{weekday!=='ALL'&&!scheduleReady?'…':visible.length} {visible.length===1?'Verbindung':'Verbindungen'}</strong><span>{mode==='outbound'?'ab ':'nach '}{selectedLabel}</span></div>
     <div className="ghf-list">
-     {weekday!=='ALL'&&!scheduleReady&&<p className="ghf-empty">Die Flugtage werden geprüft; die Ergebnisse erscheinen nach der Abfrage.</p>}
+     {weekday!=='ALL'&&!scheduleReady&&<LoadingIndicator compact label="Flugtage werden geprüft …"/>}
      {scheduleReady&&visible.map((r,i)=>{
       const otherCode=mode==='outbound'?r[1]:r[0],other=data.airports[otherCode];
       const routeEvidence=['Vueling','Wizz Air','Pegasus','AJet'].includes(r[2])?data.additionalSources?.find(x=>x.from===r[0]&&x.to===r[1]&&x.airline===r[2]):null;

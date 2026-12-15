@@ -2,6 +2,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
+import DestinationCover from '../../components/DestinationCover';
 
 const RED='#b02a20',ORANGE='#f27c22',TEAL='#087f82';
 const LINE_COLORS={Ryanair:RED,easyJet:ORANGE,Eurowings:'#673AB7',Volotea:'#15935B',Vueling:'#E5B721','Wizz Air':'#D21C86',Pegasus:'#F6B51C',AJet:'#2373BE'};
@@ -16,6 +17,7 @@ const priority=['DE','NL','BE','LU','AT','CH'];
 const intlNames=typeof Intl!=='undefined'&&Intl.DisplayNames?new Intl.DisplayNames(['de'],{type:'region'}):null;
 const countryName=code=>{if(!code)return 'Land nicht angegeben';try{return COUNTRY_NAMES[code]||intlNames?.of(code)||code}catch{return code}};
 const airlineSource=Object.fromEntries(Object.entries(AIRLINES).map(([key,v])=>[key,v.url]));
+const targetMatches=(code,selection,data)=>selection.startsWith('country:')?data.airports[code]?.[3]===selection.slice(8):code===selection;
 function NetworkMap({data,selected,mode,airline,country,query,season,weekday,month,windowFilter,scheduleCache,scheduleReady,onSelect}){
  const el=useRef(null),mapRef=useRef(null),lines=useRef([]),markers=useRef([]),pick=useRef(onSelect);
  const [ready,setReady]=useState(false);
@@ -74,7 +76,7 @@ function NetworkMap({data,selected,mode,airline,country,query,season,weekday,mon
   for(const {r,line} of lines.current){
    const otherCode=mode==='outbound'?r[1]:r[0],other=data.airports[otherCode];
    const dayMatch=weekday==='ALL'||(scheduleReady&&r[2]==='Ryanair'&&Array.isArray(scheduleCache[verifiedDaysKey(r,month)])&&scheduleCache[verifiedDaysKey(r,month)].includes(Number(weekday)));
-   const highlighted=(mode==='outbound'?r[0]===selected:r[1]===selected)&&
+   const highlighted=(mode==='outbound'?r[0]===selected:targetMatches(r[1],selected,data))&&
     (airline==='ALL'||r[2]===airline)&&
     (country==='ALL'||other?.[3]===country)&&
     (season==='ALL'||r[3]===1)&&(windowFilter==='ALL'||fitsMonth(r,month))&&dayMatch&&
@@ -88,7 +90,7 @@ function NetworkMap({data,selected,mode,airline,country,query,season,weekday,mon
    marker.setZIndexOffset(kind===activeKind?500:0);
    const node=marker.getElement();
    if(node){
-    node.classList.toggle('ghf-marker-selected',kind===activeKind&&code===selected);
+    node.classList.toggle('ghf-marker-selected',kind===activeKind&&(mode==='inbound'?targetMatches(code,selected,data):code===selected));
     node.classList.toggle('ghf-marker-passive',kind!==activeKind);
     node.style.pointerEvents=kind===activeKind?'auto':'none';
    }
@@ -122,8 +124,9 @@ export default function FlugfinderClient({network}){
   return counts;
  },[data]);
  const origin=origins.includes(selectedOrigin)?selectedOrigin:origins[0]||'';
- const target=destinationCodes.includes(selectedTarget)?selectedTarget:destinationCodes[0]||'';
+ const target=destinationCodes.includes(selectedTarget)||(selectedTarget.startsWith('country:')&&destinationCodes.some(code=>targetMatches(code,selectedTarget,data)))?selectedTarget:destinationCodes[0]||'';
  const selected=mode==='outbound'?origin:target;
+ const selectedLabel=selected.startsWith('country:')?countryName(selected.slice(8)):data?.airports[selected]?.[2];
  const swapMode=next=>{setMode(next);setCountry('ALL');setQuery('')};
  const handleMapPick=(code,kind)=>{
   if(mode==='outbound'&&kind==='origin')setSelectedOrigin(code);
@@ -133,7 +136,7 @@ export default function FlugfinderClient({network}){
   if(!data)return[];
   const q=query.trim().toLocaleLowerCase('de');
   const otherIndex=mode==='outbound'?1:0;
-  return data.routes.filter(r=>(mode==='outbound'?r[0]===origin:r[1]===target)&&
+  return data.routes.filter(r=>(mode==='outbound'?r[0]===origin:targetMatches(r[1],target,data))&&
    (airline==='ALL'||r[2]===airline)&&
    (country==='ALL'||data.airports[r[otherIndex]]?.[3]===country)&&
    (season==='ALL'||r[3]===1)&&
@@ -183,64 +186,63 @@ export default function FlugfinderClient({network}){
  },[data,destinationCodes]);
  const date=data?.generatedAt?new Date(data.generatedAt).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
  return <><Header/><main className="ghf">
-  <header className="ghf-hero"><div className="ghf-eyebrow">TANDEMHOPPER / GROUNDHOPPING-TOOL</div>
-   <h1>FLUGFINDER<br/><span>FÜR GROUNDHOPPER.</span></h1>
-   <p>Wohin geht der nächste Fußballtrip? Hier findest du erfasste Direktverbindungen von Ryanair, easyJet, Eurowings, Volotea, Vueling, Wizz Air, Pegasus und AJet ab Deutschland, den Niederlanden, Belgien, Luxemburg, Österreich und der Schweiz – einschließlich recherchierter Saisonstrecken.</p>
-   <div className="ghf-meta">{data?<><b>{data.routes.length.toLocaleString('de-DE')} Strecken</b><span>·</span><b>{origins.length} Abflughäfen</b><span>·</span>Datensnapshot vom {date}</>:'Die Streckendaten konnten nicht geladen werden.'}</div>
-  </header>
-  <div className="ghf-explainer"><b>SO FUNKTIONIERT'S:</b> Suche entweder nach allen Zielen ab deinem Abflughafen – oder wähle ein Ziel und entdecke, von welchen Flughäfen aus Deutschland und den Nachbarländern du direkt dorthin fliegen kannst. Ein Klick auf die entsprechenden Marker öffnet die Strecken.</div>
+  <DestinationCover variant="flight" eyebrow="TANDEMHOPPER / GROUNDHOPPING-TOOL" title="FLUGFINDER" accent="FÜR HOPPER." description="Wohin kommst du direkt? Entdecke Billigflugstrecken ab Deutschland, Österreich, der Schweiz, den Niederlanden, Belgien und Luxemburg – oder suche rückwärts nach Zielland und Flughafen." target="flug-suche" action="ZUM FLUGFINDER">
+    <div className="destination-cover-tags">{data?<><span>{data.routes.length.toLocaleString('de-DE')} STRECKEN</span><span>{origins.length} ABFLUGHÄFEN</span><span>STAND {date}</span></>:<span>STRECKENDATEN NICHT VERFÜGBAR</span>}</div>
+    <p className="destination-cover-note">Nur erfasste Direktverbindungen. Wir bauen die Daten laufend aus; keine Preis- oder Buchungssuche.</p>
+  </DestinationCover>
+  <div id="flug-suche" className="ghf-tool-start destination-tool">
+   <div className="destination-section-heading"><p className="eyebrow">DEINE NÄCHSTE TOUR</p><h2>FLÜGE FINDEN</h2><p>Abflughafen oder Ziel wählen. Die Karte und die Ergebnisse passen sich deinen Filtern an.</p></div>
+  </div>
   {!data?<div className="ghf-error">Die Flugroutendaten stehen gerade nicht zur Verfügung. Bitte versuche es erneut.</div>:
-  <section className="ghf-workspace" aria-label="Interaktiver Flugfinder">
-   <div className="ghf-mapcol"><div className="ghf-maphead"><b>STRECKENKARTE</b><span>Direktflüge · nicht tatsächlicher Flugweg</span></div>
-    <NetworkMap data={data} selected={selected} mode={mode} airline={airline} country={country} query={query} season={season} weekday={weekday} month={month} windowFilter={windowFilter} scheduleCache={scheduleCache} scheduleReady={scheduleReady} onSelect={handleMapPick}/>
-    <div className="ghf-legend">
-     <span><i className="ghf-legend-origin"/> Abflughafen</span><span><i className="ghf-legend-target"/> Zielflughafen</span>
-     <span><i className="ghf-legend-line" style={{background:RED}}/> Ryanair</span><span><i className="ghf-legend-line" style={{background:ORANGE}}/> easyJet</span>
-     <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Eurowings}}/> Eurowings</span>
-     <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Volotea}}/> Volotea</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.Vueling}}/> Vueling</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS["Wizz Air"]}}/> Wizz Air</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.Pegasus}}/> Pegasus</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.AJet}}/> AJet</span>
-     <small>Karte: © OpenStreetMap-Mitwirkende · Flughafenpositionen: OurAirports</small>
-    </div>
-   </div>
-   <div className="ghf-panel"><h2>FLÜGE FINDEN</h2>
+  <section className="ghf-workspace ghf-wide-workspace" aria-label="Interaktiver Flugfinder">
+   <div className="ghf-panel ghf-filters">
     <div className="ghf-mode-toggle" role="group" aria-label="Suchrichtung auswählen">
      <button type="button" className={mode==='outbound'?'ghf-mode-active':''} aria-pressed={mode==='outbound'} onClick={()=>swapMode('outbound')}>↗ Abflug suchen</button>
      <button type="button" className={mode==='inbound'?'ghf-mode-active':''} aria-pressed={mode==='inbound'} onClick={()=>swapMode('inbound')}>↙ Ziel suchen</button>
     </div>
-    {mode==='outbound'?<>
+<div className="ghf-filter-grid"><div className="ghf-field">    {mode==='outbound'?<>
      <label htmlFor="gh-origin">Von welchem Flughafen möchtest du starten?</label>
      <select id="gh-origin" value={origin} onChange={e=>setSelectedOrigin(e.target.value)}>
       {groups.map(g=><optgroup key={g.code} label={countryName(g.code)}>{g.list.map(code=><option key={code} value={code}>{data.airports[code][2]} ({code}) · {routeCount[code]||0}</option>)}</optgroup>)}
      </select>
     </>:<>
-     <label htmlFor="gh-target">Wohin möchtest du fliegen?</label>
+     <label htmlFor="gh-target">Zielland oder Flughafen</label>
      <select id="gh-target" value={target} onChange={e=>setSelectedTarget(e.target.value)}>
-      {targetGroups.map(g=><optgroup key={g.code} label={countryName(g.code)}>{g.list.map(code=><option key={code} value={code}>{data.airports[code][2]} ({code}) · {destinationCount[code]||0}</option>)}</optgroup>)}
+      {targetGroups.map(g=><optgroup key={g.code} label={countryName(g.code)}><option value={'country:'+g.code}>Ganzes Land: {countryName(g.code)}</option>{g.list.map(code=><option key={code} value={code}>{data.airports[code][2]} ({code}) · {destinationCount[code]||0}</option>)}</optgroup>)}
      </select>
      <p className="ghf-hint">Türkise Kreise auf der Karte sind Zielflughäfen. Klicke einen an, um mögliche Abflughäfen zu entdecken.</p>
     </>}
-    <label htmlFor="gh-airline">Airline</label>
+</div>
+<div className="ghf-field">    <label htmlFor="gh-airline">Airline</label>
     <select id="gh-airline" value={airline} onChange={e=>setAirline(e.target.value)}>
      <option value="ALL">Alle erfassten Airlines</option>
      {Object.keys(AIRLINES).map(name=><option key={name} value={name} disabled={!data.routes.some(r=>r[2]===name)}>{name}{!data.routes.some(r=>r[2]===name)?' · Daten folgen':''}</option>)}
     </select>
     <p className="ghf-hint ghf-hint-muted">Eurowings und Volotea stammen aus einem geprüften Partner-Teilnetz. Bei Vueling sind sechs direkte Barcelona-Strecken erfasst. Wizz Air umfasst ein wachsendes, aber unvollständiges Teilnetz. Pegasus und AJet sind mit den ersten offiziell belegten Nonstopstrecken ergänzt. Für mehrere Airlines fehlen weiterhin Flugtage und vollständige Saisonangaben. Transavia ist noch nicht angebunden.</p>
-    <label htmlFor="gh-country">{mode==='outbound'?'Zielland':'Abflugland'}</label>
+</div>
+<div className="ghf-field">    <label htmlFor="gh-country">{mode==='outbound'?'Zielland':'Abflugland'}</label>
     <select id="gh-country" value={country} onChange={e=>setCountry(e.target.value)}><option value="ALL">Alle Länder</option>{countries.map(code=><option key={code} value={code}>{countryName(code)}</option>)}</select>
-    <label htmlFor="gh-season">Saisonstatus</label>
+</div>
+<div className="ghf-field">    <label htmlFor="gh-query">{mode==='outbound'?'Zielort oder Flughafen-Code':'Abflugort oder Flughafen-Code'}</label>
+    <input id="gh-query" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={mode==='outbound'?'z. B. Manchester, Bari, RBA':'z. B. Düsseldorf, Berlin, EIN'}/>
+</div></div><details className="ghf-advanced"><summary>REISEZEIT & WEITERE FILTER <span aria-hidden="true">+</span></summary><div className="ghf-filter-grid"><div className="ghf-field">    <label htmlFor="gh-season">Saisonstatus</label>
     <select id="gh-season" value={season} onChange={e=>setSeason(e.target.value)}>
      <option value="ALL">Alle erfassten Strecken</option>
      <option value="marked">Nur als saisonal gemeldete Strecken</option>
     </select>
     <p className="ghf-hint ghf-hint-muted">Nicht als saisonal markiert bedeutet nicht automatisch ganzjährig. Die konkreten Flugtage sind entscheidend.</p>
-    <label htmlFor="gh-month">Reisemonat</label>
+</div>
+<div className="ghf-field">    <label htmlFor="gh-month">Reisemonat</label>
     <select id="gh-month" value={month} onChange={e=>setMonth(e.target.value)}>{months.map(m=><option value={m.value} key={m.value}>{m.label}</option>)}</select>
-    <label htmlFor="gh-period">Quellenbestätigter Zeitraum</label>
+</div>
+<div className="ghf-field">    <label htmlFor="gh-period">Quellenbestätigter Zeitraum</label>
     <select id="gh-period" value={windowFilter} onChange={e=>{setWindowFilter(e.target.value);if(e.target.value==='VERIFIED')setWeekday('ALL')}}>
      <option value="ALL">Alle Strecken (Zeitraum teilweise ungeprüft)</option>
      <option value="VERIFIED">Nur Strecken mit bestätigtem Zeitfenster im gewählten Monat</option>
     </select>
     <p className="ghf-hint ghf-hint-muted">Der strenge Monatsfilter berücksichtigt Eurowings, Volotea und Wizz-Air-Routen mit veröffentlichten Saisonzeiträumen. Alle Strecken ohne solchen Zeitraum werden dabei ausgeblendet – nicht als gestrichen bewertet. Auch ein bestätigter Monat garantiert keinen Flug am gewünschten Tag.</p>
-    <label htmlFor="gh-weekday">Wochentag (nur mit geprüftem Flugplan)</label>
+</div>
+<div className="ghf-field">    <label htmlFor="gh-weekday">Wochentag (nur mit geprüftem Flugplan)</label>
     <select id="gh-weekday" value={weekday} onChange={e=>{setWeekday(e.target.value);if(e.target.value!=='ALL')setWindowFilter('ALL')}}>
      <option value="ALL">Alle Wochentage / Flugtage nicht filtern</option>
      {WEEKDAYS.map((day,i)=><option value={String(i)} key={day}>{day}</option>)}
@@ -251,9 +253,18 @@ export default function FlugfinderClient({network}){
      {unknownDays>0&&scheduleReady?' '+unknownDays+' Strecken ohne überprüfbare Flugtage sind bewusst nicht in diesen Ergebnissen enthalten.':''}
      <span>easyJet und weitere Airlines erhalten erst einen Wochentagsfilter, sobald verlässliche Flugpläne verfügbar sind.</span>
     </div>}
-    <label htmlFor="gh-query">{mode==='outbound'?'Zielort oder Flughafen-Code':'Abflugort oder Flughafen-Code'}</label>
-    <input id="gh-query" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={mode==='outbound'?'z. B. Manchester, Bari, RBA':'z. B. Düsseldorf, Berlin, EIN'}/>
-    <div className="ghf-count"><strong>{weekday!=='ALL'&&!scheduleReady?'…':visible.length} {visible.length===1?'Verbindung':'Verbindungen'}</strong><span>{mode==='outbound'?'ab ':'nach '}{data.airports[selected]?.[2]}</span></div>
+</div></div></details></div>
+   <div className="ghf-mapcol"><div className="ghf-maphead"><b>STRECKENKARTE</b><span>Direktflüge · nicht tatsächlicher Flugweg</span></div>
+    <NetworkMap data={data} selected={selected} mode={mode} airline={airline} country={country} query={query} season={season} weekday={weekday} month={month} windowFilter={windowFilter} scheduleCache={scheduleCache} scheduleReady={scheduleReady} onSelect={handleMapPick}/>
+    <div className="ghf-legend">
+     <span><i className="ghf-legend-origin"/> Abflughafen</span><span><i className="ghf-legend-target"/> Zielflughafen</span>
+     <span><i className="ghf-legend-line" style={{background:RED}}/> Ryanair</span><span><i className="ghf-legend-line" style={{background:ORANGE}}/> easyJet</span>
+     <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Eurowings}}/> Eurowings</span>
+     <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Volotea}}/> Volotea</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.Vueling}}/> Vueling</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS["Wizz Air"]}}/> Wizz Air</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.Pegasus}}/> Pegasus</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.AJet}}/> AJet</span>
+     <small>Karte: © OpenStreetMap-Mitwirkende · Flughafenpositionen: OurAirports</small>
+    </div>
+   </div>
+   <div className="ghf-panel ghf-results">    <div className="ghf-count"><strong>{weekday!=='ALL'&&!scheduleReady?'…':visible.length} {visible.length===1?'Verbindung':'Verbindungen'}</strong><span>{mode==='outbound'?'ab ':'nach '}{selectedLabel}</span></div>
     <div className="ghf-list">
      {weekday!=='ALL'&&!scheduleReady&&<p className="ghf-empty">Die Flugtage werden geprüft; die Ergebnisse erscheinen nach der Abfrage.</p>}
      {scheduleReady&&visible.map((r,i)=>{
@@ -262,7 +273,7 @@ export default function FlugfinderClient({network}){
       const url=routeEvidence?.sourceUrl||(r[2]==='easyJet'?airlineSource.easyJet+'?rmo='+r[0]:(airlineSource[r[2]]||airlineSource.Ryanair));
       return <a className="ghf-card" href={url} target="_blank" rel="noopener noreferrer" key={r.join('-')+'-'+i}>
        <span className="ghf-airline" style={{color:LINE_COLORS[r[2]]||ORANGE}}>{r[2]}</span>
-       <strong>{other?.[2]||otherCode} <small>{otherCode}</small></strong>
+       <strong>{other?.[2]||otherCode} <small>{otherCode}</small>{mode==='inbound'&&target.startsWith('country:')&&<span className="ghf-route-destination"> → {data.airports[r[1]]?.[2]||r[1]} ({r[1]})</span>}</strong>
        <span className="ghf-country">{countryName(other?.[3])}{r[3]===1?' · Saisonal gemeldet':''}{weekday!=='ALL'&&r[2]==='Ryanair'?' · Flug am '+WEEKDAYS[Number(weekday)]+' im '+months.find(m=>m.value===month)?.label+' bestätigt':''}</span>
        {r[4]&&r[5]&&<span className="ghf-country">{r[2]==='Wizz Air'?'Zeitraum laut Flughafen-Flugplänen':'Quellenbestätigter Angebotszeitraum'}: {formatDate(r[4])} – {formatDate(r[5])}. Einzelne Flugtage bitte prüfen.</span>}
        {routeEvidence?.additionalSourceUrl&&<span className="ghf-country">Auch im offiziellen Sommerflugplan 2027 nachgewiesen · Quelle: Winter- und Sommerflugplan</span>}

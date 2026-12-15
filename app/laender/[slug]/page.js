@@ -46,7 +46,10 @@ export async function generateMetadata({params}) {
 export default async function CountryPage({params}) {
   const {slug}=await params
   const communityEnabled=Boolean(process.env.SANITY_COMMENT_WRITE_TOKEN)
-  if(slug==='aethiopien')return <EthiopiaEditorialPage settings={await getEthiopiaEditorialSettings()} communityEnabled={communityEnabled}/>
+  if(slug==='aethiopien'){
+    const [settings,articles]=await Promise.all([getEthiopiaEditorialSettings(),getArticles()])
+    return <EthiopiaEditorialPage settings={settings} articles={articles} communityEnabled={communityEnabled}/>
+  }
   if(slug==='hongkong'){
     const settings=await getHongkongEditorialSettings()
     return <HongkongEditorialPage settings={settings} communityEnabled={communityEnabled}/>

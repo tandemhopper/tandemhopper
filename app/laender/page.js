@@ -25,7 +25,7 @@ export default async function CountriesPage(){
   const hkTile=hongkongSettings?.images?.find(image=>image.slot==='tile'&&image.url)?.url
   const hongkong={_id:'static-hongkong-guide',slug:'hongkong',title:'Hongkong',continent:'asien',region:'Ostasien',flag:'🇭🇰',teaser:'Ein Wochenende, viele Grounds: Nationalmannschaft, Rennbahn, Hongkongs Ligakalender und günstige Reisetipps.',tile:hkTile||'/assets/laender/hongkong/kai-tak-hong-kong-fans.webp'}
   const etTile=ethiopiaSettings?.images?.find(x=>x.slot==='tile'&&x.url)?.url||ethiopiaSettings?.images?.find(x=>x.slot==='hero'&&x.url)?.url
-  const ethiopia={_id:'static-ethiopia-guide',slug:'aethiopien',title:'Äthiopien',continent:'afrika',region:'Ostafrika',flag:'🇪🇹',teaser:ethiopiaSettings?.teaser||'Kostenloser Stopover, Sheger Derby und Groundhopping in Addis Abeba.',tile:etTile}
+  const ethiopia={_id:'static-ethiopia-guide',slug:'aethiopien',title:'Äthiopien',continent:'afrika',region:'Ostafrika',flag:'🇪🇹',teaser:ethiopiaSettings?.teaser||'Spielpläne, Tickets, Fanszenen und Stopover in Addis Abeba.',tile:etTile}
   const guides=[...sanityGuides.filter(c=>!['hongkong','aethiopien'].includes(c.slug)),hongkong,ethiopia]
   const countryTile=country=>country.slug==='macau'&&imageOverride?imageOverride:country.tile
   return <><Header/><main className="destination-shell">

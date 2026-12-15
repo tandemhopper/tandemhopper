@@ -1,1 +1,36 @@
 .et-country .th-hero h1{font-size:clamp(54px,5.7vw,91px);white-space:normal}.et-no-hero{grid-template-columns:1fr!important;height:auto!important;min-height:320px}.et-no-hero .th-hero-copy{min-height:320px}.et-no-hero .th-hero-deck{max-width:740px}.et-block{margin:28px 0}.et-clock-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.et-clock-controls label{display:grid;gap:6px;font-size:13px;font-weight:700}.et-clock-controls select{font:inherit;padding:9px;border:1px solid #999;background:white;color:#111}.et-clock-controls output{font:800 30px/1.2 var(--cond);color:var(--th-red);padding:8px}.et-video{max-width:460px;margin:32px auto}.et-video video{display:block;width:100%;max-height:70vh;background:#161616}.et-video figcaption{font-size:12px;margin:8px 0}.et-country .th-sticky-nav a{line-height:1.35}@media(max-width:600px){.et-country .th-hero h1{font-size:clamp(48px,12vw,76px)}.et-no-hero .th-hero-copy{min-height:290px}}
+/* Country-specific information blocks. Do not reuse Hong Kong's fixed 36px number column for time labels. */
+.et-overview{max-width:1300px;margin:0 auto 72px;padding:0 20px}
+.et-overview>.th-eyebrow{color:var(--th-red);margin-bottom:14px}
+.et-overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--th-ink);border-bottom:1px solid var(--th-line)}
+.et-overview-grid>a{display:flex;flex-direction:column;position:relative;min-width:0;padding:24px 24px 38px;text-decoration:none;border-right:1px solid var(--th-line);background:var(--th-paper)}
+.et-overview-grid>a:last-child{border-right:0}
+.et-overview-grid>a:hover,.et-overview-grid>a:focus-visible{background:#f1ede5}
+.et-overview-grid>a>span,.et-story-label{font:700 11px/1.4 var(--body);letter-spacing:.08em;color:var(--th-red)}
+.et-overview-grid>a>strong{font:800 clamp(22px,2.4vw,31px)/1.08 var(--cond);margin:12px 0}
+.et-overview-grid>a>p{font:400 14px/1.6 var(--body);margin:0}
+.et-overview-grid>a>b{position:absolute;bottom:12px;right:18px;color:var(--th-red)}
+.et-country .et-details{margin:0}
+.et-country .et-block h3{margin:32px 0 12px}
+.et-country .et-details summary{padding:19px 3px}
+.et-country .et-details summary>span{flex:0 0 auto}
+.et-timeline ol{list-style:none;margin:0 0 15px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.et-timeline li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-bottom:1px solid var(--th-line);padding:16px 0;min-width:0}
+.et-timeline li>span{font:700 13px/1.4 var(--body);color:var(--th-red)}
+.et-timeline li>strong{font:800 22px/1.2 var(--cond);overflow-wrap:anywhere}
+.et-story-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-block:1px solid var(--th-line);text-decoration:none;gap:22px;margin:30px 0;align-items:center;padding:18px 0}
+.et-story-card:not(:has(>img)){grid-template-columns:1fr}
+.et-story-card>img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.et-story-card>div{min-width:0;display:flex;flex-direction:column;gap:10px;padding:3px 8px 3px 0}
+.et-story-card strong{font:800 clamp(25px,3vw,38px)/1.06 var(--cond)}
+.et-country .et-story-card p{font:400 14px/1.6 var(--body);margin:0}
+.et-story-action{font:700 12px/1.4 var(--body);color:var(--th-red)}
+.et-story-pending .et-story-action{color:#626963}
+a.et-story-card:hover strong{color:var(--th-red)}
+.et-country .et-gallery>div{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.et-country .et-gallery figure{margin:0;min-width:0}
+.et-country .et-gallery img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#f3f1ed}
+.et-country .th-photo>a{display:block}
+.et-country .th-photo>a:focus-visible{outline:3px solid var(--th-red);outline-offset:3px}
+@media(max-width:850px){.et-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.et-overview-grid>a:nth-child(2){border-right:0}.et-overview-grid>a:nth-child(-n+2){border-bottom:1px solid var(--th-line)}}
+@media(max-width:570px){.et-overview{margin-bottom:42px;padding-inline:16px}.et-overview-grid>a{padding:17px 13px 33px}.et-overview-grid>a>strong{font-size:23px}.et-overview-grid>a>p{font-size:13px}.et-story-card{grid-template-columns:1fr;gap:12px}.et-story-card>img{aspect-ratio:16/10}.et-timeline ol{grid-template-columns:1fr}.et-country .et-gallery>div{grid-template-columns:1fr}.et-country .et-details summary{font-size:20px}}

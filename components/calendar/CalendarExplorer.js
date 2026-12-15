@@ -118,6 +118,8 @@ export default function CalendarExplorer({matches = [],guides=[]}) {
       setActiveMatch(matches.find((match) => match._id === id) || null)
     }
     syncFromUrl()
+    const initial=new URLSearchParams(window.location.search)
+    if(['spiel','zeit','ansicht','q','land','saison'].some(key=>initial.has(key))&&!window.location.hash){document.getElementById('spieltipps')?.scrollIntoView({behavior:'instant',block:'start'})}
     window.addEventListener('popstate', syncFromUrl)
     return () => window.removeEventListener('popstate', syncFromUrl)
   }, [matches])

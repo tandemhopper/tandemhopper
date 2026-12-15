@@ -1,7 +1,7 @@
 
 /* Site-wide motion, scoped to public UI. No overlays or simulated loading delays. */
 .site-header.th-scroll-header,.site-header.th-scroll-header:has(+.portal-home){position:sticky;top:0;z-index:45;background:#fff;transform:translateY(0);transition:transform .24s cubic-bezier(.2,.7,.25,1),box-shadow .24s;box-shadow:0 3px 14px #0000000a}
-.site-header.th-scroll-header.th-header-hidden:not(:focus-within):not(:has(details[open],button[aria-expanded=true])){transform:translateY(calc(-100% - 3px));box-shadow:none}
+.site-header.th-scroll-header.th-header-hidden:not(:has(:focus-visible,details[open],button[aria-expanded=true])){transform:translateY(calc(-100% - 3px));box-shadow:none}
 .site-header.th-scroll-header:has(.mobile-menu[open]){transform:none}
 :where(main) :where(a,button,input,select,summary):focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .destination-tool,.destination-shell .th-continent,#unser-projekt,.archive-search{scroll-margin-top:calc(var(--th-header-height,90px) + 12px)}

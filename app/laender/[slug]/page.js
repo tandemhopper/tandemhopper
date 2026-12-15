@@ -7,6 +7,9 @@ import {getCountryGuide} from '../../../lib/countryGuides'
 import {getArticles} from '../../../lib/sanity'
 import {imageUrl} from '../../../lib/imageUrl'
 import MacauEditorialPage from '../../../components/MacauEditorialPage'
+import EthiopiaEditorialPage from '../../../components/EthiopiaEditorialPage'
+import {getEthiopiaEditorialSettings} from '../../../lib/ethiopiaEditorialSettings'
+import '../../ethiopia-editorial.css'
 import HongkongEditorialPage from '../../../components/HongkongEditorialPage'
 import LeagueSeasonCalendar from '../../../components/LeagueSeasonCalendar'
 import CountryCommunity from '../../../components/CountryCommunity'
@@ -23,6 +26,10 @@ const portableComponents = {types:{image:({value})=>value?.src?<figure className
 
 export async function generateMetadata({params}) {
   const {slug}=await params
+  if(slug==='aethiopien'){
+    const settings=await getEthiopiaEditorialSettings();const hero=settings?.images?.find(x=>x.slot==='hero')
+    return {title:'Äthiopien – Länderkompass | Tandemhopper',description:settings?.teaser||'Stopover, Sheger Derby, Spielpläne und Groundhopping in Addis Abeba.',alternates:{canonical:'/laender/aethiopien'},openGraph:hero?.url?{images:[{url:hero.url,alt:hero.alt||'Äthiopien'}]}:undefined}
+  }
   if(slug==='hongkong'){
     const settings=await getHongkongEditorialSettings()
     const hero=settings?.images?.find(image=>image.slot==='hero')
@@ -39,6 +46,7 @@ export async function generateMetadata({params}) {
 export default async function CountryPage({params}) {
   const {slug}=await params
   const communityEnabled=Boolean(process.env.SANITY_COMMENT_WRITE_TOKEN)
+  if(slug==='aethiopien')return <EthiopiaEditorialPage settings={await getEthiopiaEditorialSettings()} communityEnabled={communityEnabled}/>
   if(slug==='hongkong'){
     const settings=await getHongkongEditorialSettings()
     return <HongkongEditorialPage settings={settings} communityEnabled={communityEnabled}/>

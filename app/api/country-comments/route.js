@@ -113,7 +113,7 @@ export async function POST(request){
     const country=await getCountryGuide(slug)
     // Hong Kong has a public editorial guide with Sanity-overridable content,
     // even before a generic countryGuide document exists in Sanity.
-    if(!country&&slug!=='hongkong')return respond({error:'Dieser Länderführer existiert nicht.'},404)
+    if(!country&&!['hongkong','aethiopien'].includes(slug))return respond({error:'Dieser Länderführer existiert nicht.'},404)
     const client=createClient({projectId:PROJECT_ID,dataset:DATASET,apiVersion:API_VERSION,useCdn:false,token:secret})
     const id='drafts.countryComment.'+randomUUID()
     await client.create({

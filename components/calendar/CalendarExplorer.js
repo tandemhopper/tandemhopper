@@ -54,7 +54,7 @@ function MatchCard({match, onOpen, archived=false, saved=false, onSave, guides})
     onOpen(match)
   }
 
-  if(match.eventType==='groundhop') return <article className="calendar-match" style={{background:'transparent',color:'#202428',border:0,boxSizing:'border-box'}}>
+  if(match.eventType==='groundhop') return <article className="calendar-match" style={{background:'#e9ebed',color:'#202428',border:0,boxSizing:'border-box'}}>
     <p className="calendar-tip-label" style={{color:"#505960"}}>GROUNDHOPPING-EVENT · GROUNDHOP UK</p>
     <div className="calendar-match-head"><div><h3 style={{color:"#202428"}}>{match.homeTeam}</h3><p style={{color:"#505960"}}>{match.country} · {shortDate(match.dateFrom)}–{shortDate(match.dateTo)} · {match.count} Spiele · Vorläufig</p></div><div className="calendar-match-visual" style={{alignSelf:"center"}}><span className="calendar-status calendar-status-window">TBC</span></div></div>
     <p className="calendar-match-copy" style={{color:"#343a40"}}>{match.shortDescription}</p>
@@ -322,12 +322,12 @@ export default function CalendarExplorer({matches: regularMatches = [],guides=[]
           <h2 className="spieltipps-month-title">{month.label}</h2>
           {month.days.map((day) => (
             <div className="spieltipps-day" key={day.date}>
-              <aside className="spieltipps-date" style={day.matches.every(m=>m.eventType==='groundhop')?{background:'#e9ebed',color:'#202428'}:undefined} aria-label={`${day.weekday}, ${day.day}. ${month.label}`}>
+              <aside className="spieltipps-date" aria-label={`${day.weekday}, ${day.day}. ${month.label}`}>
                 <span>{day.weekday}</span>
                 <strong>{day.day}</strong>
                 <small>{month.label}</small>
               </aside>
-              <div className="spieltipps-day-matches">
+              <div className="spieltipps-day-matches" style={day.matches.every(m=>m.eventType==='groundhop')?{background:'#e9ebed',color:'#202428'}:undefined}>
                 {day.matches.map((match) => <MatchCard key={match._id} match={match} onOpen={openDetails} archived={isPast(match)} saved={savedIds.includes(match._id)} onSave={toggleSaved} guides={guides} />)}
               </div>
             </div>

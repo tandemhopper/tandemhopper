@@ -27,10 +27,10 @@ const portableComponents = {types:{image:({value})=>value?.src?<figure className
 function countryMetadata(slug,name,description,hero,alt){
   const title='Groundhopping in '+name+' – Länderkompass'
   const url='/laender/'+slug
-  const image=hero?imageUrl(hero,1200,85):'/social/laender'
+  const image='/social/portrait/'+encodeURIComponent(slug)
   return {title,description,alternates:{canonical:url},
-    openGraph:{type:'website',locale:'de_DE',siteName:'Tandemhopper',url,title,description,images:[{url:image,alt:alt||name+' – Tandemhopper Länderkompass'}]},
-    twitter:{card:'summary_large_image',title,description,images:[image]}}
+    openGraph:{type:'website',locale:'de_DE',siteName:'Tandemhopper',url,title,description,images:[{url:image,width:300,height:400,alt:alt||name+' – Tandemhopper Länderkompass'}]},
+    twitter:{card:'summary',title,description,images:[image]}}
 }
 export async function generateMetadata({params}) {
   const {slug}=await params

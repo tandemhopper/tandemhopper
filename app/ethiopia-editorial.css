@@ -84,3 +84,27 @@ a.et-story-card:hover strong{color:var(--th-red)}
 @media(max-width:900px){.et-country .et-hero{height:420px}.et-country .et-hero h1{font-size:clamp(42px,6vw,65px)}.et-country .th-content-layout{gap:28px;grid-template-columns:155px minmax(0,1fr)}.et-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.et-overview-grid>a:nth-child(2){border-right:0}.et-overview-grid>a:nth-child(-n+2){border-bottom:1px solid var(--th-line)}}
 @media(max-width:780px){.et-country .th-content-layout{display:block}.et-country .th-sticky-nav{position:static;max-width:none}.et-country .et-intro{grid-template-columns:1fr;gap:20px;margin-block:50px 35px}.et-country .et-overview{margin-bottom:44px}}
 @media(max-width:570px){.et-country :is(.et-hero,.th-facts){margin-inline:0}.et-country .et-hero{display:flex;flex-direction:column;height:auto}.et-country .et-hero .th-hero-copy{min-height:260px;padding:25px var(--th-page-gutter)}.et-country .et-hero h1{font-size:clamp(49px,14vw,76px);margin:32px 0 15px}.et-country .et-hero-photo{height:auto;flex-basis:auto;aspect-ratio:4/3}.et-country .th-facts strong{font-size:22px}.et-country .et-chapter{padding:28px 0 48px}.et-country .et-chapter h2{font-size:clamp(37px,10.5vw,52px)}.et-overview-grid>a{padding:17px 13px 32px}.et-overview-grid>a>strong{font-size:22px}.et-overview-grid>a>p{font-size:13px}.et-country .et-story-card{grid-template-columns:1fr}.et-story-card>img{aspect-ratio:16/10;min-height:0;max-height:240px;height:auto}.et-country .et-timeline ol,.et-country .et-links-grid,.et-country .et-photo-grid,.et-country .et-gallery>div{grid-template-columns:1fr}.et-country .et-details summary{font-size:20px}.et-clock-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.et-country .et-clock{padding:17px}.et-clock-controls output{font-size:25px}.et-country .th-season-month-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}}
+
+/* Editorial image formats and inline text/image layouts. */
+.et-icon{width:23px;height:23px;flex:0 0 23px;color:var(--th-red);vertical-align:middle}
+.et-overview-grid>a>span{display:flex;align-items:center;gap:8px}
+.et-country .et-links a>span{flex:1}
+.et-country .et-links .et-icon{width:19px;height:19px;flex-basis:19px}
+.et-country .et-fixtures-button{margin:0 10px 8px 0}
+.et-country .et-telegram-button .et-icon{color:inherit}
+.et-country .et-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);align-items:start}
+.et-country .et-split>.th-photo{margin:0}
+.et-country .et-split-left>.th-photo{grid-column:1;grid-row:1}
+.et-country .et-split-left>.et-block-copy{grid-column:2;grid-row:1}
+.et-country .et-config-photo.et-format-original img{aspect-ratio:auto;height:auto;object-fit:contain;max-height:660px}
+.et-country .et-config-photo.et-format-landscape img{aspect-ratio:16/10;object-fit:cover}
+.et-country .et-config-photo.et-format-panorama img{aspect-ratio:3/1;object-fit:cover}
+.et-country .et-timeline ol{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.et-country .et-timeline li{position:static;display:grid;gap:6px;min-width:0;height:auto}
+.et-country .et-timeline li>span,.et-country .et-timeline li>strong{position:static;transform:none;white-space:normal;overflow-wrap:anywhere}
+.et-date label{display:grid;gap:6px;font-size:13px;font-weight:700;min-width:0}
+.et-date :is(input,select){font:inherit;padding:9px;border:1px solid #999;background:white;color:#111;min-width:0;width:100%;box-sizing:border-box}
+.et-date-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:12px;margin:14px 0}
+.et-date-controls>label:only-child{grid-column:1/-1}
+.et-date output{display:block;color:var(--th-red);font:800 clamp(24px,3vw,36px)/1.2 var(--cond);overflow-wrap:anywhere}
+@media(max-width:650px){.et-country .et-split{display:flex;flex-direction:column;gap:15px}.et-country .et-split>.th-photo{width:100%}.et-country .et-timeline ol{grid-template-columns:1fr}.et-date-controls{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.et-date-controls label:last-child{grid-column:1/-1}.et-country .et-config-photo.et-format-panorama img{aspect-ratio:2/1}}

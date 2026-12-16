@@ -4,8 +4,8 @@ import {set,useClient} from 'sanity'
 import {defaultEthiopiaGuide as d} from '../../lib/ethiopiaGuideDefaults'
 
 const mappings={
- 'IMG_20261205_163413':['hero','stadium'],
- 'IMG_20261205_172710':['tile','fans'],
+ 'IMG_20261205_163413':['hero'],
+ 'IMG_20261205_172710':['fans'],
  'IMG_20261205_173734':['fans-street'],
  'IMG_20261205_151842':['city'],
  'IMG_20261205_174704':['park'],
@@ -30,6 +30,7 @@ export default function EthiopiaImageBatchInput(props){
   try{
    for(const file of selected){
     const target=findSlots(file.name)
+    if(target.includes('ticket')){errors.push(file.name+' (Ticket bitte vollständig anonymisieren und einzeln hochladen)');continue}
     if(!target.length||!file.type.startsWith('image/')){errors.push(file.name+' (keine passende Bildposition)');continue}
     try{
      const asset=await client.assets.upload('image',file,{filename:file.name})

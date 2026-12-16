@@ -193,6 +193,7 @@ export default function HongkongEditorialPage({settings,communityEnabled=false})
         <section><h3>ÖPNV & OCTOPUS</h3><p>{t('travel-mobility')}</p></section>
         <section><h3>SIM, ESIM & INTERNET</h3><p>{t('travel-sim')}</p></section>
       </div>
+      <div className="th-detail-note"><strong>OCTOPUS CARD: WANN LOHNT SIE SICH?</strong><p>{t("travel-octopus-tip")}</p><TLink href="https://www.octopus.com.hk/en/consumer/tourist/choices/index.html">Offizielle Octopus-Varianten und Kosten</TLink><TLink href="https://www.octopus.com.hk/en/consumer/customer-service/faq/customer-service/refund-procedures.html">Rückgabe und Erstattung</TLink></div>
       <details className="th-deep-dive">
        <summary>EINREISE: HONGKONG UND FESTLANDCHINA SIND GETRENNT <span aria-hidden="true">+</span></summary>
        <div><p>{t('travel-visa')}</p>

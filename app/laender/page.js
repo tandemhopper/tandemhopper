@@ -15,8 +15,8 @@ export const metadata = {
   title:'Länderkompass – Fußballreisen & Groundhopping',
   description:'Groundhopping weltweit: Stadien, Fußballspiele, Einreise, Tickets und Tipps aus eigener Erfahrung. Der Tandemhopper Länderkompass.',
   alternates:{canonical:'/laender'},
-  openGraph:{type:'website',locale:'de_DE',siteName:'Tandemhopper',url:'/laender',title:'Länderkompass – Groundhopping weltweit',description:'Spielpläne finden, Tickets kaufen, Fußballreisen planen. Unsere Groundhopping-Guides aus eigener Erfahrung.',images:[{url:'/social/laender',width:1200,height:630,alt:'Tandemhopper Länderkompass'}]},
-  twitter:{card:'summary_large_image',title:'Länderkompass – Groundhopping weltweit',description:'Unsere Groundhopping-Guides aus eigener Erfahrung.',images:['/social/laender']},
+  openGraph:{type:'website',locale:'de_DE',siteName:'Tandemhopper',url:'/laender',title:'Länderkompass – Unser Groundhopping-Guide',description:'Dein nächster Länderpunkt: Stadien, Tickets, Fanszenen und praktische Reisetipps aus eigener Erfahrung.',images:[{url:'/assets/unterwegs.jpg',alt:'Tandemhopper Länderkompass'}]},
+  twitter:{card:'summary',title:'Länderkompass – Unser Groundhopping-Guide',description:'Dein nächster Länderpunkt: Stadien, Tickets, Fanszenen und praktische Reisetipps aus eigener Erfahrung.',images:['/assets/unterwegs.jpg']},
 }
 
 const continents=[['europa','Europa'],['asien','Asien'],['afrika','Afrika'],['nordamerika','Nordamerika'],['suedamerika','Südamerika'],['ozeanien','Ozeanien']]

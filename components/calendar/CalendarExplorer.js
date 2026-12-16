@@ -55,12 +55,11 @@ function MatchCard({match, onOpen, archived=false, saved=false, onSave, guides})
   }
 
   if(match.eventType==='groundhop') return <article className="calendar-match" style={{background:'#e9ebed',color:'#202428',border:0,padding:'clamp(16px, 2.5vw, 32px)',boxSizing:'border-box'}}>
-    <p style={{fontSize:11,letterSpacing:'0.12em',color:'#505960',fontWeight:700}}>GROUNDHOPPING-EVENT · GROUNDHOP UK</p>
-    <div className="calendar-match-head"><div><h3 style={{color:'#202428'}}>{match.homeTeam}</h3></div><span className="calendar-status" style={{color:'#202428',border:'1px solid #aeb5ba'}}>TBC</span></div>
-    <p style={{color:'#505960'}}>{match.country} · {shortDate(match.dateFrom)}–{shortDate(match.dateTo)} · {match.count} Spiele · Vorläufig</p>
-    <p style={{color:'#343a40'}}>{match.shortDescription}</p>
+    <p className="calendar-tip-label" style={{color:"#505960"}}>GROUNDHOPPING-EVENT · GROUNDHOP UK</p>
+    <div className="calendar-match-head"><div><h3 style={{color:"#202428"}}>{match.homeTeam}</h3><p style={{color:"#505960"}}>{match.country} · {shortDate(match.dateFrom)}–{shortDate(match.dateTo)} · {match.count} Spiele · Vorläufig</p></div><div className="calendar-match-visual"><span className="calendar-status calendar-status-window">TBC</span></div></div>
+    <p className="calendar-match-copy" style={{color:"#343a40"}}>{match.shortDescription}</p>
     <details style={{marginTop:12}}><summary style={{cursor:'pointer',fontWeight:700}}>Spielplan & Informationen</summary><div style={{whiteSpace:'pre-line',lineHeight:1.7,margin:'12px 0'}}>{match.program}</div><p>Alle Termine vorbehaltlich Bestätigung. Zeiten in Ortszeit.</p><a style={{color:'#343a40',textDecoration:'underline'}} href={match.sourceUrls[0]} target="_blank" rel="noopener noreferrer">Offizielle Veranstalterseite →</a></details>
-    <button type="button" className="portal-save" style={{color:'#202428',marginTop:12,border:'1px solid #aeb5ba',padding:'8px 12px'}} aria-pressed={saved} onClick={()=>onSave(match._id)}>{saved?'Gemerkt':'Merken'}</button>
+    <div className="calendar-match-foot"><span>Groundhop UK</span><div className="calendar-match-links"><button type="button" className="portal-save" style={{color:'#202428',marginTop:12,border:'1px solid #aeb5ba',padding:'8px 12px'}} aria-pressed={saved} onClick={()=>onSave(match._id)}>{saved?'Gemerkt':'Merken'}</button></div></div>
   </article>
   return (
     <article className={`calendar-match${match.priority === 3 ? ' calendar-match-featured' : ''}`}>

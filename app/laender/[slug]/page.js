@@ -24,23 +24,31 @@ export const revalidate = 60
 const topics = {tickets:['🎟️','Fußball & Tickets'],fanszenen:['🔥','Fanszenen & Spiele'],einreise:['✈️','Anreise & Einreise'],verkehr:['🚆','Verkehr vor Ort'],tipps:['💡','Tipps & Tricks'],weiteres:['📌','Weitere Informationen']}
 const portableComponents = {types:{image:({value})=>value?.src?<figure className="country-inline-image"><img src={imageUrl(value.src,1400,82)} alt={value.alt||''} loading="lazy"/>{value.caption&&<figcaption>{value.caption}</figcaption>}</figure>:null}}
 
+function countryMetadata(slug,name,description,hero,alt){
+  const title='Groundhopping in '+name+' – Länderkompass'
+  const url='/laender/'+slug
+  const image=hero?imageUrl(hero,1200,85):'/social/laender'
+  return {title,description,alternates:{canonical:url},
+    openGraph:{type:'website',locale:'de_DE',siteName:'Tandemhopper',url,title,description,images:[{url:image,alt:alt||name+' – Tandemhopper Länderkompass'}]},
+    twitter:{card:'summary_large_image',title,description,images:[image]}}
+}
 export async function generateMetadata({params}) {
   const {slug}=await params
   if(slug==='aethiopien'){
-    const settings=await getEthiopiaEditorialSettings();const hero=settings?.images?.find(x=>x.slot==='hero')
-    return {title:'Äthiopien – Länderkompass | Tandemhopper',description:settings?.teaser||'Stopover, Sheger Derby, Spielpläne und Groundhopping in Addis Abeba.',alternates:{canonical:'/laender/aethiopien'},openGraph:hero?.url?{images:[{url:hero.url,alt:hero.alt||'Äthiopien'}]}:undefined}
+    const settings=await getEthiopiaEditorialSettings()
+    const hero=settings?.images?.find(x=>x.slot==='hero'&&x.url)||settings?.images?.find(x=>x.slot==='tile'&&x.url)
+    return countryMetadata(slug,'Äthiopien',settings?.teaser||'Stopover, Sheger Derby, Spielpläne und Groundhopping in Addis Abeba.',hero?.url,hero?.alt)
   }
   if(slug==='hongkong'){
     const settings=await getHongkongEditorialSettings()
-    const hero=settings?.images?.find(image=>image.slot==='hero')
-    return {title:'Hongkong – Länderkompass | Tandemhopper',description:'Hongkong für Groundhopper: Saisonkalender, 7 besuchte Spiele, Stadien, Nationalmannschaft, HKFA-Spielplan, Shenzhen-Pendeln und Spartipps.',alternates:{canonical:'/laender/hongkong'},openGraph:{images:[{url:hero?.url||'/assets/laender/hongkong/kai-tak-hong-kong-fans.webp',alt:hero?.alt||'Hongkonger Fans im Kai Tak Stadium'}]}}
+    const hero=settings?.images?.find(x=>x.slot==='hero'&&x.url)
+    return countryMetadata(slug,'Hongkong','Hongkong für Groundhopper: Saisonkalender, Stadien, HKFA-Spielplan, Shenzhen-Pendeln und Spartipps.',hero?.url||'/assets/laender/hongkong/kai-tak-hong-kong-fans.webp',hero?.alt)
   }
   const country=await getCountryGuide(slug)
   if(!country) return {title:'Land nicht gefunden'}
-  const settings = slug==='macau' ? await getMacauEditorialSettings() : null
-  const photo = settings?.images?.find(image=>image.slot==='hero'&&image.url)
-  const hero = photo?.url||country.hero
-  return {title:country.title+' – Länderkompass',description:country.teaser||'Groundhopping-Guide für '+country.title,alternates:{canonical:'/laender/'+slug},openGraph:{images:hero?[{url:imageUrl(hero,1200,80),alt:photo?.alt||country.heroAlt||country.title}]:undefined}}
+  const settings=slug==='macau'?await getMacauEditorialSettings():null
+  const photo=settings?.images?.find(x=>x.slot==='hero'&&x.url)
+  return countryMetadata(slug,country.title,country.teaser||'Groundhopping-Guide für '+country.title,photo?.url||country.hero||country.tile,photo?.alt||country.heroAlt)
 }
 
 export default async function CountryPage({params}) {

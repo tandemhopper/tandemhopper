@@ -644,3 +644,16 @@
  .portal-editorial-grid .story-card:hover .story-card-photo img{transform:scale(1.035)}
 }
 @media(prefers-reduced-motion:reduce){.portal-editorial-grid .story-card-photo img{transition:none!important;transform:none!important}}
+
+/* Editorial crosslink: Ethiopia articles → Länderkompass */
+.ethiopia-compass-banner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;row-gap:14px;align-items:end;background:#202522;color:#fff;text-decoration:none!important;border-left:5px solid var(--red);padding:clamp(22px,3vw,34px);transition:background .2s ease}
+.ethiopia-compass-banner-kicker{grid-column:1/-1;color:#e3a9a4;font:700 11px/1.35 var(--body);letter-spacing:.11em}
+.ethiopia-compass-banner-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ethiopia-compass-banner-main strong{color:#fff;font:800 clamp(30px,4vw,47px)/.98 var(--cond);letter-spacing:-.01em}
+.ethiopia-compass-banner-main>span{max-width:560px;color:#e0e3de;font:400 15px/1.55 var(--body)}
+.ethiopia-compass-banner-action{align-self:end;display:flex;align-items:center;justify-content:space-between;gap:20px;min-width:190px;padding:12px 0;border-bottom:2px solid #fff;color:#fff;font:800 16px/1.2 var(--cond);white-space:nowrap}
+.ethiopia-compass-banner-action span{font-size:23px}
+.ethiopia-compass-banner:hover,.ethiopia-compass-banner:focus-visible{background:#323a35}
+.ethiopia-compass-banner:hover .ethiopia-compass-banner-action{border-color:#e3a9a4}
+.ethiopia-compass-banner:focus-visible{outline:3px solid var(--th-focus);outline-offset:3px}
+@media(max-width:680px){.ethiopia-compass-banner{grid-template-columns:1fr;gap:15px}.ethiopia-compass-banner-kicker{grid-column:1}.ethiopia-compass-banner-action{justify-self:start;min-width:0;gap:24px}}

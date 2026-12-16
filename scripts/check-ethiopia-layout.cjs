@@ -15,7 +15,7 @@ const fs = require('node:fs')
    assert.match(await date.locator('output').innerText(),/16\.12\.2026/)
    await date.getByLabel('Umrechnungsrichtung').selectOption('greg')
    await date.getByLabel('Gregorianisches Datum').fill('2023-09-11')
-   await date.locator('output').getByText(/6 Pagume.*2015/).waitFor().catch(async()=>{assert.match(await date.locator('output').innerText(),/6 Pagume.*2015/)})
+   await page.waitForFunction(()=>/6 Pagume.*2015/.test(document.querySelector('.et-date output').textContent))
    await page.locator('.et-timeline summary').click()
    const metrics=await page.evaluate(()=>{
     const root=document.documentElement

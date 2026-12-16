@@ -321,13 +321,14 @@ export default function CalendarExplorer({matches: regularMatches = [],guides=[]
         <section className="spieltipps-month" key={month.key} aria-label={month.label}>
           <h2 className="spieltipps-month-title">{month.label}</h2>
           {month.days.map((day) => (
-            <div className="spieltipps-day" key={day.date}>
-              <aside className="spieltipps-date" aria-label={`${day.weekday}, ${day.day}. ${month.label}`}>
+            <div className="spieltipps-day" key={day.date} style={day.matches.every(m=>m.eventType==='groundhop')?{background:'#e9ebed'}:undefined}>
+              <aside className="spieltipps-date" style={day.matches.every(m=>m.eventType==='groundhop')?{background:'var(--groundhop-date-bg, #fff)'}:undefined} aria-label={`${day.weekday}, ${day.day}. ${month.label}`}>
                 <span>{day.weekday}</span>
                 <strong>{day.day}</strong>
                 <small>{month.label}</small>
               </aside>
-              <div className="spieltipps-day-matches" style={day.matches.every(m=>m.eventType==='groundhop')?{background:'#e9ebed',color:'#202428'}:undefined}>
+              <div className="spieltipps-day-matches" style={day.matches.every(m=>m.eventType==='groundhop')?{background:'#e9ebed',color:'#202428',boxShadow:'-1px 0 0 #e9ebed',position:'relative'}:undefined}>
+                {day.matches.every(m=>m.eventType==='groundhop')&&<span aria-hidden="true" style={{position:'absolute',right:'100%',top:0,bottom:0,width:'var(--groundhop-gap, 0px)',background:'#e9ebed',pointerEvents:'none'}}/>}
                 {day.matches.map((match) => <MatchCard key={match._id} match={match} onOpen={openDetails} archived={isPast(match)} saved={savedIds.includes(match._id)} onSave={toggleSaved} guides={guides} />)}
               </div>
             </div>

@@ -116,6 +116,15 @@ export default async function Article({params}){
       : <><div className="article-layout"><div className="article-body"><p className="lead">{a.lead}</p>{a.paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div></div>{a.galleryPlacement&&<Gallery images={a.gallery}/>}</>}
 
     <div className="article-end">
+      {['aethiopien-mein-bisher-einfachster-laenderpunkt','ethiopian-coffee-1000-ground'].includes(slug)&&
+        <Link className="ethiopia-compass-banner" href="/laender/aethiopien" aria-label="Alle Groundhopping-Informationen zu Äthiopien im Länderkompass öffnen">
+          <span className="ethiopia-compass-banner-kicker">TANDEMHOPPER · LÄNDERKOMPASS</span>
+          <span className="ethiopia-compass-banner-main">
+            <strong>GROUNDHOPPING IN ÄTHIOPIEN?</strong>
+            <span>Spielpläne, Tickets, Fanszenen, Stopover und Tipps für Addis Abeba – alles im Länderkompass.</span>
+          </span>
+          <span className="ethiopia-compass-banner-action">ALLE INFOS ZU ÄTHIOPIEN <span aria-hidden="true">↗</span></span>
+        </Link>}
       <aside className="portal-related-tools">
         <h2>DEINE NÄCHSTE FUSSBALLREISE</h2>
         <p>Von der Spielauswahl bis zur Anreise.</p>

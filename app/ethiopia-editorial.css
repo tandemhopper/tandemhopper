@@ -108,3 +108,6 @@ a.et-story-card:hover strong{color:var(--th-red)}
 .et-date-controls>label:only-child{grid-column:1/-1}
 .et-date output{display:block;color:var(--th-red);font:800 clamp(24px,3vw,36px)/1.2 var(--cond);overflow-wrap:anywhere}
 @media(max-width:650px){.et-country .et-split{display:flex;flex-direction:column;gap:15px}.et-country .et-split>.th-photo{width:100%}.et-country .et-timeline ol{grid-template-columns:1fr}.et-date-controls{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.et-date-controls label:last-child{grid-column:1/-1}.et-country .et-config-photo.et-format-panorama img{aspect-ratio:2/1}}
+
+.et-country :is(.et-photo-grid,.et-gallery-grid)>.et-photo-full{grid-column:1/-1}
+.et-country .et-split .th-lead{margin-bottom:0}

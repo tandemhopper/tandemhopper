@@ -111,6 +111,7 @@ export default function MacauEditorialPage({settings,communityEnabled=false}) {
           <div className="th-option"><span>02</span><div><h3>{t("copy-017")}</h3><p>{t("copy-018")}</p></div></div>
           <div className="th-option"><span>03</span><div><h3>{t("copy-019")}</h3><p>{t("copy-020")}</p></div></div>
           <div className="th-detail-note"><strong>SPIELPLAN CHECKEN</strong><p>{t("copy-021")}</p><TextLink href="https://www.macaufootball.com/eng/">Macau Football · aktuelle Spieltermine und Ergebnisse</TextLink><TextLink href="https://www.macaufa.com">Macau FA · offizielle Verbandswebsite</TextLink><TextLink href="https://www.macaufootball.com/eng/league-d1/2026">Macau League 2026 · Spielplan und Tabelle</TextLink></div>
+          <div className="th-detail-note"><strong>FRAUENFUSSBALL & EIN GROUND AUF DEM FESTLAND</strong><p>{t("macau-womens-um-tip")}</p><TextLink href="https://www.um.edu.mo/new_campus_project/planning/faqs.php">University of Macau · Campus und Tunnel nach Hengqin</TextLink><TextLink href="https://macaudailytimes.com.mo/womens-football-league-finally-becomes-a-reality.html">Macau Daily Times · Frauenliga und Spielorte</TextLink></div>
         </Chapter>
 
         <Chapter id="anreise" number="03" label="REISEPLANUNG" title={t("chapter-anreise-title")}>
@@ -127,6 +128,7 @@ export default function MacauEditorialPage({settings,communityEnabled=false}) {
             <section><h3>{t("copy-026")}</h3><p>{t("copy-027")}</p><p className="th-inline-tip">{settings?.mapNavigationTip??defaultMacauMapNavigationTip}</p><TextLink href="https://www.macaotourism.gov.mo/en/travelessential/before-you-travel/local-transportation">Öffentlicher Verkehr</TextLink><TextLink href="https://www.mlm.com.mo/en/route.html">Macau LRT · Linien & Betriebszeiten</TextLink><TextLink href="https://www.dsat.gov.mo/dsat/news_detail.aspx?a_id=874D0B368F182B1988F7BC4B4CDC4FDB">Macau Smart Go – offizielle App</TextLink></section>
             <section><h3>{t("copy-028")}</h3><p>{t("copy-029")}</p><TextLink href="https://www.gov.mo/en/services/ps-1474/ps-1474b/">Offizielle Einreiseinformationen</TextLink></section>
           </div>
+          <div className="th-detail-note"><strong>MACAU PASS: BRAUCHT MAN DIE KARTE?</strong><p>{t("macau-pass-card-tip")}</p><TextLink href="https://www.macaupass.com/card">Macau Pass · Karte und Bezugsstellen</TextLink><TextLink href="https://www.macaotourism.gov.mo/en/article/before-you-travel/local-transportation">Macau Tourism · Busse und Verkehr</TextLink></div>
           <div className="th-detail-note"><strong>UNSER GEHEIMTIPP: LRT DURCH TAIPA</strong><p>{settings?.lrtHighlight??defaultMacauLrtHighlight}</p><TextLink href="https://www.mlm.com.mo/en/route.html">Taipa Line · Stationen und Fahrtzeiten</TextLink><TextLink href="https://www.mlm.com.mo/en/general_ticket.html">LRT · aktuelle Ticketpreise</TextLink></div>
         </Chapter>
 

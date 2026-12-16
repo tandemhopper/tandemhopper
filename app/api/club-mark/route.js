@@ -41,6 +41,10 @@ const TEAM_ALIASES = {
 // Nur gezielte Korrekturen für nachweislich falsche/fehlende Vereinswappen.
 // Alle anderen Vereine behalten die bisherige TheSportsDB-Suche unverändert.
 const PINNED_BADGES = {
+  // Current crests from the Eredivisie and Bohemian FC, targeted by exact team name.
+  'sc cambuur': ['https://eredivisie.b-cdn.net/production/clubs/sc-cambuur/SCCambuur_Logo.png'],
+  'sc heerenveen': ['https://eredivisie.b-cdn.net/production/clubs/sc-heerenveen/scHeerenveen_Logo.png'],
+  'bohemian fc': ['https://www.bohemians.ie/wp-content/uploads/2025/01/bohemian-fc_crest-sm.png', 'https://img.sofascore.com/api/v1/team/3173/image'],
   // Exact club identities from TheSportsDB, HollandseVelden and Sofascore team profiles.
   'vv terneuzen': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_terneuzen_uit_terneuzen.webp?v=20240204165148'],
   'fc s gravenzande': ['https://www.hollandsevelden.nl/images/icon/club_logo_van_voetbalvereniging_gravenzande-fc-s_uit_s-gravenzande.webp?v=20161109180043'],

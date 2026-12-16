@@ -166,3 +166,6 @@
  .th-season-key{font-size:10px;gap:8px 12px}
  .th-season-panel :is(.th-season-warning,.th-season-alternatives){font-size:13px}
 }
+
+/* Länderübersicht: long country names remain legible on narrow phones. */
+@media(max-width:570px){.th-countries .th-country-feature-copy{min-width:0}.th-countries .th-country-feature-copy h3{font-size:clamp(38px,12.4vw,70px);overflow-wrap:anywhere;line-height:.98}}

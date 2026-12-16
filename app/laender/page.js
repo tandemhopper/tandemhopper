@@ -6,6 +6,7 @@ import Footer from '../../components/Footer'
 import {getCountryGuides} from '../../lib/countryGuides'
 import {getMacauEditorialSettings} from '../../lib/macauEditorialSettings'
 import {getHongkongEditorialSettings} from '../../lib/hongkongEditorialSettings'
+import {getEthiopiaEditorialSettings} from '../../lib/ethiopiaEditorialSettings'
 import {imageUrl} from '../../lib/imageUrl'
 import '../macau-editorial.css'
 
@@ -19,11 +20,13 @@ export const metadata = {
 const continents=[['europa','Europa'],['asien','Asien'],['afrika','Afrika'],['nordamerika','Nordamerika'],['suedamerika','Südamerika'],['ozeanien','Ozeanien']]
 
 export default async function CountriesPage(){
-  const [sanityGuides,macauSettings,hongkongSettings,background]=await Promise.all([getCountryGuides(),getMacauEditorialSettings(),getHongkongEditorialSettings(),getDestinationCover('countries')])
+  const [sanityGuides,macauSettings,hongkongSettings,background,ethiopiaSettings]=await Promise.all([getCountryGuides(),getMacauEditorialSettings(),getHongkongEditorialSettings(),getDestinationCover('countries'),getEthiopiaEditorialSettings()])
   const imageOverride=macauSettings?.images?.find(image=>image.slot==='tile'&&image.url)?.url
   const hkTile=hongkongSettings?.images?.find(image=>image.slot==='tile'&&image.url)?.url
   const hongkong={_id:'static-hongkong-guide',slug:'hongkong',title:'Hongkong',continent:'asien',region:'Ostasien',flag:'🇭🇰',teaser:'Ein Wochenende, viele Grounds: Nationalmannschaft, Rennbahn, Hongkongs Ligakalender und günstige Reisetipps.',tile:hkTile||'/assets/laender/hongkong/kai-tak-hong-kong-fans.webp'}
-  const guides=[...sanityGuides.filter(c=>c.slug!=='hongkong'),hongkong]
+  const etTile=ethiopiaSettings?.images?.find(x=>x.slot==='tile'&&x.url)?.url||ethiopiaSettings?.images?.find(x=>x.slot==='hero'&&x.url)?.url
+  const ethiopia={_id:'static-ethiopia-guide',slug:'aethiopien',title:'Äthiopien',continent:'afrika',region:'Ostafrika',flag:'🇪🇹',teaser:ethiopiaSettings?.teaser||'Spielpläne, Tickets, Fanszenen und Stopover in Addis Abeba.',tile:etTile}
+  const guides=[...sanityGuides.filter(c=>!['hongkong','aethiopien'].includes(c.slug)),hongkong,ethiopia]
   const countryTile=country=>country.slug==='macau'&&imageOverride?imageOverride:country.tile
   return <><Header/><main className="destination-shell">
     <DestinationCover variant="countries" background={background} eyebrow="TANDEMHOPPER / LÄNDERKOMPASS" title="FUSSBALL." accent="WELTWEIT." description="Dein nächster Länderpunkt: Stadien, Tickets, Fanszenen und praktische Reisetipps aus eigener Erfahrung." photo="/assets/unterwegs.jpg" position="50% 50%" target="laenderguides" action="LÄNDER ENTDECKEN"><div className="destination-cover-tags">{continents.filter(([key])=>guides.some(g=>g.continent===key)).filter(()=>new Set(guides.map(g=>g.continent)).size>1).map(([key,label])=><a key={key} href={'#continent-'+key}>{label} ↘</a>)}<span>{guides.length} LÄNDERGUIDES</span></div></DestinationCover>

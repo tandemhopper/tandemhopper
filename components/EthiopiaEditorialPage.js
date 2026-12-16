@@ -5,6 +5,7 @@ import LeagueSeasonCalendar from './LeagueSeasonCalendar'
 import CountryCommunity from './CountryCommunity'
 import EthiopiaClock from './EthiopiaClock'
 import EthiopiaDate from './EthiopiaDate'
+import {Glossary,GroundMap,FAQ} from './EthiopiaExtras'
 import {guideImageSrc,guideImagePosition} from '../lib/guideImage'
 import {defaultEthiopiaGuide as d} from '../lib/ethiopiaGuideDefaults'
 
@@ -74,7 +75,7 @@ export default function EthiopiaEditorialPage({settings,articles=[],communityEna
  return <section className="th-chapter et-chapter" id={s._key} key={s._key}><span className="th-chapter-number">{String(i+1).padStart(2,'0')} / {s.label}</span><h2>{s.title}</h2>{leadPhoto?<div className={'et-split et-split-'+(leadPhoto.side||'right')}><p className="th-lead et-block-copy">{s.lead}</p><Photo photo={leadPhoto} wide={false}/></div>:<p className="th-lead">{s.lead}</p>}
  {s._key==='saison'&&<><LeagueSeasonCalendar data={g.leagueSeason}/>{(s.blocks||[]).filter(b=>b._key==='highlights').map(b=><Block key={b._key} block={b}/>)}</>}
  {s._key==='saison'&&<div className="et-fixtures-box"><span>SPIELORT, UHRZEIT & KARTEN</span><h3>AKTUELLE ANSETZUNGEN</h3><p>Telegram ist unsere erste Anlaufstelle. Hier könnt ihr Spielort, Anstoßzeit und Kartenangebot abgleichen.</p><a className="et-fixtures-button et-telegram-button" href="https://t.me/ethiopianlea" target="_blank" rel="noopener noreferrer"><Icon kind="telegram"/> PREMIER LEAGUE · TELEGRAM ↗</a><a className="et-fixtures-button" href="https://ticket.ethiosport.pro/home" target="_blank" rel="noopener noreferrer">ETHIOSPORT TICKETS ↗</a></div>}
- {s._key==='zeit'&&<><EthiopiaClock/><EthiopiaDate/></>}
+ {s._key==='zeit'&&<><EthiopiaClock/><EthiopiaDate/><Glossary/></>}
  {s._key==='fans'&&bodyPhotos[0]&&<Photo photo={bodyPhotos[0]}/>} 
  {s._key==='stopover'&&bodyPhotos[0]&&<Photo photo={bodyPhotos[0]}/>}
  {(s.blocks||[]).filter(b=>s._key!=='saison'||b._key!=='highlights').map(b=><Block key={b._key} block={b} photo={blockPhotos.get(b._key)}/>)}
@@ -84,6 +85,6 @@ export default function EthiopiaEditorialPage({settings,articles=[],communityEna
  {bodyPhotos.length>(['fans','stopover'].includes(s._key)?1:2)&&<details className="th-deep-dive et-details et-gallery"><summary>Weitere Fotos<span aria-hidden="true">+</span></summary><div className="et-gallery-grid">{bodyPhotos.slice(['fans','stopover'].includes(s._key)?1:2).map(p=><Photo key={p.slot} photo={p} wide={false}/>)}</div></details>}
  {s.video&&settings?.videoUrl&&<details className="th-deep-dive et-details et-video-details"><summary>Video: Gesänge von Ethiopian Coffee<span aria-hidden="true">+</span></summary><div><figure className="et-video"><video controls playsInline preload="none" src={settings.videoUrl}/><figcaption>{settings.videoCaption||'Ethiopian Coffee · eigene Aufnahme'}</figcaption></figure></div></details>}
  </section>})}
- {communityEnabled&&<section id="community"><CountryCommunity country="aethiopien"/></section>}
+ <GroundMap/><FAQ/>{communityEnabled&&<section id="community"><CountryCommunity country="aethiopien"/></section>}
  <p className="th-inline-tip">Redaktionell geprüft: {reviewed}. Preise, Spielpläne und Einreisebedingungen vor der Reise erneut kontrollieren.</p></div></div></main><Footer/></>
 }

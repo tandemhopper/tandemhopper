@@ -24,12 +24,12 @@ function ArticleCard({slot,article,photo}){
 function Photo({photo,wide=true}){
  if(!photo?.url||photo.hidden)return null
  const format=photo.format||(wide?'landscape':'original')
- return <figure className={'th-photo et-config-photo et-format-'+format+(photo.width==='full'?' et-photo-full':'')}><a href={photo.url} target="_blank" rel="noopener noreferrer" aria-label={(photo.alt||'Foto')+' in Originalgröße öffnen'}><img src={guideImageSrc(photo,wide?1800:1100)} style={{objectPosition:guideImagePosition(photo)}} alt={photo.alt||''} loading="lazy" decoding="async"/></a>{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>
+ return <figure className={'th-photo et-config-photo et-format-'+format+(photo.width==='full'?' et-photo-full':'')}><a href={photo.url} target="_blank" rel="noopener noreferrer" aria-label={(photo.alt||'Foto')+' in Originalgröße öffnen'}><img src={guideImageSrc(photo,wide?1800:1100)} style={{objectPosition:guideImagePosition(photo),...(photo.maxHeight?{maxHeight:photo.maxHeight}: {})}} alt={photo.alt||''} loading="lazy" decoding="async"/></a>{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>
 }
 function Block({block,photo}){
  const links=(block.links||[]).filter(l=>l.url)
  const copy=<div className="et-block-copy"><p>{block.text}</p>{links.length>0&&<div className={'et-links'+(links.length>2&&photo?.width!=='half'?' et-links-grid':'')}>{links.map(l=><a key={l._key} href={l.url} target="_blank" rel="noopener noreferrer"><Icon kind={linkKind(l.url)}/><span>{l.label}</span><b aria-hidden="true">↗</b></a>)}</div>}</div>
- const contents=photo?.width==='half'?<div className={'et-split et-split-'+(photo.side||'right')}>{copy}<Photo photo={photo} wide={false}/></div>:<>{copy}{photo&&<Photo photo={photo}/>}</>
+ const contents=photo?.url&&!photo.hidden&&['half','medium','compact'].includes(photo.width)?<div className={'et-split et-split-'+(photo.side||'right')+' et-width-'+photo.width+(photo.align==='center'?' et-align-center':'')}>{copy}<Photo photo={photo} wide={false}/></div>:<>{copy}{photo&&<Photo photo={photo}/>}</>
  return block.collapsed?<details className="th-deep-dive et-details"><summary>{block.title}<span aria-hidden="true">+</span></summary><div>{contents}</div></details>:<div className="et-block"><h3>{block.title}</h3>{contents}</div>
 }
 export default function EthiopiaEditorialPage({settings,articles=[],communityEnabled=false}){

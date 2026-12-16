@@ -54,6 +54,14 @@ function MatchCard({match, onOpen, archived=false, saved=false, onSave, guides})
     onOpen(match)
   }
 
+  if(match.eventType==='groundhop') return <article className="calendar-match" style={{background:'#292d31',color:'#f4f4f4',border:'1px solid #50565c',borderLeft:'4px solid #8e9ba5'}}>
+    <p style={{fontSize:11,letterSpacing:'0.12em',color:'#c1cbd2',fontWeight:700}}>GROUNDHOPPING-EVENT · GROUNDHOP UK</p>
+    <h3 style={{color:'#fff'}}>{match.homeTeam}</h3>
+    <p style={{color:'#d7dce0'}}>{match.country} · {shortDate(match.dateFrom)}–{shortDate(match.dateTo)} · {match.count} Spiele · Vorläufig</p>
+    <p style={{color:'#e4e7e9'}}>{match.shortDescription}</p>
+    <details style={{marginTop:12}}><summary style={{cursor:'pointer',fontWeight:700}}>Spielplan & Informationen</summary><div style={{whiteSpace:'pre-line',lineHeight:1.7,margin:'12px 0'}}>{match.program}</div><p>Alle Termine vorbehaltlich Bestätigung. Zeiten in Ortszeit.</p><a style={{color:'#fff',textDecoration:'underline'}} href={match.sourceUrls[0]} target="_blank" rel="noopener noreferrer">Offizielle Veranstalterseite →</a></details>
+    <button type="button" className="portal-save" style={{color:'#fff',marginTop:12}} aria-pressed={saved} onClick={()=>onSave(match._id)}>{saved?'Gemerkt':'Merken'}</button>
+  </article>
   return (
     <article className={`calendar-match${match.priority === 3 ? ' calendar-match-featured' : ''}`}>
       {match.priority === 3 ? <p className="calendar-tip-label">TANDEMHOPPER-HIGHLIGHT</p> : null}
@@ -87,7 +95,71 @@ function MatchCard({match, onOpen, archived=false, saved=false, onSave, guides})
   )
 }
 
-export default function CalendarExplorer({matches = [],guides=[]}) {
+const groundhopEvents = [
+  {
+    "_id": "groundhop-2027-nw",
+    "eventType": "groundhop",
+    "homeTeam": "North West Counties Hop",
+    "awayTeam": "",
+    "country": "England",
+    "dateFrom": "2027-02-26",
+    "dateTo": "2027-02-28",
+    "dateStatus": "window",
+    "priority": 3,
+    "categories": [
+      "anlass"
+    ],
+    "shortDescription": "7 Spiele auf einer organisierten Groundhopping-Tour. Vorläufiger Spielplan von Groundhop UK.",
+    "program": "Fr 26.02.: 19:45 Thornton-Cleveleys – AFC Blackpool\nSa 27.02.: 11:00 Burscough – Charnock Richard; 13:45 Maghull – Ashton Town; 17:00 Ashville – AFC Knowsley; 19:45 Cammell Laird 1907 – Halewood Apollo\nSo 28.02.: 11:30 Prestwich Heys – Abbey Hey; 14:30 Chadderton – Trafford",
+    "count": 7,
+    "sourceUrls": [
+      "https://groundhopuk.wordpress.com/looking-forward/"
+    ]
+  },
+  {
+    "_id": "groundhop-2027-nl",
+    "eventType": "groundhop",
+    "homeTeam": "Northern League Hop",
+    "awayTeam": "",
+    "country": "England",
+    "dateFrom": "2027-03-25",
+    "dateTo": "2027-03-29",
+    "dateStatus": "window",
+    "priority": 3,
+    "categories": [
+      "anlass"
+    ],
+    "shortDescription": "12 Spiele auf einer organisierten Groundhopping-Tour. Vorläufiger Spielplan von Groundhop UK.",
+    "program": "Do 25.03.: Shildon – Crook Town\nFr 26.03.: Alnwick Town – AFC Newbiggin; Blyth Town – Newcastle Benfield; Whickham – Birtley Town\nSa 27.03.: Redcar Town – Marske United; Darlington Town – Grangetown Boys Club; Newton Aycliffe – Bishop Auckland\nSo 28.03.: Seaton Carew – Stokesley Sports Club; Horden CW – Easington Colliery; Seaham Red Star – FC Hartlepool\nMo 29.03.: Boldon CA – Jarrow; Chester-le-Street Town – Park View\nBus ab Birmingham International, East Midlands Parkway und M18 J1 (Morrisons) geplant.",
+    "count": 12,
+    "sourceUrls": [
+      "https://groundhopuk.wordpress.com/looking-forward/"
+    ]
+  },
+  {
+    "_id": "groundhop-2027-sc",
+    "eventType": "groundhop",
+    "homeTeam": "Scottish Hop",
+    "awayTeam": "",
+    "country": "Schottland",
+    "dateFrom": "2027-04-16",
+    "dateTo": "2027-04-18",
+    "dateStatus": "window",
+    "priority": 3,
+    "categories": [
+      "anlass"
+    ],
+    "shortDescription": "6 Spiele auf einer organisierten Groundhopping-Tour. Vorläufiger Spielplan von Groundhop UK.",
+    "program": "Fr 16.04.: Inverkeithing Hillfield Swifts – Cowdenbeath Central (Dalgetty Bay Sports Centre)\nSa 17.04.: Stoneyburn – Ormiston Primrose; Livingston United – Tweedmouth Rangers; Livingston Community – Linton Hotspur; Heriot Watt University – Whitehill Welfare\nSo 18.04.: Fauldhouse United – Tynecastle",
+    "count": 6,
+    "sourceUrls": [
+      "https://groundhopuk.wordpress.com/looking-forward/"
+    ]
+  }
+]
+
+export default function CalendarExplorer({matches: regularMatches = [],guides=[]}) {
+  const matches = useMemo(()=>[...regularMatches,...groundhopEvents],[regularMatches])
   const [today] = useState(isoToday)
   const [category, setCategory] = useState('')
   const [region, setRegion] = useState('')

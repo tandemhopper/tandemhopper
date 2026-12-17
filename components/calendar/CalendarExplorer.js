@@ -9,6 +9,11 @@ import {categoryLabels, regionsForMatch} from '../../lib/calendarTaxonomy'
 import {findGuide} from '../../lib/guideLinks'
 import {weekendRange,isWeekendMatch} from '../../lib/weekend'
 
+function calendarEvent(name, match) {
+  if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true || !['tandemhopper.de','www.tandemhopper.de'].includes(window.location.hostname)) return
+  window.umami?.track(name, {matchId:match._id, match:[match.homeTeam,match.awayTeam].filter(Boolean).join(' – '), country:match.country || ''})
+}
+
 const dateFormatter = new Intl.DateTimeFormat('de-DE', {month: 'long', year: 'numeric'})
 const weekdayFormatter = new Intl.DateTimeFormat('de-DE', {weekday: 'long'})
 
@@ -59,7 +64,7 @@ function MatchCard({match, onOpen, archived=false, saved=false, onSave, guides})
     <div className="calendar-match-head"><div><h3 style={{color:"#202428"}}>{match.homeTeam}</h3><p style={{color:"#505960"}}>{match.country} · {shortDate(match.dateFrom)}–{shortDate(match.dateTo)} · {match.count} Spiele · Vorläufig</p></div><div className="calendar-match-visual" style={{alignSelf:"center"}}><span className="calendar-status calendar-status-window">TBC</span></div></div>
     <p className="calendar-match-copy" style={{color:"#343a40"}}>{match.shortDescription}</p>
     <details id={`program-${match._id}`} style={{marginTop:12}}> <summary style={{cursor:"pointer",fontWeight:700}}>Spielplan & Informationen</summary><div style={{whiteSpace:'pre-line',lineHeight:1.7,margin:'12px 0'}}>{match.program}</div><p>Alle Termine vorbehaltlich Bestätigung. Zeiten in Ortszeit.</p><a style={{color:'#343a40',textDecoration:'underline'}} href={match.sourceUrls[0]} target="_blank" rel="noopener noreferrer">Offizielle Veranstalterseite →</a></details>
-    <div className="calendar-match-foot"><span>Groundhop UK</span><div className="calendar-match-links"><button type="button" className="portal-save" aria-pressed={saved} onClick={()=>onSave(match._id)}><svg viewBox="0 0 20 20" aria-hidden="true" fill={saved?'currentColor':'none'} stroke="currentColor" strokeWidth="1.5"><path d="M5 3h10v14l-5-3-5 3Z"/></svg>{saved?'Gemerkt':'Merken'}</button><a href={`#program-${match._id}`} onClick={event=>{event.preventDefault();const el=document.getElementById(`program-${match._id}`);if(el)el.open=!el.open}}>Details →</a></div></div>
+    <div className="calendar-match-foot"><span>Groundhop UK</span><div className="calendar-match-links"><button type="button" className="portal-save" aria-pressed={saved} onClick={()=>onSave(match._id)}><svg viewBox="0 0 20 20" aria-hidden="true" fill={saved?'currentColor':'none'} stroke="currentColor" strokeWidth="1.5"><path d="M5 3h10v14l-5-3-5 3Z"/></svg>{saved?'Gemerkt':'Merken'}</button><a href={`#program-${match._id}`} onClick={event=>{event.preventDefault();const el=document.getElementById(`program-${match._id}`);if(el){el.open=!el.open;if(el.open)calendarEvent('calendar-details',match)}}}>Details →</a></div></div>
   </article>
   return (
     <article className={`calendar-match${match.priority === 3 ? ' calendar-match-featured' : ''}`}>
@@ -175,7 +180,12 @@ export default function CalendarExplorer({matches: regularMatches = [],guides=[]
   const [storageError,setStorageError]=useState(false)
   useEffect(()=>{try{const stored=JSON.parse(localStorage.getItem('th-saved-matches')||'[]');if(Array.isArray(stored))setSavedIds(stored.filter(id=>typeof id==='string'))}catch{setStorageError(true)}finally{setStorageReady(true)}},[])
   useEffect(()=>{if(storageReady)try{localStorage.setItem('th-saved-matches',JSON.stringify(savedIds))}catch{setStorageError(true)}},[savedIds,storageReady])
-  const toggleSaved=id=>setSavedIds(ids=>ids.includes(id)?ids.filter(item=>item!==id):[...ids,id])
+  const toggleSaved=id=>{
+    const match=matches.find(item=>item._id===id)
+    const removing=savedIds.includes(id)
+    if(match) calendarEvent(removing?'calendar-unsave':'calendar-save',match)
+    setSavedIds(ids=>ids.includes(id)?ids.filter(item=>item!==id):[...ids,id])
+  }
 
   useEffect(() => {
     function syncFromUrl() {
@@ -196,6 +206,7 @@ export default function CalendarExplorer({matches: regularMatches = [],guides=[]
   }, [matches])
 
   const openDetails = useCallback((match) => {
+    calendarEvent('calendar-details',match)
     const url = new URL(window.location.href)
     url.searchParams.set('spiel', match._id)
     window.history.pushState({}, '', url)

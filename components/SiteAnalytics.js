@@ -22,6 +22,47 @@ export default function SiteAnalytics() {
     else trackPage();
   }, [pathname]);
 
+  useEffect(() => {
+    if (!publicPage || !['tandemhopper.de', 'www.tandemhopper.de'].includes(window.location.hostname)) return;
+    const send = (name, data) => {
+      if (window.umami) window.umami.track(name, data);
+    };
+    function click(event) {
+      const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!anchor) return;
+      let target;
+      try { target = new URL(anchor.href); } catch { return; }
+      if (!['http:', 'https:'].includes(target.protocol)) return;
+      const internal = ['tandemhopper.de', 'www.tandemhopper.de'].includes(target.hostname);
+      if (internal && (target.pathname === pathname || /^\/(studio|api)(\/|$)/.test(target.pathname))) return;
+      if (internal) {
+        send('internal-link', {from: pathname, to: target.pathname});
+      } else {
+        const whatsapp = ['whatsapp.com','www.whatsapp.com','wa.me','chat.whatsapp.com','api.whatsapp.com'].includes(target.hostname);
+        send(whatsapp ? 'whatsapp-click' : 'external-link', {from: pathname, host: target.hostname});
+      }
+    }
+    const seen = new Set();
+    function scroll() {
+      if (!/^\/(geschichten|laender)\/.+/.test(pathname) || !window.umami) return;
+      const height = document.documentElement.scrollHeight;
+      if (height <= window.innerHeight + 100) return;
+      const depth = (window.scrollY + window.innerHeight) / height;
+      for (const threshold of [50, 90]) {
+        if (depth >= threshold / 100 && !seen.has(threshold)) {
+          seen.add(threshold);
+          send('scroll-' + threshold, {page: pathname});
+        }
+      }
+    }
+    document.addEventListener('click', click, true);
+    window.addEventListener('scroll', scroll, {passive: true});
+    return () => {
+      document.removeEventListener('click', click, true);
+      window.removeEventListener('scroll', scroll);
+    };
+  }, [pathname, publicPage]);
+
   return (
     <>
       <Analytics

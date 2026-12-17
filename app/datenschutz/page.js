@@ -12,7 +12,7 @@ export default function Datenschutz(){
   return <><Header/><main className="legal-page">
     <p className="eyebrow">RECHTLICHES</p>
     <h1>DATENSCHUTZ</h1>
-    <p className="legal-intro">Hier erklären wir möglichst verständlich, welche technischen Daten beim Besuch von Tandemhopper anfallen und wofür sie genutzt werden. Stand: 14. Dezember 2026.</p>
+    <p className="legal-intro">Hier erklären wir möglichst verständlich, welche technischen Daten beim Besuch von Tandemhopper anfallen und wofür sie genutzt werden. Stand: 17. Dezember 2026.</p>
 
     <section>
       <h2>1. Verantwortlicher</h2>
@@ -35,6 +35,13 @@ export default function Datenschutz(){
       <p>Vercel Web Analytics verwendet nach Angaben von Vercel keine Cookies. Besucher werden über einen aus der eingehenden Anfrage erzeugten Hash unterschieden, der täglich zurückgesetzt wird. Die Analytics-Daten werden aggregiert ausgewertet und laut Vercel nicht mit einer einzelnen Person oder IP-Adresse verknüpft. Eine sitzungsübergreifende Verfolgung über verschiedene Websites hinweg findet damit nicht statt.</p>
       <p>Die Reichweitenmessung erfolgt auf Grundlage unseres berechtigten Interesses, die Nutzung der Website zu verstehen und Inhalte technisch wie redaktionell sinnvoll weiterzuentwickeln (Art. 6 Abs. 1 lit. f DSGVO).</p>
       <p>Weitere Informationen zur Funktionsweise finden sich in den <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noreferrer">Datenschutzhinweisen zu Vercel Web Analytics</a>.</p>
+    </section>
+
+    <section>
+      <h2>3b. Reichweitenanalyse mit Umami Cloud</h2>
+      <p>Wir verwenden zusätzlich Umami Cloud zur redaktionellen Reichweiten- und Nutzungsanalyse. Dabei werden Seitenaufrufe, Verweisquellen, Kampagnenparameter (UTM), ungefähre Geräte- und Standortinformationen, interne und externe Linkklicks, Scrolltiefe sowie das Merken, Entfernen und Öffnen von Spieltipps ausgewertet. Bei Spieltipps werden die öffentliche Spielkennung, Paarung und das Land übermittelt; bei externen Klicks erfassen wir als zusätzliche Ereignisdaten nur die Zieldomain.</p>
+      <p>Umami arbeitet nach Angaben des Anbieters ohne Analyse-Cookies und ohne websiteübergreifendes Tracking. Technische Verbindungsdaten werden bei der Übermittlung verarbeitet. Unsere Umami-Messung berücksichtigt Do Not Track und Global Privacy Control. Die Auswertung dient der Verbesserung unseres redaktionellen Angebots. Als Rechtsgrundlage stützen wir uns auf unser berechtigtes Interesse gemäß Art. 6 Abs. 1 lit. f DSGVO, soweit keine Einwilligung erforderlich ist.</p>
+      <p>Umami Cloud bietet Speicherregionen in der EU und den USA an; weitere Verarbeitung außerhalb der Speicherregion ist möglich. Im Hobby-Tarif werden Analysedaten regulär sechs Monate vorgehalten. Weitere Informationen: <a href="https://umami.is/privacy" target="_blank" rel="noreferrer">Datenschutzhinweise von Umami</a> und <a href="https://docs.umami.is/docs/cloud/faq" target="_blank" rel="noreferrer">Informationen zur Cloud-Datenverarbeitung</a>.</p>
     </section>
 
     <section>
@@ -62,7 +69,7 @@ export default function Datenschutz(){
 
     <section>
       <h2>4b. Lokale Spieltipps-Merkliste</h2>
-      <p>Wenn du Spieltipps merkst, speichert dein Browser die Kennungen dieser Spiele lokal (Local Storage). Die Merkliste benötigt kein Konto und wird nicht an Tandemhopper übermittelt. Sie bleibt bis zur Entfernung der Einträge oder Löschung der Website-Daten in diesem Browser gespeichert.</p>
+      <p>Wenn du Spieltipps merkst, speichert dein Browser die Kennungen dieser Spiele lokal (Local Storage). Die Merkliste benötigt kein Konto und wird nicht als vollständige Liste an Tandemhopper übermittelt. Einzelne Merk- und Entfernungsaktionen werden für die Reichweitenanalyse wie unter Punkt 3b beschrieben erfasst. Sie bleibt bis zur Entfernung der Einträge oder Löschung der Website-Daten in diesem Browser gespeichert.</p>
     </section>
 
     <section>

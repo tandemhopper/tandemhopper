@@ -11,7 +11,7 @@ export default function SiteAnalytics() {
 
   const lastTracked = useRef(null);
   function trackPage() {
-    if (!publicPage || !window.umami || !/^(www\\.)?tandemhopper\\.de$/.test(window.location.hostname)) return;
+    if (!publicPage || !window.umami || !["tandemhopper.de", "www.tandemhopper.de"].includes(window.location.hostname)) return;
     const url = window.location.pathname + window.location.search;
     if (lastTracked.current === url) return;
     lastTracked.current = url;

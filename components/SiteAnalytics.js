@@ -11,6 +11,7 @@ export default function SiteAnalytics() {
 
   const lastTracked = useRef(null);
   function trackPage() {
+    if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
     if (!publicPage || !window.umami || !["tandemhopper.de", "www.tandemhopper.de"].includes(window.location.hostname)) return;
     const url = window.location.pathname + window.location.search;
     if (lastTracked.current === url) return;
@@ -23,6 +24,7 @@ export default function SiteAnalytics() {
   }, [pathname]);
 
   useEffect(() => {
+    if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
     if (!publicPage || !['tandemhopper.de', 'www.tandemhopper.de'].includes(window.location.hostname)) return;
     const send = (name, data) => {
       if (window.umami) window.umami.track(name, data);
@@ -36,7 +38,8 @@ export default function SiteAnalytics() {
       const internal = ['tandemhopper.de', 'www.tandemhopper.de'].includes(target.hostname);
       if (internal && (target.pathname === pathname || /^\/(studio|api)(\/|$)/.test(target.pathname))) return;
       if (internal) {
-        send('internal-link', {from: pathname, to: target.pathname});
+        const placement = anchor.closest('.ethiopia-compass-banner') ? 'country-banner' : anchor.closest('.article-tool-grid') ? 'travel-tools' : anchor.closest('.related-stories, .country-related') ? 'related-content' : '';
+        send('internal-link', {from: pathname, to: target.pathname, ...(placement ? {placement} : {})});
       } else {
         const whatsapp = ['whatsapp.com','www.whatsapp.com','wa.me','chat.whatsapp.com','api.whatsapp.com'].includes(target.hostname);
         send(whatsapp ? 'whatsapp-click' : 'external-link', {from: pathname, host: target.hostname});

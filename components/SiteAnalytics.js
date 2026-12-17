@@ -2,11 +2,25 @@
 
 import { Analytics } from '@vercel/analytics/next';
 import Script from 'next/script';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 export default function SiteAnalytics() {
   const pathname = usePathname();
   const publicPage = pathname && !/^\/(studio|go|api)(\/|$)/.test(pathname);
+
+  const lastTracked = useRef(null);
+  function trackPage() {
+    if (!publicPage || !window.umami || !/^(www\\.)?tandemhopper\\.de$/.test(window.location.hostname)) return;
+    const url = window.location.pathname + window.location.search;
+    if (lastTracked.current === url) return;
+    lastTracked.current = url;
+    window.umami.track();
+  }
+  useEffect(() => {
+    if (!publicPage) lastTracked.current = null;
+    else trackPage();
+  }, [pathname]);
 
   return (
     <>
@@ -30,6 +44,7 @@ export default function SiteAnalytics() {
           data-website-id="ea6d6209-ba0a-4548-b4df-fd4c753d3331"
           data-domains="tandemhopper.de,www.tandemhopper.de"
           data-auto-track="false"
+          onReady={trackPage}
         />
       )}
     </>

@@ -1,7 +1,7 @@
 'use client'
 
-import {defineConfig, useFormValue} from 'sanity'
-import {useState} from 'react'
+import {defineConfig, useFormValue, useClient} from 'sanity'
+import {useState, useEffect} from 'react'
 import {structureTool} from 'sanity/structure'
 import {schemaTypes} from './sanity/schemaTypes'
 
@@ -55,6 +55,38 @@ function RootInput(props) {
   return props.id === 'root' ? <ShareLinksInput {...props}/> : props.renderDefault(props)
 }
 
+function StatisticsPane() {
+  const client = useClient({apiVersion:'2025-01-01'})
+  const [rows,setRows] = useState(null)
+  const [error,setError] = useState(false)
+  const [refresh,setRefresh] = useState(0)
+  useEffect(()=>{
+    let active=true
+    setError(false);setRows(null)
+    client.withConfig({useCdn:false,perspective:'published'}).fetch('*[_type == "reportViewTotal"] | order(views desc) {slug,views,"title": *[_type == "article" && slug.current == ^.slug][0].title}').then(data=>{if(active)setRows(data)}).catch(()=>{if(active)setError(true)})
+    return ()=>{active=false}
+  },[client,refresh])
+  const card={border:'1px solid currentColor',borderRadius:8,padding:20,marginBottom:20}
+  return <main style={{padding:24,maxWidth:1000,margin:'0 auto'}}>
+    <p style={{fontSize:12,letterSpacing:2}}>TANDEMHOPPER / REDAKTION</p>
+    <h1>Statistiken</h1>
+    <section style={card}><h2>Website &amp; Nutzerverhalten</h2>
+      <p>Live-Auswertungen in Umami: Besucherquellen, UTM-Kampagnen, Nutzerpfade, Scrolltiefe, Banner und Kalenderaktionen.</p>
+      <a href="https://cloud.umami.is/" target="_blank" rel="noopener noreferrer">Umami-Dashboard öffnen ↗</a>
+      <p>Kalender: calendar-save, calendar-unsave, calendar-details. Banner: internal-link mit placement.</p>
+      <small>Umami-Daten werden hier nicht direkt geladen. Anmeldung bei Umami erforderlich.</small>
+    </section>
+    <section style={card}><h2>Meistgelesene Spielberichte</h2>
+      <button type="button" onClick={()=>setRefresh(n=>n+1)}>Aktualisieren</button>
+      {error?<p role="alert">Aufrufzähler konnten nicht geladen werden.</p>:rows===null?<p role="status">Lade Aufrufzähler …</p>:<>
+        <p><strong>{rows.reduce((sum,row)=>sum+(Number(row.views)||0),0).toLocaleString('de-DE')}</strong> gezählte Aufrufe insgesamt · {rows.length} Berichte mit Zähler</p>
+        {rows.length===0?<p>Noch keine Aufrufzähler vorhanden.</p>:<table style={{width:'100%',textAlign:'left',borderCollapse:'collapse'}}><thead><tr><th>Spielbericht</th><th style={{textAlign:'right'}}>Aufrufe</th></tr></thead><tbody>{rows.slice(0,30).map(row=><tr key={row.slug}><td style={{padding:'10px 0'}}><a href={'/geschichten/'+encodeURIComponent(row.slug)} target="_blank" rel="noopener noreferrer">{row.title||row.slug}</a></td><td style={{textAlign:'right'}}>{Number(row.views||0).toLocaleString('de-DE')}</td></tr>)}</tbody></table>}
+        <small>Fortlaufende Aufrufzähler seit Einführung, keine eindeutigen Besucher. Bis zu 30 Berichte angezeigt.</small>
+      </>}
+    </section>
+  </main>
+}
+
 export default defineConfig({
   name: 'tandemhopper',
   title: 'Tandemhopper Redaktion',
@@ -68,6 +100,7 @@ export default defineConfig({
           .title('Tandemhopper Redaktion')
           .items([
             S.documentTypeListItem('article').title('Geschichten'),
+            S.listItem().id('statistics').title('📊 Statistiken').child(S.component(StatisticsPane).id('statistics-pane').title('Statistiken')),
             S.listItem().title('🖼️ Landingpage – Hintergrundbilder').child(S.document().schemaType('landingPageSettings').documentId('landingPageSettings')),
             S.listItem().title('🖼️ Unterseiten – Hintergrundbilder').child(S.document().schemaType('destinationCoverSettings').documentId('destinationCoverSettings')),
             S.listItem().title('✈️ Flugrouten – Titelbild').child(S.document().schemaType('flightRoutesSettings').documentId('flightRoutesSettings')),

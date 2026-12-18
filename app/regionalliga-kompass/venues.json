@@ -130,6 +130,19 @@
     "derby": []
   },
   {
+    "name": "VfB Stuttgart II",
+    "stadium": "WIRmachenDRUCK Arena",
+    "lat": 48.98052,
+    "lon": 9.39291,
+    "coordinateSource": "https://mapcarta.com/W372567612",
+    "venueSource": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/16-spieltag/vfb-stuttgart-ii-sg-sonnenhof-grossaspach-2424004",
+    "area": "3. Liga",
+    "league": "3. Liga",
+    "rank": 11,
+    "reserve": true,
+    "derby": []
+  },
+  {
     "name": "Fortuna Düsseldorf",
     "stadium": "Merkur Spiel-Arena",
     "lat": 51.26163888888889,
@@ -232,5 +245,18 @@
     "rank": 19,
     "reserve": false,
     "derby": []
+  },
+  {
+    "name": "TSV Havelse",
+    "rank": 20,
+    "stadium": "Eilenriedestadion",
+    "lat": 52.3774295,
+    "lon": 9.7700084,
+    "area": "3. Liga",
+    "league": "3. Liga",
+    "reserve": false,
+    "derby": [],
+    "coordinateSource": "https://infopoint.se/info-point/eilenriedestadion",
+    "venueSource": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/17/tsv-havelse-tsg-hoffenheim-ii-2424033"
   }
 ]

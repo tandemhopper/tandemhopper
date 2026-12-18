@@ -673,7 +673,7 @@
   .entry-options-five .entry-option{padding-inline:clamp(15px,1.42vw,24px)}
   .entry-options-five .entry-option h2{font-size:clamp(24px,2.14vw,34px)}
   .entry-options-five .entry-option:nth-child(4) h2{font-size:clamp(21px,1.91vw,31px)}
-  .entry-options-five .entry-kompass h2{max-width:10ch;line-height:1.04}
+  .entry-options-five .entry-kompass h2{line-height:1.04;hyphens:manual}
   .entry-options-five .entry-option-top svg{width:clamp(44px,4.2vw,65px)}
 }
 @media(max-width:1099px){

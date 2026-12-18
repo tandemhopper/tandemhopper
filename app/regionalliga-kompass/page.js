@@ -118,11 +118,14 @@ export default function Page(){
   }
   return <main className="site-page-rail kompass">
     <header><p className="eyebrow">REGIONALLIGA 2028/29</p><h1>Regionalliga-Kompass</h1><p>Stell deine vier Staffeln zusammen und schau, welche Auswärtsfahrten auf deinen Verein zukämen.</p></header>
-    <p><strong>Entwicklungsstand.</strong> Der Vereinsdatensatz ist noch nicht integriert. Eigene recherchierte Szenarien lassen sich als JSON laden.</p>
-    <details><summary>Tabellenstand · 111 Mannschaften aus sechs Ligen</summary><label>Liga <select value={standingLeague} onChange={e=>setStandingLeague(e.target.value)}>{[...new Set(standings.map(t=>t.league))].map(league=><option key={league}>{league}</option>)}</select></label><p>Tabellenstand laut Quelle vom {standings.find(t=>t.league===standingLeague).updated}. <a href={standings.find(t=>t.league===standingLeague).source}>Tabelle bei Sky Sport</a></p><ol>{standings.filter(t=>t.league===standingLeague).map(t=><li key={t.name} value={t.rank}>{t.name}</li>)}</ol><p>Die Tabellenübersicht wird separat angezeigt, solange die Stadionkoordinaten fehlen.</p></details>
+    <p><strong>Entwicklungsstand.</strong> Die Tabellenstände sind unten einsehbar. Für die Simulation kannst du einen Vereinsdatensatz mit Stadionkoordinaten als JSON laden.</p>
+    <details><summary>Tabellenstand · {standings.length} Mannschaften</summary><label>Liga <select value={standingLeague} onChange={e=>setStandingLeague(e.target.value)}>{[...new Set(standings.map(t=>t.league))].map(league=><option key={league}>{league}</option>)}</select></label><p>Tabellenstand laut Quelle vom {standings.find(t=>t.league===standingLeague).updated}. <a href={standings.find(t=>t.league===standingLeague).source}>Quelltabelle öffnen</a></p><ol>{standings.filter(t=>t.league===standingLeague).map(t=><li key={t.name} value={t.rank}>{t.name}</li>)}</ol><p>Die Tabellenübersicht wird separat angezeigt, solange die Stadionkoordinaten fehlen.</p></details>
     <details><summary>JSON-Format</summary><p>Eine Liste mit name, area, lat und lon pro Team. Dazu optional league, rank, oberligaArea (Oberliga-Gebiet), crest (HTTPS-URL), reserve (true für die berücksichtigten Lizenzliga-Zweitvertretungen) und derby (Liste exakter Mannschaftsnamen). Für area gelten die sechs unten aufgeführten Kategorien. Drittligisten zählen nur zu „3. Liga“, wenn sie im Szenario absteigen.</p></details>
     <label>Vereinsdatei <input type="file" accept=".json,application/json" onChange={async e=>{
-      try{const file=e.target.files[0];if(!file)return;const next=read(await file.text());setTeams(next);setPicked([]);setGroups([]);setFan('');setSwap('');setStatus(next.length+' Mannschaften geladen.');}
+      try{const file=e.target.files[0];if(!file)return;const next=read(await file.text()).map(team=>{
+        const row=standings.find(entry=>entry.name===team.name&&entry.league===team.league);
+        return row?{...team,rank:row.rank}:team;
+      });setTeams(next);setPicked([]);setGroups([]);setFan('');setSwap('');setStatus(next.length+' Mannschaften geladen.');}
       catch(error){setStatus(error.message);}
     }}/></label>
     <section><h2>Mannschaften auswählen</h2><p>{selected.length} von 80</p><ul>{counts.map(([area,n,max])=><li key={area}>{area} {n}/{max}</li>)}</ul>

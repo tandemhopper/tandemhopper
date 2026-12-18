@@ -1,0 +1,779 @@
+[
+  {
+    "name": "Viktoria Köln",
+    "rank": 1,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "Rot-Weiß Essen",
+    "rank": 2,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "MSV Duisburg",
+    "rank": 3,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "Alemannia Aachen",
+    "rank": 4,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "SV Wehen Wiesbaden",
+    "rank": 5,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "1. FC Saarbrücken",
+    "rank": 6,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "Hansa Rostock",
+    "rank": 7,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "TSG Hoffenheim II",
+    "rank": 8,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "FC Ingolstadt 04",
+    "rank": 9,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "SV Waldhof Mannheim",
+    "rank": 10,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "VfB Stuttgart II",
+    "rank": 11,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "Fortuna Düsseldorf",
+    "rank": 12,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "Preußen Münster",
+    "rank": 13,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "SV Meppen",
+    "rank": 14,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "Jahn Regensburg",
+    "rank": 15,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "SC Verl",
+    "rank": 16,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "Würzburger Kickers",
+    "rank": 17,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "SG Sonnenhof Großaspach",
+    "rank": 18,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "Fortuna Köln",
+    "rank": 19,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "TSV Havelse",
+    "rank": 20,
+    "league": "3. Liga",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/3-liga-tabelle"
+  },
+  {
+    "name": "Rot-Weiß Oberhausen",
+    "rank": 1,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "Borussia Dortmund II",
+    "rank": 2,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "Sportfreunde Siegen",
+    "rank": 3,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "Borussia Mönchengladbach II",
+    "rank": 4,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "FC Gütersloh",
+    "rank": 5,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "SC Paderborn 07 II",
+    "rank": 6,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "Bonner SC",
+    "rank": 7,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "1. FC Köln II",
+    "rank": 8,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "Hilden",
+    "rank": 9,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "1. FC Bocholt",
+    "rank": 10,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "Westfalia Rhynern",
+    "rank": 11,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "VfL Bochum 1848 II",
+    "rank": 12,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "FC Schalke 04 II",
+    "rank": 13,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "SV Bergisch Gladbach 09",
+    "rank": 14,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "SV Rödinghausen",
+    "rank": 15,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "SG Wattenscheid 09",
+    "rank": 16,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "SC Wiedenbrück",
+    "rank": 17,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "Sportfreunde Lotte",
+    "rank": 18,
+    "league": "Regionalliga West",
+    "updated": "13.12.2026",
+    "source": "https://sport.sky.de/regionalliga-west-tabelle"
+  },
+  {
+    "name": "FC Rot-Weiß Erfurt",
+    "rank": 1,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "Chemnitzer FC",
+    "rank": 2,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "Hallescher FC",
+    "rank": 3,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "Greifswalder SC",
+    "rank": 4,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "Erzgebirge Aue",
+    "rank": 5,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "BFC Dynamo",
+    "rank": 6,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "1. FC Lokomotive Leipzig",
+    "rank": 7,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "VSG Altglienicke",
+    "rank": 8,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "FC Carl Zeiss Jena",
+    "rank": 9,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "Magdeburg II",
+    "rank": 10,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "FSV Zwickau",
+    "rank": 11,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "BFC Preussen",
+    "rank": 12,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "BSG Chemie Leipzig",
+    "rank": 13,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "SV Babelsberg 03",
+    "rank": 14,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "FSV 63 Luckenwalde",
+    "rank": 15,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "Hertha BSC II",
+    "rank": 16,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "Tasmania Berlin",
+    "rank": 17,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "RSV Eintracht",
+    "rank": 18,
+    "league": "Regionalliga Nordost",
+    "updated": "12.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nordost-tabelle"
+  },
+  {
+    "name": "VfR Mannheim",
+    "rank": 1,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "Stuttgarter Kickers",
+    "rank": 2,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "SGV Freiberg",
+    "rank": 3,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "VfR Aalen",
+    "rank": 4,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "FC 08 Homburg",
+    "rank": 5,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "SV Eintracht Trier 05",
+    "rank": 6,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "Kickers Offenbach",
+    "rank": 7,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "TSV Steinbach",
+    "rank": 8,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "FSV Frankfurt",
+    "rank": 9,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "SC Freiburg II",
+    "rank": 10,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "SV Sandhausen",
+    "rank": 11,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "FC-Astoria Walldorf",
+    "rank": 12,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "Eintracht Frankfurt II",
+    "rank": 13,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "SSV Ulm 1846",
+    "rank": 14,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "KSV Hessen Kassel",
+    "rank": 15,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "1. FC Kaiserslautern II",
+    "rank": 16,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "Barockstadt Fulda-Lehnerz",
+    "rank": 17,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "1. FSV Mainz 05 II",
+    "rank": 18,
+    "league": "Regionalliga Südwest",
+    "updated": "06.12.2026",
+    "source": "https://sport.sky.de/regionalliga-suedwest-tabelle"
+  },
+  {
+    "name": "FC Memmingen",
+    "rank": 1,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "TSV 1860 München",
+    "rank": 2,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "TSV Buchbach",
+    "rank": 3,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "1. FC Nürnberg II",
+    "rank": 4,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "FV Illertissen",
+    "rank": 5,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "SpVgg Unterhaching",
+    "rank": 6,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "FC Bayern München II",
+    "rank": 7,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "FC Augsburg II",
+    "rank": 8,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "SpVgg Bayreuth",
+    "rank": 9,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "TSV Schwaben Augsburg",
+    "rank": 10,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "VfB Eichstätt",
+    "rank": 11,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "1. FC Schweinfurt 05",
+    "rank": 12,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "Wacker Burghausen",
+    "rank": 13,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "SC Eltersdorf",
+    "rank": 14,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "DJK Vilzing",
+    "rank": 15,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "SpVgg Ansbach",
+    "rank": 16,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "TSV Aubstadt",
+    "rank": 17,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "Landsberg",
+    "rank": 18,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "SpVgg Greuther Fürth II",
+    "rank": 19,
+    "league": "Regionalliga Bayern",
+    "updated": "05.12.2026",
+    "source": "https://sport.sky.de/regionalliga-bayern-tabelle"
+  },
+  {
+    "name": "Hannover 96 II",
+    "rank": 1,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "VfB Oldenburg",
+    "rank": 2,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "SV Drochtersen/Assel",
+    "rank": 3,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "SC Weiche Flensburg 08",
+    "rank": 4,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "1. FC Phönix Lübeck",
+    "rank": 5,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "Schöningen",
+    "rank": 6,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "Hamburger SV II",
+    "rank": 7,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "Kickers Emden",
+    "rank": 8,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "VfB Lübeck",
+    "rank": 9,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "SSV Jeddeloh II",
+    "rank": 10,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "SV Atlas Delmenhorst",
+    "rank": 11,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "Bremer SV",
+    "rank": 12,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "Eimsbütteler TV",
+    "rank": 13,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "FC St. Pauli II",
+    "rank": 14,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "Werder Bremen II",
+    "rank": 15,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "Hannoverscher SC",
+    "rank": 16,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "SV Todesfelde",
+    "rank": 17,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  },
+  {
+    "name": "Eintracht Norderstedt",
+    "rank": 18,
+    "league": "Regionalliga Nord",
+    "updated": "11.12.2026",
+    "source": "https://sport.sky.de/regionalliga-nord-tabelle"
+  }
+]

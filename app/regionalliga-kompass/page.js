@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react';
 
 import standings from './standings.json';
+import venues from './venues.json';
 
 const quotas={'3. Liga':4,Bayern:14,Nord:15,Nordost:14,Südwest:17,West:16};
 const rad=Math.PI/180;
@@ -83,7 +84,7 @@ function read(raw){
 const km=n=>Math.round(n).toLocaleString('de-DE')+' km';
 export default function Page(){
   const [standingLeague,setStandingLeague]=useState(standings[0].league);
-  const [teams,setTeams]=useState([]),[picked,setPicked]=useState([]),[groups,setGroups]=useState([]);
+  const [teams,setTeams]=useState(venues),[picked,setPicked]=useState([]),[groups,setGroups]=useState([]);
   const [protect,setProtect]=useState(true),[filter,setFilter]=useState(''),[fan,setFan]=useState(''),[swap,setSwap]=useState(''),[status,setStatus]=useState('');
   useEffect(()=>{
     try{
@@ -111,6 +112,7 @@ export default function Page(){
   }
   async function share(){
     const url=new URL(location.href);
+    url.searchParams.delete('_vercel_share');
     url.hash=encodeURIComponent(JSON.stringify({teams:teams.filter(t=>picked.includes(t.name)),groups:groups.map(g=>g.teams.map(t=>t.name)),fan}));
     history.replaceState(null,'',url);
     try{await navigator.clipboard.writeText(url.href);setStatus('Szenariolink kopiert.');}
@@ -118,19 +120,21 @@ export default function Page(){
   }
   return <main className="site-page-rail kompass">
     <header><p className="eyebrow">REGIONALLIGA 2028/29</p><h1>Regionalliga-Kompass</h1><p>Stell deine vier Staffeln zusammen und schau, welche Auswärtsfahrten auf deinen Verein zukämen.</p></header>
-    <p><strong>Entwicklungsstand.</strong> Die Tabellenstände sind unten einsehbar. Für die Simulation kannst du einen Vereinsdatensatz mit Stadionkoordinaten als JSON laden.</p>
+    <p><strong>Entwicklungsstand.</strong> Für {venues.length} Drittligisten sind Stadien hinterlegt. Weitere Teams mit Stadionkoordinaten kannst du als JSON ergänzen.</p>
     <details><summary>Tabellenstand · {standings.length} Mannschaften</summary><label>Liga <select value={standingLeague} onChange={e=>setStandingLeague(e.target.value)}>{[...new Set(standings.map(t=>t.league))].map(league=><option key={league}>{league}</option>)}</select></label><p>Tabellenstand laut Quelle vom {standings.find(t=>t.league===standingLeague).updated}. <a href={standings.find(t=>t.league===standingLeague).source}>Quelltabelle öffnen</a></p><ol>{standings.filter(t=>t.league===standingLeague).map(t=><li key={t.name} value={t.rank}>{t.name}</li>)}</ol><p>Die Tabellenübersicht wird separat angezeigt, solange die Stadionkoordinaten fehlen.</p></details>
     <details><summary>JSON-Format</summary><p>Eine Liste mit name, area, lat und lon pro Team. Dazu optional league, rank, oberligaArea (Oberliga-Gebiet), crest (HTTPS-URL), reserve (true für die berücksichtigten Lizenzliga-Zweitvertretungen) und derby (Liste exakter Mannschaftsnamen). Für area gelten die sechs unten aufgeführten Kategorien. Drittligisten zählen nur zu „3. Liga“, wenn sie im Szenario absteigen.</p></details>
     <label>Vereinsdatei <input type="file" accept=".json,application/json" onChange={async e=>{
       try{const file=e.target.files[0];if(!file)return;const next=read(await file.text()).map(team=>{
         const row=standings.find(entry=>entry.name===team.name&&entry.league===team.league);
         return row?{...team,rank:row.rank}:team;
-      });setTeams(next);setPicked([]);setGroups([]);setFan('');setSwap('');setStatus(next.length+' Mannschaften geladen.');}
+      });const merged=new Map(venues.map(team=>[team.name,team]));
+      next.forEach(team=>merged.set(team.name,team));
+      setTeams([...merged.values()]);setPicked([]);setGroups([]);setFan('');setSwap('');setStatus(next.length+' Mannschaften geladen.');}
       catch(error){setStatus(error.message);}
     }}/></label>
     <section><h2>Mannschaften auswählen</h2><p>{selected.length} von 80</p><ul>{counts.map(([area,n,max])=><li key={area}>{area} {n}/{max}</li>)}</ul>
     <label>Mannschaft, Liga oder Gebiet suchen <input value={filter} onChange={e=>setFilter(e.target.value)}/></label>
-    {!!teams.length&&<div className="choices">{teams.filter(t=>[t.name,t.league,t.area].join(' ').toLowerCase().includes(filter.toLowerCase())).map(t=><label key={t.name}><input type="checkbox" checked={picked.includes(t.name)} onChange={()=>toggle(t)}/> {t.name} · {t.league||t.area}{t.rank?' · Platz '+t.rank:''}</label>)}</div>}
+    {!!teams.length&&<div className="choices">{teams.filter(t=>[t.name,t.league,t.area].join(' ').toLowerCase().includes(filter.toLowerCase())).map(t=><label key={t.name}><input type="checkbox" checked={picked.includes(t.name)} onChange={()=>toggle(t)}/> {t.name} · {t.league||t.area}{t.rank?' · Platz '+t.rank:''}{t.stadium?' · '+t.stadium:''}{t.coordinateSource&&<> · <a href={t.coordinateSource}>Koordinatenquelle</a></>}</label>)}</div>}
     <label><input type="checkbox" checked={protect} onChange={e=>setProtect(e.target.checked)}/> Mehr als sieben Lizenzliga-Zweitvertretungen pro Staffel möglichst vermeiden</label>
     <button disabled={counts.some(([,n,max])=>n!==max)} onClick={()=>{setGroups(optimize(selected,protect));setSwap('');}}>Staffeln berechnen</button>
     </section>

@@ -1,9 +1,11 @@
 .kc-page{background:var(--paper);min-width:0}
 .kc-page .destination-cover--compass{min-height:0}
-.kc-page .destination-cover-inner{padding-block:clamp(28px,3.35vw,54px)}
-.kc-page .destination-cover-copy{gap:15px;max-width:min(100%,670px)}
-.kc-page .destination-cover h1{font-size:clamp(56px,6.45vw,96px);line-height:.9}
-.kc-page .destination-cover-description{font-size:clamp(15px,1.3vw,19px);max-width:51ch}
+.kc-page .destination-cover-inner{padding-block:22px}
+.kc-page .destination-cover-copy{gap:7px;max-width:100%}
+.kc-page .destination-cover h1{font-size:clamp(38px,4.35vw,62px);line-height:1}
+.kc-page .destination-cover h1>span{display:inline;margin-left:.14em}
+.kc-page .destination-cover-description{font-size:16px;max-width:65ch}
+.kc-page .destination-cover .destination-cover-cta{display:none}
 .kc-page .destination-cover-shade{background:linear-gradient(90deg,rgba(8,12,14,.91),rgba(8,12,14,.64) 39%,rgba(8,12,14,.07) 95%),linear-gradient(0deg,#1014167a,transparent 65%)}
 .kc-strip,.kc-shell,.kc-read{width:100%;max-width:var(--site-page-max,1536px);margin:auto;padding-inline:var(--site-page-gutter,48px)}
 .kc-strip{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-block:13px;font:700 15px/1.3 var(--cond);letter-spacing:.045em;text-transform:uppercase;border-bottom:1px solid var(--line)}
@@ -29,7 +31,7 @@
 .kc-shell :is(.kc-primary,.kc-secondary,.kc-share):hover:enabled{background:#841f18}
 .kc-shell .kc-share{display:flex;align-items:center;gap:8px}
 .kc-full{width:100%}
-.kc-top,.kc-flex,.kc-map-caption,.kc-venue,.kc-travel{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.kc-top,.kc-flex,.kc-map-caption,.kc-venue{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .kc-top{padding:15px 0}
 .kc-nav{display:flex;gap:clamp(14px,2.3vw,42px)}
 .kc-nav button{padding:14px 0;border-bottom:3px solid transparent;font:700 clamp(18px,1.6vw,23px)/1.1 var(--cond)}
@@ -68,9 +70,9 @@
 .kc-venue{flex-wrap:nowrap}
 .kc-venue a,.kc-ground a{white-space:nowrap;flex-shrink:0}
 .kc-venue select,.kc-ground select{font-size:13px;padding:7px;min-height:39px;height:auto;flex:1}
-.kc-travel,.kc-fan-stats{background:var(--paper);padding:16px}
-.kc-travel strong,.kc-fan-stats strong{font:800 clamp(28px,2.45vw,42px)/1 var(--cond);display:block}
-.kc-travel small,.kc-fan-stats small,.kc-list small,.kc-pick small{display:block;font:400 12px/1.4 var(--body);color:#555c60;margin-top:3px}
+.kc-fan-stats{background:var(--paper);padding:16px}
+.kc-fan-stats strong{font:800 clamp(28px,2.45vw,42px)/1 var(--cond);display:block}
+.kc-fan-stats small,.kc-list small,.kc-pick small{display:block;font:400 12px/1.4 var(--body);color:#555c60;margin-top:3px}
 .kc-small,.kc-note{font-size:13px;color:#52595b;line-height:1.55}
 .kc-swap{border-block:1px solid var(--line);padding:3px 0}
 .kc-swap summary,.kc-more summary{color:var(--red)}
@@ -144,16 +146,21 @@
 }
 @media(max-width:700px){
   .kc-strip,.kc-shell,.kc-read{padding-inline:16px}
-  .kc-page .destination-cover-inner{padding:30px 18px}
-  .kc-page .destination-cover h1{font-size:clamp(39px,12.9vw,76px)}
-  .kc-page .destination-cover-description{max-width:39ch;line-height:1.45}
+  .kc-page .destination-cover-inner{padding:16px 18px}
+  .kc-page .destination-cover h1{font-size:clamp(25px,8.35vw,45px)}
+  .kc-page .destination-cover-description{max-width:41ch;font-size:14px;line-height:1.35}
   .kc-page .destination-cover-shade{background:linear-gradient(90deg,#090f12d9,#0d141774),linear-gradient(0deg,#12171999,transparent 95%)}
   .kc-strip{font-size:13px;gap:3px 8px;padding-block:10px}
   .kc-top{padding:8px 0 12px;gap:9px}
-  .kc-nav{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%}
-  .kc-nav button{border:1px solid var(--line);background:#fff;padding:10px 2px;font-size:17px;min-height:44px}
+  .kc-nav{display:grid;grid-template-columns:1.23fr 1fr 1fr;gap:4px;flex:1;min-width:0}
+  .kc-nav button{border:1px solid var(--line);background:#fff;padding:10px 2px;font-size:clamp(13px,3.8vw,17px);min-height:44px}
   .kc-nav button[aria-current]{background:var(--red);color:white;border-color:var(--red)}
-  .kc-shell .kc-share{min-height:40px;width:100%;justify-content:center;font-size:16px;padding:9px}
+  .kc-shell .kc-share{min-height:44px;width:42px;justify-content:center;padding:0}
+  .kc-shell .kc-share span{display:none}
+  .kc-top{flex-wrap:nowrap;gap:5px}
+  .kc-strip{justify-content:center}
+  .kc-strip span:first-child{display:none}
+  .kc-map{height:clamp(350px,51svh,500px)}
   .kc-divisions{gap:4px;margin-bottom:9px}
   .kc-divisions button{padding:6px 2px;align-items:center;min-height:43px;border-left:1px solid var(--line);border-top:4px solid var(--club)}
   .kc-divisions b{font-size:18px}
@@ -166,8 +173,8 @@
   .kc-shell input[type=search],.kc-shell select,.kc-shell input[type=text]{font-size:16px}
   .kc-club-head select{font-size:22px}
   .kc-venue select,.kc-ground select{font-size:14px}
-  .kc-travel,.kc-fan-stats{padding:10px;gap:7px}
-  .kc-travel small,.kc-fan-stats small{font-size:11px}
+  .kc-fan-stats{padding:10px;gap:7px}
+  .kc-fan-stats small{font-size:11px}
   .kc-shell .kc-primary{font-size:16px;padding-inline:10px}
   .kc-search{grid-template-columns:100%}
   .kc-shell h2{font-size:26px}
@@ -189,5 +196,44 @@
   .kc-shell,.kc-strip{padding-inline:10px}
   .kc-panel{padding:12px}
   .kc-fan-stats strong{font-size:19px}
-  .kc-travel .kc-primary{width:100%}
+}
+
+.kc-shell #kc-current{scroll-margin-top:calc(var(--th-header-height,86px) + 10px)}
+.kc-map-caption .kc-text{color:var(--ink);font-weight:700;text-align:left}
+.kc-actions,.kc-modes,.kc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kc-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.kc-settings{display:flex;flex-direction:column;gap:14px}
+.kc-settings p,.kc-goal small{font-size:14px;line-height:1.55;color:#51585a}
+.kc-settings .kc-label{color:var(--red)}
+.kc-goal{border-bottom:1px solid var(--line);padding-bottom:13px;font-size:16px}
+.kc-goal small{display:block;margin-top:3px}
+.kc-settings label.kc-goal{align-items:flex-start;gap:13px}
+.kc-settings .kc-goal input{margin-top:3px}
+.kc-settings .kc-method{justify-content:space-between;font-weight:600}
+.kc-method select{width:auto;font-weight:400}
+.kc-modes button{min-height:44px;border:1px solid var(--line);border-radius:4px;font:700 18px var(--cond)}
+.kc-modes button[aria-pressed=true]{color:white;background:var(--red);border-color:var(--red)}
+.kc-duels{list-style:none;padding:0;margin:0}
+.kc-duels li{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.kc-duels li span:nth-child(2){flex:1}
+.kc-duels button{width:38px;min-height:38px;color:var(--red);font-size:23px}
+.kc-routes{border-top:1px solid var(--line)}
+.kc-routes>summary{color:#4d5356}
+.kc-routes[open]>*+*{margin-top:12px}
+.kc-info{margin-top:18px;border-top:1px solid var(--line)}
+.kc-info>summary{font:700 20px/1.2 var(--cond);padding-block:15px}
+.kc-team .kc-list li button small{white-space:normal;flex-shrink:0;max-width:39%;margin-block:0}
+.kc-team .kc-list:not(.kc-trips){max-height:430px}
+@media(max-width:850px){
+  .kc-rules{grid-template-columns:100%}
+  .kc-team .kc-list:not(.kc-trips){max-height:none}
+}
+@media(max-width:580px){
+  .kc-pair{grid-template-columns:100%}
+  .kc-actions button{padding-inline:6px;font-size:16px}
+  .kc-map-caption{gap:0;align-items:start;flex-direction:column}
+  .kc-map-caption .kc-text{min-height:26px;font-size:14px}
+  .kc-settings .kc-method{flex-wrap:wrap}
+  .kc-modes button{font-size:16px}
+  .kc-page .destination-cover-eyebrow{font-size:12px}
 }

@@ -175,13 +175,13 @@ export function parseGrounds(key,grounds){
 export function encode({groups,fan,choices,flags,extra,road,manual,up=[]}) {
   const ids=groups.flat()
   const grounds=ids.filter(i=>choices[i]).map(i=>code(i)+choices[i]).join('')
-  return ['1',ids.map(code).join(''),code(fan),grounds,flags,extra.flat().map(code).join(''),Number(road),Number(manual),up.map(code).join('')].join('.')
+  return ['2',ids.map(code).join(''),code(fan),grounds,flags,extra.flat().map(code).join(''),Number(road),Number(manual),up.map(code).join('')].join('.')
 }
 export function decode(raw,teams,grounds) {
   if(typeof raw!=='string' || raw.length>600 || /[^.a-z0-9]/.test(raw)) throw Error('Link')
   const parts=raw.split('.')
   const [v,s,f,p,options,d,r,m,u]=parts
-  if(parts.length!==9 || u.length>8 || u.length%2 || v!=='1' || s.length!==160 || f.length!==2 || p.length%3 ||
+  if(parts.length!==9 || u.length>8 || u.length%2 || !['1','2'].includes(v) || s.length!==160 || f.length!==2 || p.length%3 ||
     !/^[0-7]$/.test(options) || d.length%4 || d.length>80 || !/^[01]$/.test(r) || !/^[01]$/.test(m)) throw Error('Format')
   const ids=s.match(/../g).map(read),fan=read(f)
   if(!eligible(ids,teams) || !ids.includes(fan)) throw Error('Teilnehmer')
@@ -191,6 +191,10 @@ export function decode(raw,teams,grounds) {
     const id=read(entry.slice(0,2)), g=+entry[2]
     if(!ids.includes(id) || choices[id] || !grounds[id][g]) throw Error('Stadion')
     choices[id]=g
+  }
+  // Four reserve pitches were listed first in the original preview.
+  if(v==='1') for(const id of [211,215,244,327]) if(ids.includes(id)){
+    choices[id]=choices[id]?0:1
   }
   const extra=[]
   for(const entry of d.match(/..../g)||[]){

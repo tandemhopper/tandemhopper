@@ -8,7 +8,7 @@ import './kompass.css'
 
 export const metadata={
   title:'Regionalliga-Kompass · Das Kompassmodell simulieren',
-  description:'Stell deine vier Regionalligen zusammen. Schau auf der Karte nach, welche Derbys bleiben und wie weit du mit deinem Verein auswärts fährst.',
+  description:'Stell vier Regionalligen zusammen, teste die Kriterien des Kompassmodells und sieh auf der Deutschlandkarte, welche Derbys bleiben.',
   alternates:{canonical:'/regionalliga-kompass'}
 }
 export const revalidate=300
@@ -38,15 +38,15 @@ function Notes(){
       <p>Unsere Momentaufnahme nutzt die Tabellen 2026/27. Die Plätze 17 bis 20 der 3. Liga und die Regionalligisten ab Rang 1 bis zum jeweiligen Kontingent sind ausgewählt. Die Spitzenreiter bleiben bewusst im Feld. Das ist ein Gedankenspiel, keine Qualifikationsprognose. Das Modell prüft die Kontingente und erlaubt dir auch freie Szenarien.</p>
       <p>Den heutigen Status der Ersten schreiben wir zunächst fort. Für einzelne Reserven kannst du eine künftige Lizenzliga-Zugehörigkeit annehmen. Im Namen von Jeddeloh II steht die römische Zahl für den Ort. Dritte Mannschaften haben wir aus der Auswahl ausgeschlossen.</p>
       <p>Bei mehreren Spielorten verwenden wir den ermittelten Regelspielort oder, wenn die Reihenfolge unklar ist, den ersten Saison-Eintrag bei Europlan. Für Havelse setzen wir im Regionalliga-Szenario das Wilhelm-Langrehr-Stadion in Garbsen an. Du kannst Spielorte wechseln. Standorte sind Näherungswerte am Ground, keine Eingänge zum Gästeblock.</p>
-      <p>Die Straßendaten stammen aus dem Autoprofil von OSRM auf Basis von OpenStreetMap. Die Startauswahl nutzt eine gespeicherte Berechnung. Für geänderte Felder oder Spielorte fragt unser Server die Stadionkoordinaten neu ab. Wenn das scheitert, rechnen wir durchgehend mit Luftlinie. Die Karte verbindet die Stadien direkt.</p>
+      <p>Die Straßendaten stammen aus dem Autoprofil von OSRM auf Basis von OpenStreetMap. Die Startauswahl nutzt eine gespeicherte Berechnung. Unter „Regeln testen“ kannst du auch die Luftlinie wählen. Für geänderte Felder oder Spielorte fragt unser Server die Stadionkoordinaten neu ab. Wenn das scheitert, rechnen wir durchgehend mit Luftlinie. Bei eng benachbarten Stadien verschieben wir die Wappen zur besseren Lesbarkeit.</p>
       <p>Für die Saison addieren wir 19 Hin- und Rückfahrten ab dem eigenen Stadion. Ein geteilter Ground kostet null Kilometer. Den Vergleich mit der heutigen Liga rechnen wir wegen der unterschiedlichen Staffelgrößen immer pro Auswärtsspiel und als Luftlinie.</p>
       <details><summary>Optimierung und Gewichtung</summary>
         <p>Wir testen zwölf geografische Startaufteilungen und tauschen jeweils das Paar mit der größten Verbesserung, bis kein Tausch mehr hilft oder 100 Schritte erreicht sind. Pro Gegnerpaar zählt der Mittelwert beider Richtungen. Diese Suche garantiert kein globales Minimum.</p>
-        <p>Eigene Zuschläge in der Zielfunktion sind 850 je getrenntem Derby, 6.000 je Zweiter über sieben und 4.000 je zusätzlicher Staffel eines Oberligagebiets über zwei. Sie zählen nur bei der Einteilung und erscheinen nie in deinen gefahrenen Kilometern. Du kannst sie abschalten. Die Himmelsrichtungen sind unsere Bezeichnungen.</p>
+        <p>Eigene Zuschläge in der Zielfunktion sind 850 je getrenntem Derby, 6.000 je Zweiter über sieben und 4.000 je zusätzlicher Staffel eines Oberligagebiets über zwei. Sie ändern ausschließlich die Einteilung. Du kannst sie abschalten. Die Himmelsrichtungen sind unsere Bezeichnungen.</p>
         <p>Unsere Derbyliste ist eine redaktionelle Auswahl. Gebiete der höherklassigen Teams sind nach Verband und regionaler Zuordnung angenähert. Besonders in Bayern und im Nordosten können sich Grenzen verschieben. Die offizielle Berechnungsformel steht uns nicht zur Verfügung.</p>
       </details>
       <details><summary>Alle Tabellen, Spielorte und Wappen</summary>
-        <p>Stichtag 18.12.2026. Die beiden Bayernligen sind vom 16.12.2026. Es gibt keine automatische Live-Aktualisierung. Wappen und Stadionseiten werden von Europlan geladen. Alle Rechte an den Vereinszeichen liegen bei den jeweiligen Rechteinhabern.</p>
+        <p>Alle 20 Ligatabellen wurden am 18.12.2026 abgeglichen. Es gibt keine automatische Live-Aktualisierung. Wappen und Stadionseiten werden von Europlan geladen. Alle Rechte an den Vereinszeichen liegen bei den jeweiligen Rechteinhabern.</p>
         <ul>{leagues.map(l=><li key={l.name}><b>{l.name}</b> · <a href={l.table}>Tabelle</a> · <a href={l.venues}>Spielorte</a> · {l.checked}</li>)}</ul>
       </details>
     </div>
@@ -56,11 +56,11 @@ function Notes(){
 export default async function Page(){
   const story=await getArticleBySlug('regionalliga-kompassmodell-auswaertsfahrten')
   return <><Header/><main className="destination-shell kc-page">
-    <DestinationCover variant="compass" eyebrow="TANDEMHOPPER / SIMULATOR 2028/29"
-      title="REGIONALLIGA" accent="KOMPASS" description="Bleibt das Derby? Wie weit geht’s auswärts? Stell deine vier Staffeln zusammen und rechne die Saison für deinen Verein durch."
+    <DestinationCover variant="compass" eyebrow="SIMULATOR · SAISON 2028/29"
+      title="REGIONALLIGA" accent="KOMPASS" description="Wähle deine 80 Teams, teste die DFB-Kriterien und berechne vier Staffeln."
       photo="https://cdn.sanity.io/images/90kx3kio/production/18b963f819e1bd364d77fd3354930ba572326182-3072x2557.jpg?w=1800&auto=format&q=82"
       position="center 48%" target="simulator" action="ZUM SIMULATOR"/>
-    <div className="kc-strip"><span>80 Teams · 4 Staffeln · 19 Auswärtsfahrten</span><span>Simulation · Tabellenstand 16.–18.12.2026</span></div>
+    <div className="kc-strip"><span>4 Staffeln mit je 20 Teams</span><span>Tabellenstand 18.12.2026 · Simulation</span></div>
     <Simulator><Notes/></Simulator>
     {story&&<div className="kc-read"><a href={'/geschichten/'+story.slug}>{story.title} →</a></div>}
   </main><Footer/></>

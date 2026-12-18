@@ -66,7 +66,7 @@ function spread(points,original,size,L) {
   }
 }
 
-export default function LeagueMap({teams,groups,filter,fan,lines,onChoose}){
+export default function LeagueMap({teams,groups,filter,fan,onChoose}){
   const element=useRef(null), api=useRef(null), choose=useRef(onChoose)
   const [ready,setReady]=useState(false),[error,setError]=useState(false),[attempt,setAttempt]=useState(0)
   useEffect(()=>{choose.current=onChoose},[onChoose])
@@ -99,9 +99,6 @@ export default function LeagueMap({teams,groups,filter,fan,lines,onChoose}){
       spread(points,original,size+1,L)
       show.forEach(({team,k},i)=>{
         const pos=map.layerPointToLatLng(points[i])
-        if(lines && team.id!==fan) L.polyline([point(teams[fan]),coords[i]],{
-          color:colors[k],opacity:.55,weight:1.75,interactive:false,dashArray:'5 4'
-        }).addTo(layer)
         if(points[i].distanceTo(original[i])>4) L.polyline([coords[i],pos],{
           color:'#313b43',opacity:.68,weight:1.3,interactive:false
         }).addTo(layer)
@@ -123,12 +120,23 @@ export default function LeagueMap({teams,groups,filter,fan,lines,onChoose}){
       draw()
     }
     api.current.fit=fit
-    fit()
+    const key=coords.map(c=>c.join(',')).join('|')
+    if(api.current.bounds===key){
+      const selected=point(teams[fan])
+      if(!map.getBounds().contains(selected)) map.panTo(selected,{animate:false})
+      draw()
+    }else{
+      api.current.bounds=key
+      fit()
+    }
     map.on('zoomend',draw)
-    const observer=new ResizeObserver(fit)
+    const observer=new ResizeObserver(([entry])=>{
+      const {width,height}=entry.contentRect
+      if(width!==map.getSize().x || height!==map.getSize().y) fit()
+    })
     observer.observe(element.current)
     return ()=>{observer.disconnect();map.off('zoomend',draw);map.removeLayer(layer)}
-  },[teams,groups,filter,fan,lines,ready])
+  },[teams,groups,filter,fan,ready])
   return <div className="kc-map-wrap">
     <div ref={element} className="kc-map" role="region" aria-label="Deutschlandkarte mit Vereinswappen"/>
     {error?<div className="kc-map-error">Die Karte konnte nicht geladen werden. Die Staffellisten bleiben verfügbar.

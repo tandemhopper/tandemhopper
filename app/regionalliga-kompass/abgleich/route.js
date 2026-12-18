@@ -1,17 +1,12 @@
-// Temporary preview check of the public season maps used for venue matching.
-export const dynamic = 'force-dynamic';
-const leagueIds = [21,23,654,24,640,2900,35,641,642,27,4863,34,56,55,2901,30,31,33,3010,5381];
-export async function GET(request) {
-  if (process.env.VERCEL_ENV !== 'preview') return new Response(null, {status:404});
-  const league = Number(new URL(request.url).searchParams.get('league'));
-  if (!Number.isInteger(league) || !leagueIds[league]) return new Response(null,{status:400});
-  const url = 'https://www.europlan-online.de/index.php?id=' + leagueIds[league] + '&s=liga';
-  try {
-    const response = await fetch(url, {next:{revalidate:86400}, signal:AbortSignal.timeout(14000)});
-    const html = await response.text();
-    const rows = html.split(/\r?\n/).filter(line => /\b(?:4[7-9]|5[0-5])\.\d{3,}|Image: Wappen|alt="Wappen|LatLng|marker|stadionname/i.test(line));
-    return Response.json({status:response.status, title:html.match(/<title>([^<]+)/i)?.[1], length:html.length,rows:rows.map(line=>line.trim().slice(0,600)).slice(0,100)});
-  } catch (error) {
-    return Response.json({error:error.message});
-  }
+// Verify default route availability in the preview before including the distances.
+export const dynamic='force-dynamic';
+const coordinates='9.933035,49.767088;9.393021,48.980365;6.943724,50.917496;9.601806,52.408861;6.85446,51.493542;7.454218,51.492853;8.026071,50.852626;6.44906,51.176437;8.388062,51.891756;8.711042,51.730803;7.084122,50.748106;6.905668,50.908299;6.95147,51.162499;6.609735,51.857272;7.867925,51.638004;7.171956,51.522137;7.067567,51.55922;7.119892,50.993919;8.506637,52.24952;7.118733,51.485672;11.037094,50.960372;12.945646,50.842165;11.96218,51.465364;13.414757,54.090573;12.711139,50.597649;13.476148,52.540606;12.419281,51.302833;14.036022,52.366518;11.583221,50.916154;11.670784,52.125531;12.519383,50.728576;13.354826,52.432637;12.307657,51.358229;13.094748,52.399139;8.499641,49.479237;9.188351,48.753993;9.20356,49.134918;10.072178,48.840571;7.355042,49.316148;6.647943,49.768308;8.798746,50.094707;8.190319,50.741194;8.723316,50.128007;7.892904,47.98883;8.647678,49.3321;8.642297,49.315159;8.681871,50.006332;10.009539,48.404504;9.484029,51.298759;7.776427,49.434608;9.665356,50.540078;10.165229,47.97915;11.574646,48.110962;12.275805,48.314882;11.131017,49.435887;10.092316,48.217953;11.615853,48.073721;11.574446,48.110962;10.875971,48.355351;11.587186,49.945338;10.876171,48.355351;11.192279,48.887767;10.202951,50.05127;12.836371,48.178957;10.994847,49.55621;9.7729,52.37661;8.206428,53.129592;9.380264,53.703846;9.406829,54.760405;10.68135,53.858247;10.954418,52.143547;9.969664,53.587385;7.203389,53.379196;10.668875,53.881114;8.058036,53.091199;8.643097,53.038471;8.794448,53.086627;10.098023,53.581169;9.977202,53.676998;8.842964,53.063681';
+export async function GET(){
+  if(process.env.VERCEL_ENV!=='preview') return new Response(null,{status:404});
+  const response=await fetch('https://router.project-osrm.org/table/v1/driving/'+coordinates+'?annotations=distance&generate_hints=false',{
+    headers:{'User-Agent':'Tandemhopper Regionalliga-Kompass (https://tandemhopper.de)'},signal:AbortSignal.timeout(20000),next:{revalidate:604800}
+  });
+  const result=await response.json();
+  if(!result.distances)return Response.json({status:response.status,code:result.code,error:result.message});
+  return Response.json({snaps:result.sources.map(p=>Math.round(p.distance)),distances:result.distances.map(r=>r.map(m=>m===null?null:Math.round(m/100)))});
 }

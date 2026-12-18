@@ -16,14 +16,24 @@ function optimize(teams,protect){
     const order=teams.map((_,i)=>i).sort((a,b)=>projected(teams[a])-projected(teams[b]));
     const groups=Array.from({length:4},(_,i)=>order.slice(i*20,i*20+20));
     const reserves=i=>groups[i].filter(j=>teams[j].reserve).length;
+    const territoryPenalty=n=>5000*Math.max(0,n-2);
+    const territories=()=>groups.map(g=>g.reduce((map,i)=>{const area=teams[i].oberligaArea;if(area)map.set(area,[...(map.get(area)||[]),i]);return map;},new Map()));
     const penalty=n=>protect?100000*Math.max(0,n-7):0;
     for(let pass=0;pass<150;pass++){
       let move,delta=-1e-8;
+      const areas=territories();
+      const spread=(area,g,k)=>{
+        if(!area)return 0;
+        const before=areas.filter(m=>m.has(area)).length;
+        const after=before-Number(areas[g].get(area)?.length===1)+Number(!areas[k].has(area));
+        return territoryPenalty(after)-territoryPenalty(before);
+      };
       for(let g=0;g<4;g++)for(let k=g+1;k<4;k++){
         const rg=reserves(g),rk=reserves(k);
         for(const a of groups[g])for(const b of groups[k]){
           const change=Number(teams[b].reserve)-Number(teams[a].reserve);
           let cost=penalty(rg+change)+penalty(rk-change)-penalty(rg)-penalty(rk);
+          if(teams[a].oberligaArea!==teams[b].oberligaArea)cost+=spread(teams[a].oberligaArea,g,k)+spread(teams[b].oberligaArea,k,g);
           for(const j of groups[g])if(j!==a)cost+=weights[b][j]-weights[a][j];
           for(const j of groups[k])if(j!==b)cost+=weights[a][j]-weights[b][j];
           if(cost<delta){delta=cost;move=[g,k,a,b];}
@@ -35,7 +45,9 @@ function optimize(teams,protect){
       groups[k][groups[k].indexOf(b)]=a;
     }
     const value=groups.reduce((sum,g,i)=>sum+penalty(reserves(i))+g.reduce((s,a,j)=>s+g.slice(j+1).reduce((v,b)=>v+weights[a][b],0),0),0);
-    if(value<score){score=value;best=groups;}
+    const areas=territories();
+    const total=value+[...new Set(areas.flatMap(m=>[...m.keys()]))].reduce((s,area)=>s+territoryPenalty(areas.filter(m=>m.has(area)).length),0);
+    if(total<score){score=total;best=groups;}
   }
   const pending=best.map(g=>g.map(i=>teams[i]));
   const average=(g,key)=>g.reduce((s,t)=>s+t[key],0)/g.length;
@@ -94,7 +106,7 @@ export default function Page(){
   return <main className="site-page-rail kompass">
     <header><p className="eyebrow">REGIONALLIGA 2028/29</p><h1>Regionalliga-Kompass</h1><p>Stell deine vier Staffeln zusammen und schau, welche Auswärtsfahrten auf deinen Verein zukämen.</p></header>
     <p><strong>Entwicklungsstand.</strong> Der Vereinsdatensatz ist noch nicht integriert. Eigene recherchierte Szenarien lassen sich als JSON laden.</p>
-    <details><summary>JSON-Format</summary><p>Eine Liste mit name, area, lat und lon pro Team. Dazu optional league, rank, crest (HTTPS-URL), reserve (true für die berücksichtigten Lizenzliga-Zweitvertretungen) und derby (Liste exakter Mannschaftsnamen). Für area gelten die sechs unten aufgeführten Kategorien. Drittligisten zählen nur zu „3. Liga“, wenn sie im Szenario absteigen.</p></details>
+    <details><summary>JSON-Format</summary><p>Eine Liste mit name, area, lat und lon pro Team. Dazu optional league, rank, oberligaArea (Oberliga-Gebiet), crest (HTTPS-URL), reserve (true für die berücksichtigten Lizenzliga-Zweitvertretungen) und derby (Liste exakter Mannschaftsnamen). Für area gelten die sechs unten aufgeführten Kategorien. Drittligisten zählen nur zu „3. Liga“, wenn sie im Szenario absteigen.</p></details>
     <label>Vereinsdatei <input type="file" accept=".json,application/json" onChange={async e=>{
       try{const file=e.target.files[0];if(!file)return;const next=read(await file.text());setTeams(next);setPicked([]);setGroups([]);setFan('');setSwap('');setStatus(next.length+' Mannschaften geladen.');}
       catch(error){setStatus(error.message);}
@@ -115,7 +127,7 @@ export default function Page(){
       {!!trips.length&&<><p>{trips.length} Auswärtsspiele · {km(trips.reduce((s,[,d])=>s+2*d,0))} insgesamt für Hin- und Rückwege als Luftlinie</p><ol>{trips.map(([t,d])=><li key={t.name}>{t.name} · {km(d)} einfach</li>)}</ol></>}
     </section>}
     <p role="status">{status}</p>
-    <article><h2>Was sich für Auswärtsfahrer ändert</h2><p>Vier Meister sollen ab 2028/29 direkt aufsteigen. Für Fans entscheidet die neue Einteilung auch darüber, welche vertrauten Duelle bleiben und welche Stadien auf einmal mit auf dem Auswärtsplan stehen. Weil die Staffeln jährlich neu zugeschnitten werden können, kann sich die Antwort jedes Jahr ändern.</p><h3>Regeln und Modellannahmen</h3><p>Die Startkontingente stammen aus dem DFB-Antrag. Die bisherigen Träger sollen bis 1. Juli 2027 festlegen, wie sie ihre Plätze vergeben. Zweitvertretungen von Drittligisten der Zielspielzeit sind dem Antrag zufolge ausgeschlossen. Die Auswahl setzt voraus, dass die eingegebenen Teams sportlich qualifiziert und zugelassen wären.</p><p>Der Simulator optimiert paarweise Stadion-Luftlinien mit mehreren Startlösungen und Tauschen. Ein als Derby eingetragenes Paar erhält im Modell einen Bonus von 120 km. Die optionale Zweitvertretungsregel bewertet jeden Platz über sieben mit einem hohen Malus. Der DFB-Antrag eröffnet hier eine Sonderregelung. Die Optimierung garantiert kein globales Minimum. Manuelle Tausche können die Fahrleistung erhöhen.</p><p><a href="https://assets.dfb.de/uploads/000/342/010/original_2026-12-04_Antragspaket_AO_DFB-Bundestag_18.12.2026.pdf#page=7">DFB-Antragspaket zum Bundestag</a></p></article>
+    <article><h2>Was sich für Auswärtsfahrer ändert</h2><p>Der DFB-Bundestag hat das Kompassmodell am 18. Dezember 2026 beschlossen. Ab 2028/29 steigen alle vier Meister direkt auf. Für Fans entscheidet die neue Einteilung auch darüber, welche vertrauten Duelle bleiben und welche Stadien auf einmal mit auf dem Auswärtsplan stehen. Weil die Staffeln jährlich neu zugeschnitten werden können, kann sich die Antwort jedes Jahr ändern.</p><h3>Regeln und Modellannahmen</h3><p>Die Startkontingente stammen aus dem DFB-Antrag. Die bisherigen Träger sollen bis 1. Juli 2027 festlegen, wie sie ihre Plätze vergeben. Zweitvertretungen von Drittligisten der Zielspielzeit sind dem Antrag zufolge ausgeschlossen. Die Auswahl setzt voraus, dass die eingegebenen Teams sportlich qualifiziert und zugelassen wären.</p><p>Der DFB nennt als Ziel höchstens zwei Staffeln je Oberliga-Gebiet. Der Simulator bewertet jede weitere Staffel bei eingetragenem Gebiet mit einem Malus von 5.000 km. Der Simulator optimiert paarweise Stadion-Luftlinien mit mehreren Startlösungen und Tauschen. Ein als Derby eingetragenes Paar erhält im Modell einen Bonus von 120 km. Die optionale Zweitvertretungsregel bewertet jeden Platz über sieben mit einem hohen Malus. Der DFB-Antrag eröffnet hier eine Sonderregelung. Die Optimierung garantiert kein globales Minimum. Manuelle Tausche können die Fahrleistung erhöhen.</p><p><a href="https://assets.dfb.de/uploads/000/342/010/original_2026-12-04_Antragspaket_AO_DFB-Bundestag_18.12.2026.pdf#page=7">DFB-Antragspaket zum Bundestag</a> · <a href="https://www.dfb.de/news/faq-das-bedeutet-das-kompassmodell/">DFB-FAQ zum beschlossenen Modell</a></p></article>
     <style jsx>{`
       .kompass{padding-block:36px 64px;line-height:1.55}.kompass header{background:#151919;color:white;padding:clamp(20px,5vw,64px)}h1,h2,h3{font-family:var(--cond)}h1{font-size:clamp(48px,8vw,100px);line-height:.9;margin:0}h2{font-size:36px;margin-bottom:8px}section{border-block-start:1px solid var(--line);margin-top:24px;padding-top:12px}label{display:block;margin-block:8px}button,input,select{font:inherit;max-width:100%}button{cursor:pointer;padding:6px 12px;border:1px solid var(--line);background:white;color:var(--ink)}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true]{background:var(--red);color:white}.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.groups article,.choices{background:var(--paper);padding:12px}.choices{max-height:300px;overflow:auto}.map{position:relative;max-width:620px;aspect-ratio:1/1.1;background:#e8efeb;background-image:linear-gradient(#cbd8ce 1px,transparent 1px),linear-gradient(90deg,#cbd8ce 1px,transparent 1px);background-size:10% 10%;margin-block:16px}.map button{position:absolute;transform:translate(-50%,-50%);width:29px;height:29px;border:2px solid;padding:2px;border-radius:50%;font-size:10px}.map button:hover,.map button:focus-visible{z-index:1}.map img{object-fit:contain}.kompass article a{text-decoration:underline}
     `}</style>

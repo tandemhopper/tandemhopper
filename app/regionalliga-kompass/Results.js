@@ -101,7 +101,7 @@ export default function Results({teams,result,fanView,openTrips,openMap,select,s
         <LeagueMap teams={teams} groups={groups} filter={fanView?index:filter} fan={fan} lines={fanView} onChoose={choose}/>
         <div className="kc-map-caption">
           <button className="kc-text" onClick={()=>document.getElementById('kc-current')?.scrollIntoView({block:'start'})}>{home.name} · Staffel {directions[index]} ↓</button>
-          {fanView?<span>Die Linien verbinden die Stadien direkt. Die Straßenroute findest du unter „Anfahrt planen“.</span>:
+          {fanView?<span>Die Linien verbinden die Stadien. Über „Anfahrt planen“ öffnest du die Straßenroute.</span>:
             <b>{road?'Straßenkilometer':'Luftlinie'} · {manual?'Manuell getauscht':'Berechnet'}</b>}
         </div>
       </div>

@@ -75,7 +75,7 @@ export default function LeagueMap({teams,groups,filter,fan,lines,onChoose}){
     leaflet().then(L=>{
       if(!live) return
       instance=L.map(element.current,{scrollWheelZoom:false,zoomSnap:.25,zoomDelta:.75,
-        minZoom:4,maxZoom:17,attributionControl:true,preferCanvas:true})
+        minZoom:4,maxZoom:17,attributionControl:true,preferCanvas:false})
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
         maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(instance)
@@ -91,6 +91,7 @@ export default function LeagueMap({teams,groups,filter,fan,lines,onChoose}){
     const coords=show.map(({team})=>point(team))
     const layer=L.layerGroup().addTo(map)
     const draw=()=>{
+      if(api.current?.map!==map) return
       layer.clearLayers()
       const small=map.getSize().x<500
       const size=map.getZoom()>=8 || filter!==-1 ? 32 : small?22:26
@@ -119,6 +120,7 @@ export default function LeagueMap({teams,groups,filter,fan,lines,onChoose}){
       })
     }
     const fit=()=>{
+      if(api.current?.map!==map) return
       map.invalidateSize({animate:false})
       const padding=map.getSize().x<500?34:45
       map.fitBounds(coords,{padding:[padding,padding],maxZoom:12,animate:false})

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import KompassIcon from '../components/KompassIcon'
 import EntryPhotography, {EntryMotionToggle,EntryPhotoCaption} from '../components/EntryPhotography'
 import {getLandingPhotos} from '../lib/landingPhotos'
 
@@ -38,6 +39,7 @@ export default async function Landing(){
           <summary><span className="entry-menu-icon" aria-hidden="true"><i/><i/><i/></span><span>MENÜ</span></summary>
           <nav className="entry-menu-panel" aria-label="Hauptnavigation">
             {destinations.map(item=><Link key={item.href} href={item.href} prefetch={false}>{item.title}<span aria-hidden="true">↗</span></Link>)}
+            <Link href="/regionalliga-kompass" prefetch={false}>Regionalliga-Kompass <span aria-hidden="true">↗</span></Link>
             <Link href="/geschichten" prefetch={false}>Alle Geschichten <span aria-hidden="true">↗</span></Link>
             <Link href="/ueber-uns" prefetch={false}>Über uns <span aria-hidden="true">↗</span></Link>
             <EntryMotionToggle/>
@@ -59,6 +61,12 @@ export default async function Landing(){
             <span className="entry-arrow" aria-hidden="true">↗</span>
           </Link>)}
         </nav>
+        <Link className="entry-kompass" href="/regionalliga-kompass" prefetch={false}>
+          <KompassIcon/>
+          <strong>Regionalliga-Kompass</strong>
+          <span>Vier Staffeln zusammenstellen und deine Auswärtsfahrten berechnen.</span>
+          <b aria-hidden="true">↗</b>
+        </Link>
       </div>
       <div className="entry-bottom"><EntryPhotoCaption/><a className="entry-scroll" href="#projekt">DAS PROJEKT <span aria-hidden="true">↓</span></a></div>
       </EntryPhotography>

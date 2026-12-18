@@ -30,6 +30,7 @@
 .kc-shell :is(.kc-secondary,.kc-share){background:#161b1f}
 .kc-shell :is(.kc-primary,.kc-secondary,.kc-share):hover:enabled{background:#841f18}
 .kc-shell .kc-share{display:flex;align-items:center;gap:8px}
+.kc-shell .kc-share-short{display:none}
 .kc-full{width:100%}
 .kc-top,.kc-flex,.kc-map-caption,.kc-venue{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .kc-top{padding:15px 0}
@@ -152,10 +153,11 @@
   .kc-page .destination-cover-shade{background:linear-gradient(90deg,#090f12d9,#0d141774),linear-gradient(0deg,#12171999,transparent 95%)}
   .kc-strip{font-size:13px;gap:3px 8px;padding-block:10px}
   .kc-top{padding:8px 0 12px;gap:9px}
-  .kc-nav{display:grid;grid-template-columns:1.23fr 1fr 1fr;gap:4px;flex:1;min-width:0}
+  .kc-nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:1;min-width:0}
   .kc-nav button{border:1px solid var(--line);background:#fff;padding:10px 2px;font-size:clamp(13px,3.8vw,17px);min-height:44px}
   .kc-nav button[aria-current]{background:var(--red);color:white;border-color:var(--red)}
-  .kc-shell .kc-share{min-height:44px;width:42px;justify-content:center;padding:0}
+  .kc-shell .kc-share{min-height:92px;width:60px;justify-content:center;flex-direction:column;padding:0}
+  .kc-shell .kc-share span.kc-share-short{display:inline;font-size:15px}
   .kc-shell .kc-share span{display:none}
   .kc-top{flex-wrap:nowrap;gap:5px}
   .kc-strip{justify-content:center}
@@ -217,9 +219,38 @@
 .kc-duels li{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 .kc-duels li span:nth-child(2){flex:1}
 .kc-duels button{width:38px;min-height:38px;color:var(--red);font-size:23px}
-.kc-routes{border-top:1px solid var(--line)}
-.kc-routes>summary{color:#4d5356}
-.kc-routes[open]>*+*{margin-top:12px}
+.kc-shell .kc-travel{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:var(--paper);text-align:left;border-left:3px solid var(--club)}
+.kc-travel strong{display:block;font:800 30px/1 var(--cond)}
+.kc-travel small,.kc-extremes small,.kc-extremes span{display:block;color:#575c5c;font:400 12px/1.35 var(--body);margin-top:3px}
+.kc-travel b{white-space:nowrap;color:var(--red);font:700 18px/1 var(--cond)}
+.kc-shell .kc-travel:hover{background:#f2eee7}
+.kc-away-head{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:12px;font-size:13px}
+.kc-away-head .kc-text{font-size:15px}
+.kc-extremes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;line-height:1.3}
+.kc-extremes>div{border-bottom:1px solid var(--line);padding-bottom:10px}
+.kc-extremes b{font-size:14px}
+.kc-extremes small{margin-bottom:5px;font-weight:600;color:var(--club)}
+.kc-away .kc-map-caption span{flex-basis:100%}
+@media(max-width:850px){
+  .kc-away .kc-map{height:clamp(265px,36svh,360px)}
+  .kc-away .kc-map-caption .kc-text{display:none}
+  .kc-away .kc-map-caption{padding:6px 0 0}
+  .kc-away .kc-map-col{order:2}
+  .kc-away .kc-team{display:contents}
+  .kc-away .kc-club-head,.kc-away .kc-venue,.kc-away .kc-fan-stats{order:1}
+  .kc-away .kc-extremes,.kc-away .kc-small,.kc-away .kc-flex,.kc-away .kc-trips{order:3}
+  .kc-away .kc-fan-stats{background:white;border-top:4px solid var(--club);padding:13px}
+  .kc-away .kc-trips{background:white;padding-inline:10px}
+  .kc-away .kc-club-head select{background:transparent}
+  .kc-away-head{gap:0 12px}
+}
+@media(max-width:440px){
+  .kc-shell .kc-travel{padding:10px}
+  .kc-travel b{font-size:16px}
+  .kc-travel small{font-size:11px}
+  .kc-away-head{font-size:12px}
+  .kc-away-head .kc-text{font-size:13px}
+}
 .kc-info{margin-top:18px;border-top:1px solid var(--line)}
 .kc-info>summary{font:700 20px/1.2 var(--cond);padding-block:15px}
 .kc-team .kc-list li button small{white-space:normal;flex-shrink:0;max-width:39%;margin-block:0}

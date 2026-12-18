@@ -17,12 +17,15 @@ function FanTrips({teams,group,fan,km,road}){
   const before=teams.filter(t=>t.league===home.league && t.id!==fan)
   const old=before.reduce((n,t)=>n+distance(home,t),0)/before.length
   const next=rows.reduce((n,r)=>n+distance(home,teams[r.id]),0)/19
-  const difference=Math.round(next-old)
+  const difference=Math.round(next)-Math.round(old)
   return <>
     <div className="kc-fan-stats">
-      <div><strong>{kmText(sum)}</strong><small>Hin und zurück · Saison</small></div>
+      <div><strong>{kmText(sum)}</strong><small>Ganze Saison · hin und zurück</small></div>
       <div><strong>{kmText(sum/19)}</strong><small>Ø pro Auswärtsspiel</small></div>
       <div><strong>{targets.size}</strong><small>andere Stadien</small></div>
+    </div>
+    <div className="kc-extremes">
+      {[rows[0],rows.at(-1)].map((t,i)=><div key={t.id}><small>{i?'Weiteste Fahrt':'Kürzeste Fahrt'}</small><b>{teams[t.id].name}</b><span>{kmText(t.total)} hin und zurück</span></div>)}
     </div>
     <p className="kc-small">Vergleich mit {leagues[home.league].name} 2026/27 · Die einfache Luftlinie pro Fahrt {difference===0?'bleibt gerundet gleich':(difference>0?'steigt':'sinkt')+' um '+kmText(Math.abs(difference))} ({kmText(old)} auf {kmText(next)}).</p>
     <div className="kc-flex"><h3>19 Auswärtsspiele</h3>
@@ -30,7 +33,7 @@ function FanTrips({teams,group,fan,km,road}){
         <option value="short">Kürzeste zuerst</option><option value="long">Weiteste zuerst</option><option value="name">Verein A–Z</option>
       </select>
     </div>
-    <p className="kc-small">{road?'Auto · OSRM':'Luftlinie'} · Hinweg und Gesamtdistanz. Ab dem eigenen Stadion, auf volle Kilometer gerundet.</p>
+    <p className="kc-small">{road?'Auto · OSRM':'Luftlinie'} · Hinweg und Gesamtdistanz. Ab dem eigenen Stadion, auf volle Kilometer gerundet. Die Summe wird erst am Ende gerundet.</p>
     <ol className="kc-list kc-trips" key={fan+'-'+sort}>
       {ordered.map(r=>{
         const team=teams[r.id]
@@ -39,7 +42,7 @@ function FanTrips({teams,group,fan,km,road}){
             <small><External href={europlan+team.path}>{team.stadium}</External></small>
             <small>{home.path===team.path?'Im eigenen Stadion':<External href={plan(home,team)}>Anfahrt planen ↗</External>}</small>
           </span>
-          <span className="kc-miles"><b>{kmText(r.total)}</b><small>hin {kmText(r.out)}</small></span>
+          <span className="kc-miles"><b>{kmText(r.total)}</b><small>hin {kmText(r.out)}<br/>zurück {kmText(r.back)}</small></span>
         </li>
       })}
     </ol>
@@ -70,31 +73,36 @@ function Check({result,report}){
   </div>
 }
 
-export default function Results({teams,result,select,swap,ground,busy,undo,hasUndo,recalculate,openRules}){
+export default function Results({teams,result,fanView,openTrips,openMap,select,swap,ground,busy,undo,hasUndo,recalculate,openRules}){
   const [filter,setFilter]=useState(-1), [target,setTarget]=useState(null)
   const {groups,km,fan,road,manual}=result
   const report=inspect(groups,teams,[...derbyPairs,...result.extra])
   const index=report.membership[fan], current=groups[index], home=teams[fan]
   const ids=groups.flat()
+  const season=total(trips(current,fan,km))
   const choose=id=>{
     if(filter!==-1) setFilter(report.membership[id])
     setTarget(null)
     select(id)
   }
   return <>
-    <div className="kc-divisions" aria-label="Staffelfilter">
+    {fanView?<div className="kc-away-head">
+      <button className="kc-text" onClick={openMap}>← Zurück zu den Staffeln</button>
+      <span>Staffel {directions[index]} · {road?'Straßenkilometer':'Luftlinie'}</span>
+    </div>:<div className="kc-divisions" aria-label="Staffelfilter">
       <button aria-pressed={filter===-1} onClick={()=>setFilter(-1)}><b>Alle</b><small>80 Teams</small></button>
       {groups.map((g,k)=><button key={k} style={{'--club':colors[k]}} aria-pressed={filter===k} onClick={()=>{
         if(filter===k) setFilter(-1)
         else {if(index!==k) choose(g[0]);setFilter(k)}
       }}><b>{directions[k]}</b><small>20 Teams · {report.seconds[k]} Zweite</small></button>)}
-    </div>
-    <div className="kc-result">
+    </div>}
+    <div className={'kc-result'+(fanView?' kc-away':'')}>
       <div className="kc-map-col">
-        <LeagueMap teams={teams} groups={groups} filter={filter} fan={fan} onChoose={choose}/>
+        <LeagueMap teams={teams} groups={groups} filter={fanView?index:filter} fan={fan} lines={fanView} onChoose={choose}/>
         <div className="kc-map-caption">
           <button className="kc-text" onClick={()=>document.getElementById('kc-current')?.scrollIntoView({block:'start'})}>{home.name} · Staffel {directions[index]} ↓</button>
-          <b>{road?'Straßenkilometer':'Luftlinie'} · {manual?'Manuell getauscht':'Berechnet'}</b>
+          {fanView?<span>Die Linien verbinden die Stadien direkt. Die Straßenroute findest du unter „Anfahrt planen“.</span>:
+            <b>{road?'Straßenkilometer':'Luftlinie'} · {manual?'Manuell getauscht':'Berechnet'}</b>}
         </div>
       </div>
       <section id="kc-current" className="kc-panel kc-team" style={{'--club':colors[index]}}>
@@ -108,6 +116,11 @@ export default function Results({teams,result,select,swap,ground,busy,undo,hasUn
           {grounds[fan].length>1?<GroundSelect id={fan} value={result.choices[fan]} onChange={v=>ground(fan,v)}/>:<span>{home.stadium}</span>}
           <External href={europlan+home.path}>Ground ↗</External>
         </div>
+        {fanView?<FanTrips teams={teams} fan={fan} km={km} group={current} road={road}/>:<>
+        <button className="kc-travel" onClick={openTrips} aria-label={'Alle Fahrten für '+home.name}>
+          <span><strong>{kmText(season)}</strong><small>19 Auswärtsspiele · hin und zurück{!road&&' · Luftlinie'}</small></span>
+          <b>Alle Fahrten →</b>
+        </button>
         <div className="kc-actions">
           <button className="kc-primary" disabled={busy} onClick={recalculate}>Neu berechnen</button>
           <button className="kc-secondary" onClick={openRules}>Regeln ändern</button>
@@ -130,10 +143,7 @@ export default function Results({teams,result,select,swap,ground,busy,undo,hasUn
             <button aria-pressed={i===fan} onClick={()=>choose(i)}><Crest id={i}/><span>{teams[i].name}</span>
               <small>{leagues[teams[i].league].name.replace('Regionalliga ','RL ')} · {teams[i].rank}.</small></button>
           </li>)}</ol>
-        <details className="kc-routes">
-          <summary>Optional · Auswärtsfahrten für {home.name}</summary>
-          <FanTrips teams={teams} fan={fan} km={km} group={current} road={road}/>
-        </details>
+        </>}
       </section>
     </div>
     <Check result={result} report={report}/>

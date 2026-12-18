@@ -8,7 +8,7 @@ import './kompass.css'
 
 export const metadata={
   title:'Regionalliga-Kompass · Das Kompassmodell simulieren',
-  description:'Stell vier Regionalligen zusammen, teste die Kriterien des Kompassmodells und sieh auf der Deutschlandkarte, welche Derbys bleiben.',
+  description:'Stell vier Regionalligen zusammen, teste das Kompassmodell und berechne auf der Deutschlandkarte alle 19 Auswärtsfahrten für deinen Verein.',
   alternates:{canonical:'/regionalliga-kompass'}
 }
 export const revalidate=300
@@ -57,7 +57,7 @@ export default async function Page(){
   const story=await getArticleBySlug('regionalliga-kompassmodell-auswaertsfahrten')
   return <><Header/><main className="destination-shell kc-page">
     <DestinationCover variant="compass" eyebrow="SIMULATOR · SAISON 2028/29"
-      title="REGIONALLIGA" accent="KOMPASS" description="Wähle deine 80 Teams, teste die DFB-Kriterien und berechne vier Staffeln."
+      title="REGIONALLIGA" accent="KOMPASS" description="Stell vier Staffeln zusammen und finde heraus, wohin dein Verein auswärts fährt."
       photo="https://cdn.sanity.io/images/90kx3kio/production/18b963f819e1bd364d77fd3354930ba572326182-3072x2557.jpg?w=1800&auto=format&q=82"
       position="center 48%" target="simulator" action="ZUM SIMULATOR"/>
     <div className="kc-strip"><span>4 Staffeln mit je 20 Teams</span><span>Tabellenstand 18.12.2026 · Simulation</span></div>

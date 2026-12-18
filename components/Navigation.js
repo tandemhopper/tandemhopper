@@ -5,7 +5,7 @@ import {useEffect,useId,useRef,useState} from 'react'
 
 const items=[
  ['/startseite','STARTSEITE'], ['/geschichten','BERICHTE'], ['/kalender','SPIELTIPPS'],
- ['/laender','LÄNDERKOMPASS'], ['/flugfinder','FLUGFINDER'], ['/ueber-uns','ÜBER UNS']
+ ['/laender','LÄNDERKOMPASS'], ['/flugfinder','FLUGFINDER'], ['/regionalliga-kompass','REGIONALLIGA-KOMPASS'], ['/ueber-uns','ÜBER UNS']
 ]
 const reportItems=[
  ['/geschichten?filter=spielbericht','Spielberichte'],
@@ -33,6 +33,7 @@ export default function Navigation({className,staticMode=false}){
  }
  return <nav className={className} aria-label="Hauptnavigation">{items.map(([href,label])=>{
   const active=!staticMode&&(href==='/startseite'?path==='/startseite':path===href||path.startsWith(href+'/')||(href==='/geschichten'&&path==='/flugrouten'))
+  if(href==='/regionalliga-kompass')return <Link key={href} href={href} prefetch={false} onClick={navigate} aria-label="Regionalliga-Kompass" aria-current={active?'page':undefined} className={active?'nav-active':undefined}>{desktop?'REGIONALLIGA':label}</Link>
   const link=<Link href={href} onClick={navigate} aria-current={active?'page':undefined} className={active?'nav-active':undefined}>{label}</Link>
   if(href!=='/geschichten')return <Link key={href} href={href} onClick={navigate} aria-current={active?'page':undefined} className={active?'nav-active':undefined}>{label}</Link>
   return <div key={href} className="nav-reports" ref={group} onPointerEnter={e=>{if(desktop&&e.pointerType==='mouse')setOpen(true)}} onPointerLeave={e=>{if(desktop&&e.pointerType==='mouse'&&!group.current?.contains(document.activeElement))setOpen(false)}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}} onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);toggle.current?.focus();e.stopPropagation()}}}>

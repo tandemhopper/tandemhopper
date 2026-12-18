@@ -664,3 +664,31 @@
 .ethiopia-next-part>a{color:var(--red);font-weight:700;text-decoration:none}
 .ethiopia-next-part>a:hover{text-decoration:underline;text-underline-offset:3px}
 .ethiopia-next-part>a:focus-visible{outline:2px solid var(--th-focus);outline-offset:3px}
+
+/* Direct access to the simulator, keeping the four existing destinations in place. */
+.entry-kompass{display:flex;align-items:center;gap:14px;padding:12px clamp(16px,2vw,30px);margin-top:12px;min-height:62px;background:#111719ed;color:#fff;border:1px solid #ffffff73;border-left:4px solid #e2594b;transition:background .18s ease,border-color .18s ease}
+.entry-kompass svg{width:32px;height:32px;flex:none;color:#ffa18f}
+.entry-kompass strong{font:800 clamp(20px,1.8vw,28px)/1.1 var(--cond);text-transform:uppercase}
+.entry-kompass span{font:400 14px/1.35 var(--body);color:#e1ded9}
+.entry-kompass b{margin-left:auto;font:700 22px/1 var(--cond)}
+.entry-kompass:focus-visible{outline:2px solid white;outline-offset:3px}
+.entry-kompass:hover,.entry-kompass:active{background:#242323ef;border-color:#e2594b}
+@media(min-width:1200px){
+  .magazine-tools.magazine-tools-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .magazine-tools-four strong{font-size:clamp(20px,1.55vw,24px)}
+}
+@media(min-width:700px) and (max-width:1199px){
+  .magazine-tools.magazine-tools-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .entry-kompass{gap:10px;margin-top:8px;min-height:54px;padding:10px 14px}
+  .entry-kompass svg{width:28px;height:28px}
+  .entry-kompass span{font-size:12px}
+}
+@media(max-width:680px){
+  .entry-kompass{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 11px}
+  .entry-kompass svg,.entry-kompass b{grid-row:1/3}
+  .entry-kompass b{grid-column:3}
+  .entry-kompass strong,.entry-kompass span{grid-column:2}
+  .entry-kompass strong{font-size:clamp(18px,5.3vw,24px)}
+}

@@ -12,6 +12,7 @@ export default async function sitemap() {
     {url: `${siteUrl}/geschichten`, changeFrequency: 'daily', priority: 0.9},
     ...['spielbericht','fankultur','reisen'].map(filter=>({url:`${siteUrl}/geschichten?filter=${filter}`,changeFrequency:'daily',priority:0.8})),
     {url:`${siteUrl}/flugfinder`,changeFrequency:'weekly',priority:0.85},
+    {url:`${siteUrl}/regionalliga-kompass`,changeFrequency:'weekly',priority:0.85},
     {url:`${siteUrl}/flugrouten`,changeFrequency:'monthly',priority:0.6},
     {url: `${siteUrl}/kalender`, changeFrequency: 'daily', priority: 0.8},
     {url: `${siteUrl}/laender`, changeFrequency: 'monthly', priority: 0.85},

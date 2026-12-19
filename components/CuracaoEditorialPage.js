@@ -6,6 +6,8 @@ import CuracaoClock from './CuracaoClock'
 import LeagueSeasonCalendar from './LeagueSeasonCalendar'
 import CuracaoBusRoutes from './CuracaoBusRoutes'
 import guide from '../lib/curacaoContent.json'
+import bonaireGuide from '../lib/bonaireContent.json'
+import {imageUrl} from '../lib/imageUrl'
 
 function Photo({id}){
   const {url,alt,caption} = guide.photos[id]
@@ -106,6 +108,7 @@ export default function CuracaoEditorialPage({communityEnabled}){
           <span className="th-chapter-number">{s.n} / {s.label.toUpperCase()}</span><h2>{s.title}</h2><p className="th-lead">{s.lead}</p>
           {s.blocks.map(block=><Block key={block.title} block={block}/>)}
           {s.id==='jong'&&<TravelReport/>}
+          {s.id==='abc'&&<Link className="et-story-card" href="/laender/bonaire"><img src={imageUrl(bonaireGuide.photos.city.url,760)} alt={bonaireGuide.photos.city.alt} loading="lazy" decoding="async"/><div><span className="et-story-label">LÄNDERKOMPASS · BONAIRE</span><strong>Weiter nach Bonaire?</strong><p>Fußball in Rincon, Saisonzeiten, Anreise, Golfcarts und die wichtigsten Spartipps für die kleinere Nachbarinsel.</p><span className="et-story-action">ZUM LÄNDERKOMPASS ↗</span></div></Link>}
         </section>)}
         <details className="th-deep-dive et-details cw-sources"><summary>Quellen & weitere Informationen<span aria-hidden="true">+</span></summary><div className="et-links et-links-grid">{guide.sources.map(link=><a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"><Icon kind="news"/><span>{link.label}</span><b aria-hidden="true">↗</b></a>)}</div></details>
         {communityEnabled&&<section id="community"><CountryCommunity country="curacao"/></section>}

@@ -113,3 +113,7 @@
 .et-country.cw-country .cw-inline-links{display:flex;flex-wrap:wrap;gap:8px 19px;margin:12px 0 17px;font:700 13px/1.5 var(--body)}
 .et-country.cw-country .cw-inline-links a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .et-country.cw-country .cw-inline-links a b{font-weight:400;text-decoration:none}
+
+/* Bonaire: same visual system, shorter route selector. */
+.bon-country .cw-bus-select{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:450px){.bon-country .cw-bus-select{grid-template-columns:1fr}.bon-country .cw-bus-select button{flex-direction:row;align-items:center;gap:12px}.bon-country .cw-bus-select button strong{font-size:23px}}

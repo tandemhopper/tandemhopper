@@ -31,7 +31,7 @@ export default async function CountriesPage(){
   const guides=[...sanityGuides.filter(c=>!['hongkong','aethiopien'].includes(c.slug)),hongkong,ethiopia]
   const previewImages={
     curacao:{url:'/assets/laender/curacao/willemstad.webp',alt:'Willemstad auf Curaçao – Illustration der Handelskade'},
-    bonaire:{url:'https://cdn.sanity.io/images/90kx3kio/production/0d268e5fe5a7e76adce7daa52a9fd2ae20cac940-1942x809.png',alt:'Flamingos in einer Lagune auf Bonaire – KI-aufbereitet nach eigener Reiseaufnahme'},
+    bonaire:{url:'https://cdn.sanity.io/images/90kx3kio/production/ec65dbddaaad466eaed4cd27d426e27749809fd2-1942x809.png',alt:'Flamingos in einer Lagune auf Bonaire – KI-aufbereitet nach eigener Reiseaufnahme'},
   }
   const countryTile=country=>previewImages[country.slug]?.url||(country.slug==='macau'&&imageOverride?imageOverride:country.tile)
   const countryTileAlt=country=>previewImages[country.slug]?.alt||country.title+' – Groundhopping'

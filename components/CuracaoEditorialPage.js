@@ -15,6 +15,13 @@ function Photo({id}){
   </figure>
 }
 
+function TravelReport(){
+  const photo=guide.photos['7140']
+  return <Link className="et-story-card" href="/geschichten/curacao-groundhopping-september-2022">
+    <img src={photo.url} alt={photo.alt} loading="lazy" decoding="async"/>
+    <div><span className="et-story-label">UNSER REISEBERICHT · SEPTEMBER 2022</span><strong>Zehn Tage Curaçao: Jong Colombia und ein verpasster Ground</strong><p>Doppelspiele zum Preis von einem, ein ganzer Ort auf der Tribüne und ein verpasstes Spiel, obwohl wir direkt am Stadion nachgefragt hatten. Unsere Reise im September 2022.</p><span className="et-story-action">DEN BERICHT LESEN ↗</span></div>
+  </Link>
+}
 function Calendar(){
   return <div className="season"><strong>PROMÉ DIVISHON · 2026/27</strong>
     <div className="calendar">{guide.months.map(([name,year,active])=>
@@ -26,7 +33,7 @@ function Calendar(){
 function Copy({body}){
   return body.map((item,i)=>{
     if(item==='%season')return <Calendar key={i}/>
-    if(!Array.isArray(item))return <p key={i} className={item==='Da spielten sie.'?'punch':undefined}>{item}</p>
+    if(!Array.isArray(item))return <p key={i} >{item}</p>
     const [head,...rows] = item
     return <table key={i} className={'cw-table t'+head.length}>
       <thead><tr>{head.map(label=><th key={label} scope="col">{label}</th>)}</tr></thead>
@@ -90,6 +97,7 @@ export default function CuracaoEditorialPage({communityEnabled}){
         {guide.sections.map(s=><section className="th-chapter et-chapter" key={s.id} id={s.id}>
           <span className="th-chapter-number">{s.n} / {s.label.toUpperCase()}</span><h2>{s.title}</h2><p className="th-lead">{s.lead}</p>
           {s.blocks.map(block=><Block key={block.title} block={block}/>)}
+          {s.id==='jong'&&<TravelReport/>}
         </section>)}
         {communityEnabled&&<section id="community"><CountryCommunity country="curacao"/></section>}
       </div>

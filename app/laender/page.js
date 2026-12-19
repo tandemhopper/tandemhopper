@@ -29,7 +29,12 @@ export default async function CountriesPage(){
   const etTile=ethiopiaSettings?.images?.find(x=>x.slot==='tile'&&x.url)?.url||ethiopiaSettings?.images?.find(x=>x.slot==='hero'&&x.url)?.url
   const ethiopia={_id:'static-ethiopia-guide',slug:'aethiopien',title:'Äthiopien',continent:'afrika',region:'Ostafrika',flag:'🇪🇹',teaser:ethiopiaSettings?.teaser||'Spielpläne, Tickets, Fanszenen und Stopover in Addis Abeba.',tile:etTile}
   const guides=[...sanityGuides.filter(c=>!['hongkong','aethiopien'].includes(c.slug)),hongkong,ethiopia]
-  const countryTile=country=>country.slug==='macau'&&imageOverride?imageOverride:country.tile
+  const previewImages={
+    curacao:{url:'/assets/laender/curacao/willemstad.webp',alt:'Willemstad auf Curaçao – Illustration der Handelskade'},
+    bonaire:{url:'https://cdn.sanity.io/images/90kx3kio/production/0d268e5fe5a7e76adce7daa52a9fd2ae20cac940-1942x809.png',alt:'Flamingos in einer Lagune auf Bonaire – KI-aufbereitet nach eigener Reiseaufnahme'},
+  }
+  const countryTile=country=>previewImages[country.slug]?.url||(country.slug==='macau'&&imageOverride?imageOverride:country.tile)
+  const countryTileAlt=country=>previewImages[country.slug]?.alt||country.title+' – Groundhopping'
   return <><Header/><main className="destination-shell">
     <DestinationCover variant="countries" background={background} eyebrow="TANDEMHOPPER / LÄNDERKOMPASS" title="FUSSBALL." accent="WELTWEIT." description="Dein nächster Länderpunkt: Stadien, Tickets, Fanszenen und praktische Reisetipps aus eigener Erfahrung." photo="/assets/unterwegs.jpg" position="50% 50%" target="laenderguides" action="LÄNDER ENTDECKEN"><div className="destination-cover-tags">{continents.filter(([key])=>guides.some(g=>g.continent===key)).filter(()=>new Set(guides.map(g=>g.continent)).size>1).map(([key,label])=><a key={key} href={'#continent-'+key}>{label} ↘</a>)}<span>{guides.length} LÄNDERGUIDES</span></div></DestinationCover>
     <div className="th-countries destination-tool" id="laenderguides"><div className="destination-section-heading"><p className="eyebrow">DEIN LÄNDERKOMPASS</p><h2>ENTDECKE DIE GUIDES</h2></div>
@@ -40,10 +45,10 @@ export default async function CountriesPage(){
       return <section className="th-continent" key={key} aria-labelledby={'continent-'+key}>
         <div className="th-continent-head"><span>{String(ci+1).padStart(2,'0')}</span><h2 id={'continent-'+key}>{label.toUpperCase()}</h2><small>{countries.length} {countries.length===1?'LÄNDERGUIDE':'LÄNDERGUIDES'}</small></div>
         {featured?<Link className="th-country-feature" href={'/laender/'+featured.slug}>
-          <div className="th-country-feature-photo">{countryTile(featured)&&<img src={imageUrl(countryTile(featured),1200,84)} alt={featured.title+' – Groundhopping'} loading="eager"/>}</div>
+          <div className="th-country-feature-photo">{countryTile(featured)&&<img src={imageUrl(countryTile(featured),1200,84)} alt={countryTileAlt(featured)} loading="eager"/>}</div>
           <div className="th-country-feature-copy"><span>LÄNDERGUIDE · {featured.region?.toUpperCase()||label.toUpperCase()}</span><h3>{featured.title.toUpperCase()}</h3><p>{featured.teaser||'Stadien, Fußball & Reiseplanung'}</p><strong>GUIDE ANSEHEN ↗</strong></div>
         </Link>:<div className="th-country-list">{countries.map(country=><Link href={'/laender/'+country.slug} key={country._id}>
-          <div className="th-country-list-photo">{countryTile(country)&&<img src={imageUrl(countryTile(country),850,82)} alt={country.title+' – Groundhopping'} loading="lazy"/>}</div>
+          <div className="th-country-list-photo">{countryTile(country)&&<img src={imageUrl(countryTile(country),850,82)} alt={countryTileAlt(country)} loading="lazy"/>}</div>
           <strong>{country.title.toUpperCase()}</strong><p>{country.teaser}</p>
         </Link>)}</div>}
       </section>

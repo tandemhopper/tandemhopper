@@ -3,6 +3,8 @@ import Header from './Header'
 import Footer from './Footer'
 import CountryCommunity from './CountryCommunity'
 import CuracaoClock from './CuracaoClock'
+import LeagueSeasonCalendar from './LeagueSeasonCalendar'
+import CuracaoBusRoutes from './CuracaoBusRoutes'
 import guide from '../lib/curacaoContent.json'
 
 function Photo({id}){
@@ -22,30 +24,35 @@ function TravelReport(){
     <div><span className="et-story-label">UNSER REISEBERICHT · SEPTEMBER 2022</span><strong>Zehn Tage Curaçao: Jong Colombia und ein verpasster Ground</strong><p>Doppelspiele zum Preis von einem, ein ganzer Ort auf der Tribüne und ein verpasstes Spiel, obwohl wir direkt am Stadion nachgefragt hatten. Unsere Reise im September 2022.</p><span className="et-story-action">DEN BERICHT LESEN ↗</span></div>
   </Link>
 }
-function Calendar(){
-  return <div className="season"><strong>PROMÉ DIVISHON · 2026/27</strong>
-    <div className="calendar">{guide.months.map(([name,year,active])=>
-      <div key={name} className={active?'active':''} aria-label={name+' 20'+year+(active?', Spiele gelistet':', Termine offen')}>{name}<small>20{year}</small></div>
-    )}</div><small>{guide.calendarNote}</small>
-  </div>
+function Icon({kind}){
+ const paths={
+  flight:<path d="m3 13 6 1 4 7 2-1-2-7 7-5c1-.7 1-2 0-3s-2-.7-3 0l-7 5-7-2-1 2 5 3"/>,
+  entry:<><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 10h6m-3-3v6m-4 4h8"/></>,
+  car:<><path d="m5 10 2-5h10l2 5M5 10h14l2 3v5H3v-5l2-3Zm1 8v2m12-2v2M6 14h2m8 0h2"/></>,
+  islands:<><path d="M2 19c2 2 4 2 6 0s4-2 6 0 4 2 8 0M3 15l4-8 4 8H3Zm12 0 4-5 3 5h-7Z"/></>,
+  news:<><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 8h8m-8 4h8m-8 4h5"/></>,
+  map:<><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></>,
+  tickets:<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 7v2m0 3v2m0 3h0"/>
+ }
+ return <svg className="et-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[kind]||paths.news}</svg>
 }
 
 function Copy({body}){
   return body.map((item,i)=>{
-    if(item==='%season')return <Calendar key={i}/>
-    if(!Array.isArray(item))return <p key={i} >{item}</p>
-    const [head,...rows] = item
-    return <table key={i} className={'cw-table t'+head.length}>
-      <thead><tr>{head.map(label=><th key={label} scope="col">{label}</th>)}</tr></thead>
-      <tbody>{rows.map((row,j)=><tr key={j}>{row.map((cell,k)=><td key={k}>{cell}</td>)}</tr>)}</tbody>
-    </table>
+    if(!Array.isArray(item))return <p key={i}>{item}</p>
+    const [, ...rows] = item
+    return <ul key={i} className="cw-info-list">
+      {rows.map((row,j)=><li key={j}><strong>{row[0]}</strong><span>{row.slice(1).join(' · ')}</span></li>)}
+    </ul>
   })
 }
 
 function Block({block}){
-  const {title,time,photo,body,links,collapsed,afterPhoto} = block
+  const {title,time,photo,body,links,collapsed,afterPhoto,anchor} = block
+  if(block.kind==='season')return <LeagueSeasonCalendar data={guide.leagueSeason}/>
+  if(block.kind==='tips')return <div className="et-block"><h3>{title}</h3><div className="th-budget-list">{block.tips.map(([label,desc],i)=><article className="th-budget-tip" key={label}><span>{String(i+1).padStart(2,'0')}</span><div><h3>{label}</h3><p>{desc}</p></div></article>)}</div></div>
   if(block.kind==='fixtures')return <aside className="et-fixtures-box">
-    <span>SPIELORT · UHRZEIT · EINTRITT</span><h3>{title}</h3><Copy body={body}/>
+    <span>OFFIZIELLE SPIELPLÄNE</span><h3>{title}</h3><Copy body={body}/>
     {links.map(link=><a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="et-fixtures-button">{link.label} ↗</a>)}
   </aside>
   const copy=<div className="et-block-copy">
@@ -53,17 +60,18 @@ function Block({block}){
     {!collapsed&&<h3>{title}</h3>}
     <Copy body={body}/>
   </div>
-  const side=['6975','6965','6943','7292'].includes(photo)?'left':'right'
   const content=<>
-    {photo?<div className={'et-split et-width-medium et-split-'+side}>{copy}<Photo id={photo}/></div>:copy}
+    {copy}
+    {block.kind==='bus'&&<CuracaoBusRoutes/>}
+    {photo&&<div className="cw-feature-photo"><Photo id={photo}/></div>}
     {block.kind==='clock'&&<CuracaoClock/>}
-    {links.length>0&&<div className={'et-links'+(links.length>1?' et-links-grid':'')}>
-      {links.map(link=><a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"><span>{link.label}</span><b aria-hidden="true">↗</b></a>)}
+    {links.length>0&&<div className="cw-inline-links">
+      {links.map(link=><a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"><span>{link.label}</span> <b aria-hidden="true">↗</b></a>)}
     </div>}
-    {afterPhoto&&<div className="et-photo-grid et-photo-single"><Photo id={afterPhoto}/></div>}
+    {afterPhoto&&<div className="cw-feature-photo"><Photo id={afterPhoto}/></div>}
   </>
   if(collapsed)return <details className="th-deep-dive et-details"><summary>{title}<span aria-hidden="true">+</span></summary><div>{content}</div></details>
-  return <div className="et-block">{content}</div>
+  return <div className="et-block" id={anchor||undefined}>{content}</div>
 }
 
 export default function CuracaoEditorialPage({communityEnabled}){
@@ -76,16 +84,16 @@ export default function CuracaoEditorialPage({communityEnabled}){
       </div>
       <Photo id="city"/>
     </header>
-    <div className="th-facts">
+    <div className="th-facts" aria-label="Curaçao: wichtige Reisedaten">
       <div><span>FUSSBALLVERBAND</span><strong><a href="#saison">FFK</a></strong><small>Federashon Futbòl Kòrsou</small></div>
       <div><span>WÄHRUNG</span><strong><a href="#alltag">Gulden · XCG</a></strong><small>1 US-Dollar = 1,79 Cg</small></div>
       <div><span>ZEITVERSCHIEBUNG</span><strong>−5 oder −6 Std.</strong><small>Gegenüber Deutschland</small></div>
-      <div><span>ERSTLIGATERMINE</span><strong><a href="#saison">Dez. 26 – März 27</a></strong><small>Erster veröffentlichter Block</small></div>
+      <div><span>LIGA · SPIELMONATE</span><strong><a href="#saison">{guide.leagueSeason.factWindow}</a></strong><small>{guide.leagueSeason.factNote}</small></div>
     </div>
-    <section className="th-intro et-intro"><h2>Tagsüber Strand,<br/><em>abends zwei Spiele.</em></h2><div><Copy body={guide.intro}/></div></section>
-    <section className="et-overview" aria-label="Reiseplanung"><p className="th-eyebrow">AUF EINEN BLICK</p>
-      <div className="et-overview-grid">{guide.highlights.map(([target,label,title,description])=>
-        <a key={target} href={'#'+target}><span>{label.toUpperCase()}</span><strong>{title}</strong><p>{description}</p><b aria-hidden="true">↓</b></a>
+    <section className="th-intro et-intro"><h2>Warum Curaçao?</h2><div><Copy body={guide.intro}/></div></section>
+    <section className="et-overview" aria-label="Reiseplanung"><p className="th-eyebrow">VOR DER REISE</p>
+      <div className="et-overview-grid">{guide.highlights.map(([target,label,title,description,icon])=>
+        <a key={target} href={'#'+target}><span><Icon kind={icon}/>{label.toUpperCase()}</span><strong>{title}</strong><p>{description}</p><b aria-hidden="true">↓</b></a>
       )}</div>
     </section>
     <div className="th-content-layout">
@@ -99,6 +107,7 @@ export default function CuracaoEditorialPage({communityEnabled}){
           {s.blocks.map(block=><Block key={block.title} block={block}/>)}
           {s.id==='jong'&&<TravelReport/>}
         </section>)}
+        <details className="th-deep-dive et-details cw-sources"><summary>Quellen & weitere Informationen<span aria-hidden="true">+</span></summary><div className="et-links et-links-grid">{guide.sources.map(link=><a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"><Icon kind="news"/><span>{link.label}</span><b aria-hidden="true">↗</b></a>)}</div></details>
         {communityEnabled&&<section id="community"><CountryCommunity country="curacao"/></section>}
       </div>
     </div>

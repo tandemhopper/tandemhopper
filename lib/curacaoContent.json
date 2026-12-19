@@ -1,98 +1,39 @@
 {
-  "deck": "Groundhopping zwischen Willemstad, Boka Samí und der Karibik: Spielpläne, Tickets, kleine Stadien und alles Wichtige für eure Reise.",
+  "deck": "Perfekter Einstieg in die Karibik.",
   "intro": [
-    "Curaçao ist ein guter Einstieg ins Groundhopping in der Karibik. Die meisten Ligaspiele finden auf wenigen zentralen Plätzen statt, oft direkt hintereinander. Dazu kommen kurze Wege zwischen Fußball, Strand und Baseball.",
-    "Hier findet ihr die wichtigsten Infos zur Planung. Preise und Termine sind recherchiert zum 19. Dezember 2026; eigene Erfahrungen stammen aus September 2022."
+    "Curaçao ist klein, gut erschlossen und unkompliziert zu bereisen. Mit deutschem Reisepass ist ein normaler Urlaub in der Regel visumfrei. Die Insel ist ganzjährig warm, von Europa gut erreichbar und bietet erstaunlich viel Fußball.",
+    "Für unseren ersten Besuch im September 2022 war die Mischung ideal. Tagsüber haben wir uns auf der Insel sehr wohlgefühlt, nachts rund um Partys stellenweise weniger. Die Wege zwischen Willemstad, den Spielorten und den Stränden sind für eine Karibikreise angenehm kurz."
   ],
   "highlights": [
     [
-      "saison",
-      "Spielpläne",
-      "Wann wird gespielt?",
-      "FFK, erste bis dritte Liga, Saisonzeiten."
+      "anreise",
+      "Anreise",
+      "Direkt nach Curaçao",
+      "Amsterdam & Düsseldorf: Flug und Pauschalreise vergleichen.",
+      "flight"
     ],
     [
-      "karten",
-      "Tickets",
-      "Doppelspiele & Eintritt",
-      "Ab 6–8 Cg in den ersten beiden Ligen."
-    ],
-    [
-      "stadien",
-      "Grounds",
-      "Welche Stadien lohnen sich?",
-      "Nationalstadion, Nebenplatz und kleinere Grounds."
+      "alltag",
+      "Einreise",
+      "In der Regel visumfrei",
+      "Mit deutschem Pass; kostenlose digitale Einreisekarte.",
+      "entry"
     ],
     [
       "unterwegs",
       "Mobilität",
-      "Bus oder Mietwagen?",
-      "Linien, Preise, Standort und Spartipps."
+      "Bus & Mietwagen",
+      "Mit dem Bus an den Strand, mit dem Auto zum Abendspiel.",
+      "car"
+    ],
+    [
+      "abc",
+      "Inselhopping",
+      "Aruba & Bonaire",
+      "Regionalflüge; Fährverbindung noch in Planung.",
+      "islands"
     ]
   ],
-  "months": [
-    [
-      "Dez",
-      "26",
-      1
-    ],
-    [
-      "Jan",
-      "27",
-      1
-    ],
-    [
-      "Feb",
-      "27",
-      1
-    ],
-    [
-      "Mär",
-      "27",
-      1
-    ],
-    [
-      "Apr",
-      "27",
-      0
-    ],
-    [
-      "Mai",
-      "27",
-      0
-    ],
-    [
-      "Jun",
-      "27",
-      0
-    ],
-    [
-      "Jul",
-      "27",
-      0
-    ],
-    [
-      "Aug",
-      "27",
-      0
-    ],
-    [
-      "Sep",
-      "27",
-      0
-    ],
-    [
-      "Okt",
-      "27",
-      0
-    ],
-    [
-      "Nov",
-      "27",
-      0
-    ]
-  ],
-  "calendarNote": "Rot markiert sind Monate mit gelisteten Erstligaspielen. Grau heißt, dass uns die Termine noch fehlen. Einzelne Wochenenden können spielfrei sein.",
   "photos": {
     "6943": {
       "url": "/assets/laender/curacao/strand.webp",
@@ -148,17 +89,26 @@
   "sections": [
     {
       "id": "saison",
-      "label": "Spielpläne & Ligen",
-      "title": "Fußball & Spielpläne",
-      "lead": "Die wichtigsten Anlaufstellen für Ansetzungen, Ligaformat und Reisezeit.",
+      "label": "Saison & Spielpläne",
+      "title": "Wann wird Fußball gespielt?",
+      "lead": "Auf Curaçao gibt es einen regelmäßigen Ligabetrieb, allerdings wechseln Saisonbeginn und Finaltermine. Deshalb unbedingt die aktuellen Ansetzungen prüfen.",
       "blocks": [
+        {
+          "title": "Saisonkalender",
+          "time": "Spielzeit 2026/27",
+          "photo": "",
+          "collapsed": false,
+          "body": [],
+          "links": [],
+          "kind": "season"
+        },
         {
           "title": "Aktuelle Spielpläne",
           "time": "",
           "photo": "",
           "collapsed": false,
           "body": [
-            "Die FFK veröffentlicht Spielpläne nach Wettbewerb. Bei leeren Tabellen auf den Reiter Schedule wechseln. Instagram und Facebook helfen besonders bei kurzfristigen Spielverlegungen."
+            "Die Spielpläne der FFK sind die erste Anlaufstelle. Ergänzend empfehlen wir @curacao_football auf Instagram für Spieltagsplakate und kurzfristige Änderungen. Kontrolliert immer den tatsächlichen Spielort."
           ],
           "links": [
             {
@@ -172,34 +122,9 @@
             {
               "url": "https://www.instagram.com/curacao_football/?hl=de",
               "label": "@curacao_football"
-            },
-            {
-              "url": "https://www.facebook.com/Federashonfutbolkorsou/",
-              "label": "FFK auf Facebook"
             }
           ],
           "kind": "fixtures"
-        },
-        {
-          "title": "Saison 2026/27",
-          "time": "Spielzeit 2026/27",
-          "photo": "",
-          "collapsed": false,
-          "body": [
-            "Saisonstart: 11. Dezember 2026. Die angesetzte Hinrunde der zehn Erstligisten läuft bis 14. März 2027. Finaltermine stehen noch aus.",
-            "%season",
-            "Besonders interessant sind die bislang angesetzten Wochenenden ab 12. Februar bis Mitte März. Zwischen 17. Januar und 12. Februar ist in der veröffentlichten Erstligaansetzung eine Lücke – zweite und dritte Liga sowie Baseball prüfen."
-          ],
-          "links": [
-            {
-              "url": "https://www.wdbsport.com/pap/ffk/1st-division/",
-              "label": "Erste Liga bei WDBSport"
-            },
-            {
-              "url": "https://www.wdbsport.com/es/ffk/",
-              "label": "Alle Wettbewerbe"
-            }
-          ]
         },
         {
           "title": "Ligasystem",
@@ -209,12 +134,12 @@
           "body": [
             [
               [
-                "Liga / Runde",
+                "Liga",
                 "Format"
               ],
               [
                 "Promé Divishon",
-                "1. Liga, 10 Teams"
+                "1. Liga · 10 Teams"
               ],
               [
                 "Segunda Divishon",
@@ -222,29 +147,28 @@
               ],
               [
                 "Terser Divishon",
-                "3. Liga, zwei Gruppen"
+                "3. Liga · zwei Gruppen"
               ],
               [
                 "Damas",
                 "Frauenfußball"
-              ],
-              [
-                "Meisterrunde 2025/26",
-                "18 Ligaspiele, Kaya 6, Kaya 4, Finale"
               ]
             ],
-            "2025/26 lief die erste Liga vom 19. Oktober bis 31. Mai. Inter Willemstad gewann das Finale gegen Scherpenheuvel 1:0. Saisonzeiten und Format können sich ändern."
+            "2025/26 folgten auf 18 Ligaspiele die Kaya 6, Kaya 4 und das Finale. Inter Willemstad gewann das Endspiel gegen Scherpenheuvel mit 1:0. Das Format kann sich von Saison zu Saison ändern."
           ],
-          "links": [
-            {
-              "url": "https://www.rsssf.org/tablesc/curacao2026.html",
-              "label": "Tabellen und Ergebnisse"
-            },
-            {
-              "url": "https://www.cvv-willemstad.com/blog/inter-willemstad-kampioen-2025-2026",
-              "label": "So erlebte Inter das Finale"
-            }
-          ]
+          "links": []
+        },
+        {
+          "title": "Eintrittskarten & Doppelspiele",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Im Dezember 2026 kosteten Erstligaspiele 8 Cg, Zweitligaspiele 6 Cg (für Kinder von 6 bis 12 Jahren und ab 60 die Hälfte). Bei der dritten Liga war der Eintritt am ersten Spieltag frei. Karten für die ersten beiden Ligen gibt es je nach Ankündigung online; bei größeren Spielen kann auch eine Tageskasse angeboten werden.",
+            "Doppel- und gelegentlich Tripleheader sind auf Curaçao üblich. Bei unserer Reise 2022 reichte ein Ticket für mehrere Spiele nacheinander. Heute werden Karten teilweise pro Spiel verkauft. An der Kasse nachfragen, ob ihr beim nächsten Spiel sitzen bleiben dürft."
+          ],
+          "links": [],
+          "anchor": "karten"
         },
         {
           "title": "Anstoßzeit & Spielort überprüfen",
@@ -255,20 +179,7 @@
             "Vergleicht Verbandsplan, Spieltagsplakat und Ticketshop. Selbst beim selben Datum können sich Spielorte und Uhrzeiten in den Listen unterscheiden.",
             "Curaçao liegt ganzjährig in UTC−4: fünf Stunden hinter Deutschland im Winter, sechs im Sommer."
           ],
-          "links": [
-            {
-              "url": "https://shop.ffk.cw/",
-              "label": "FFK-Ticketshop"
-            },
-            {
-              "url": "https://www.wdbsport.com/nl/team/deportivo-santa-rosa/",
-              "label": "Spielplan von Santa Rosa"
-            },
-            {
-              "url": "https://www.curacao.com/nl/questions/location/what-timezone-is-curacao-in",
-              "label": "Ortszeit auf Curaçao"
-            }
-          ],
+          "links": [],
           "kind": "clock"
         },
         {
@@ -277,131 +188,17 @@
           "photo": "",
           "collapsed": true,
           "body": [
-            "Die Saison 2022 lief von März bis Oktober; 2023/24 wurde abgebrochen, 2024/25 gab es keine Meisterschaft. Deshalb nie allein aus Vorjahresdaten auf einen Termin schließen. Die Pokalendspiele 2026 waren am 18. Oktober angesetzt; das abgebrochene Männerfinale wurde am 5. Dezember ohne Publikum beendet."
+            "2023/24 wurde die Meisterschaft abgebrochen, 2024/25 gab es keine Meisterschaft. Zusätzlich zur Liga finden Pokalspiele statt. Die Saison hat also keinen starren europäischen Rhythmus."
           ],
-          "links": [
-            {
-              "url": "https://kikotapasando.com/2026/08/12/torneo-kopa-korsou-2026-ta-kla-pa-ranka-sali-awe-anochi-12-di-ougustus-2026/",
-              "label": "Pokalstart auf Papiamentu"
-            },
-            {
-              "url": "https://kikotapasando.com/kopa-korsou/",
-              "label": "Die beiden Endspiele"
-            },
-            {
-              "url": "https://paradisefm.cw/inter-willemstad-winnaar-kopa-korsou-2026/",
-              "label": "Vier Minuten im Dezember"
-            },
-            {
-              "url": "https://www.rsssf.org/tablesc/curacaochamp.html",
-              "label": "Meister und Spielzeiten"
-            }
-          ]
+          "links": []
         }
       ],
       "n": "01"
     },
     {
-      "id": "karten",
-      "label": "Tickets & Doppelspiele",
-      "title": "Eintritt & Doppelspiele",
-      "lead": "Mehrere Partien an einem Abend sind einer der größten Vorteile von Curaçao.",
-      "blocks": [
-        {
-          "title": "Ticketpreise & Kauf",
-          "time": "Spieltag im Dezember 2026",
-          "photo": "6980",
-          "collapsed": false,
-          "body": [
-            [
-              [
-                "Wettbewerb",
-                "Erwachsene",
-                "6–12 Jahre und ab 60"
-              ],
-              [
-                "1. Liga · 18.–20.12.",
-                "8 Cg",
-                "4 Cg"
-              ],
-              [
-                "2. Liga · 14.–17.12.",
-                "6 Cg",
-                "3 Cg"
-              ],
-              [
-                "3. Liga · 1. Spieltag",
-                "frei",
-                "frei"
-              ]
-            ],
-            "Stand: Spieltagsplakate Dezember 2026. Der Ticketshop nennt Karten pro Person und Spiel; zur 1. Liga kommen 0,20 Cg bzw. 0,10 Cg Servicegebühr hinzu. Die Plakate der 1. und 2. Liga nennen für diese Spieltage ausschließlich den Onlineverkauf. Freie Platzwahl."
-          ],
-          "links": [
-            {
-              "url": "https://shop.ffk.cw/",
-              "label": "Zum Ticketshop"
-            },
-            {
-              "url": "https://www.instagram.com/curacao_football/p/DhF4ConDncY/",
-              "label": "Plakat der 1. Liga"
-            },
-            {
-              "url": "https://www.instagram.com/curacao_football/p/Dg8b6gRiR2I/",
-              "label": "Plakat der 2. Liga"
-            },
-            {
-              "url": "https://www.instagram.com/curacao_football/p/DhBGlwSG-iq/",
-              "label": "Plakat der 3. Liga"
-            }
-          ]
-        },
-        {
-          "title": "Zwei Spiele am selben Abend",
-          "time": "So ließe sich der 20. Dezember 2026 planen",
-          "photo": "",
-          "collapsed": false,
-          "body": [
-            "Oft finden zwei Spiele nacheinander im selben Stadion statt. Beispiel 20. Dezember 2026: 16:30 Uhr dritte Liga im Antoine Maduro, anschließend 19:45 Uhr Santa Rosa – UNDEBA im Jean Francisca. Alternativ zwei Drittligaspiele im Maduro (16:30 und 18:45 Uhr).",
-            "2022 konnten wir mit einer Eintrittskarte mehrere Spiele sehen. Heute pro Partie kalkulieren und am Einlass fragen, ob man bleiben darf. Rückfahrt nach dem letzten Abpfiff mitplanen."
-          ],
-          "links": [
-            {
-              "url": "https://www.google.com/maps/dir/?api=1&origin=Stadium+Antoine+Maduro&origin_place_id=ChIJI1nLgX-ChI4RchxLPJVwLj8&destination=Rignaal+Jean+Francisca+Stadium&destination_place_id=ChIJB7g7w7Fjg44R_4En3ZnzT6g&travelmode=driving",
-              "label": "Vom Maduro zum Francisca"
-            },
-            {
-              "url": "https://www.instagram.com/curacao_football/p/DhBGlwSG-iq/",
-              "label": "Drittligaspiele"
-            },
-            {
-              "url": "https://www.instagram.com/curacao_football/p/DhF4ConDncY/",
-              "label": "Erste Liga"
-            }
-          ]
-        },
-        {
-          "title": "Meisterschaftsfinale & Einlass",
-          "time": "",
-          "photo": "",
-          "collapsed": true,
-          "body": [
-            "Für das Finale 2026 war auch Kauf an der Tageskasse möglich. Der Einlass begann um 17:30 Uhr, Anpfiff war um 19 Uhr. Wiedereinlass war kostenpflichtig. Für 2027 bitte die jeweiligen Hinweise der FFK abwarten."
-          ],
-          "links": [
-            {
-              "url": "https://kikotapasando.com/gran-final-di-kampionato-ffk-prome-divishon-25-26-lo-ta-djadumingu-awor-31-di-mei-den-stadion-ergilio-hato-7or-di-anochi/",
-              "label": "Hinweise zum Finale 2026"
-            }
-          ]
-        }
-      ],
-      "n": "02"
-    },
-    {
       "id": "stadien",
       "label": "Stadien & Grounds",
-      "title": "Welche Stadien lohnen sich?",
+      "title": "Stadien und kleinere Grounds",
       "lead": "Bei der Spielauswahl zählt auf Curaçao der tatsächliche Austragungsort mehr als der nominelle Heimverein.",
       "blocks": [
         {
@@ -410,8 +207,8 @@
           "photo": "6975",
           "collapsed": false,
           "body": [
-            "Das Nationalstadion Ergilio Hato (Brievengat) hat eine blaue Laufbahn; unmittelbar daneben liegt das kompaktere Rignaal Jean Francisca. Beide sind zentrale Ligaspielorte. Wer nur wenige Tage Zeit hat, sollte dort anfangen.",
-            "Auch ein kurzfristiger Wechsel zwischen beiden Stadien ist möglich. Das beobachtete bereits ein anderer Hopper im November 2019."
+            "Das Ergilio Hato ist das Nationalstadion der Insel. Auffällig ist die blaue Laufbahn hinter den Toren. Direkt nebenan steht das kleinere Rignaal Jean Francisca, in dem man deutlich näher am Spielfeld sitzt. Beide liegen in Brievengat und sind zentrale Austragungsorte des Ligabetriebs. Viele Vereine nutzen dieselben Spielorte.",
+            "Praktisch für uns: Selbst zwei oder drei Begegnungen an einem Abend sind möglich. Wer möglichst viele verschiedene Grounds sammeln möchte, sollte deshalb gezielt nach unterklassigen Spielen suchen statt nur nach Erstligavereinen."
           ],
           "links": [
             {
@@ -422,7 +219,8 @@
               "url": "https://www.google.com/maps/search/?api=1&query=Rignaal%20Jean%20Francisca%20Stadium%2C%20Cura%C3%A7ao&query_place_id=ChIJB7g7w7Fjg44R_4En3ZnzT6g",
               "label": "Jean Francisca auf der Karte"
             }
-          ]
+          ],
+          "afterPhoto": "7140"
         },
         {
           "title": "Kleinere Grounds",
@@ -441,51 +239,24 @@
               ],
               [
                 "Inter-Sportpark · Bramendiweg",
-                "Vereinsgelände, Nachwuchs, Vereinsheim"
+                "Vereinsgelände mit Nachwuchsspielen und Vereinsheim"
               ],
               [
                 "Jo Mathilda · Louisianaweg",
-                "Vesta, Spielplan kontrollieren"
+                "Vesta"
               ],
               [
                 "Soto Arena · Banda Bou",
                 "Vorher konkreten Spielort bestätigen"
               ]
             ],
-            "Nicht einfach zur Vereinsadresse fahren: Der Spielort kann abweichen. Gerade die unteren Ligen und Nachwuchspläne lohnen sich für zusätzliche Grounds."
+            "Nicht einfach zur Vereinsadresse fahren: Der Spielort kann abweichen. Gerade die unteren Ligen und Nachwuchspläne lohnen sich für zusätzliche Grounds.",
+            "Für das Dr. Antoine Maduro würden wir den Spielplan bis zuletzt kontrollieren. Dass uns 2022 die einzige Falschinformation direkt am Stadion begegnete, könnt ihr in unserem Reisebericht nachlesen."
           ],
           "links": [
             {
               "url": "https://www.google.com/maps/search/?api=1&query=Stadium%20Antoine%20Maduro%2C%20Cura%C3%A7ao&query_place_id=ChIJI1nLgX-ChI4RchxLPJVwLj8",
               "label": "Dr. Antoine Maduro auf der Karte"
-            },
-            {
-              "url": "https://kikotapasando.com/subt-ta-habri-stadion-dr-antoine-maduro-pa-buska-talento-nobo/",
-              "label": "SUBT im Dr. Antoine Maduro"
-            },
-            {
-              "url": "https://cvv-willemstad.com/blog/enige-clubhuis-curacao-inter-willemstad",
-              "label": "Inter und sein Vereinsheim"
-            },
-            {
-              "url": "https://cvv-willemstad.com/blog/jeugdvoetbal-curacao-academie-inter",
-              "label": "Nachwuchs von Inter"
-            },
-            {
-              "url": "https://www.google.com/maps/search/?api=1&query=SV%20Vesta%20Stadion%20Jo%20Mathilda%2C%20Cura%C3%A7ao&query_place_id=ChIJk1wPeACdhI4RbVJwLIpUHtI",
-              "label": "Stadion Jo Mathilda"
-            },
-            {
-              "url": "https://ffk.cw/ffk-championship/?view=competition/2532/schedule",
-              "label": "Spielplan der zweiten Liga"
-            },
-            {
-              "url": "https://www.google.com/maps/search/?api=1&query=Soto%20Arena%20Soto%2C%20Cura%C3%A7ao",
-              "label": "Soto Arena suchen"
-            },
-            {
-              "url": "https://kikotapasando.com/stadion-soto-arena-di-kampionato-ffk-segundo-divishon-ta-kambia-di-stadion-bai-riganaal-jean-francisca/",
-              "label": "Beispiel für eine Verlegung"
             }
           ]
         },
@@ -497,25 +268,16 @@
           "body": [
             "Der ehemalige Nationaltorhüter, bekannt als Pantera Negra, nahm 1952 an den Olympischen Spielen teil. Das Nationalstadion trägt seinen Namen."
           ],
-          "links": [
-            {
-              "url": "https://www.olympedia.org/athletes/23878",
-              "label": "Ergilio Hato bei Olympedia"
-            },
-            {
-              "url": "https://www.olympedia.org/countries/AHO/sports/FBL.1",
-              "label": "Olympia 1952"
-            }
-          ]
+          "links": []
         }
       ],
-      "n": "03"
+      "n": "02"
     },
     {
       "id": "jong",
       "label": "Vereine & Fankultur",
       "title": "Vereine und Fankultur",
-      "lead": "Für Atmosphäre würden wir zuerst die Partien von Jong Colombia auf dem Spielplan suchen.",
+      "lead": "Wenn wir uns einen Verein aussuchen müssten, wäre es nach unseren Erfahrungen Jong Colombia aus Boka Samí.",
       "blocks": [
         {
           "title": "Jong Colombia · Boka Samí",
@@ -523,23 +285,10 @@
           "photo": "7312",
           "collapsed": false,
           "body": [
-            "Unsere Empfehlung aus September 2022: viele Familien, Flaggen, Busse aus dem Ort und entsprechend viel Betrieb auf der Tribüne. Bei unseren beiden Spielen dürften ungefähr 1.000 Zuschauer gewesen sein – eine persönliche Schätzung, keine offizielle Zahl.",
-            "Bei aktuellen Spielen kann die Kulisse natürlich anders aussehen. Interessante Begegnungen und Hintergründe findet ihr in lokalen Sportmedien."
+            "Bei Jong Colombia aus Boka Samí haben wir 2022 eine für die Größe der Insel erstaunliche Kulisse erlebt. Fans reisten mit Bussen an, es hingen Zaunfahnen und auf der Tribüne wurde getanzt. Familien, Kinder, ältere Zuschauer – gefühlt ein halber Ort. Bei beiden Partien schätzten wir die Kulisse auf etwa 1.000 Zuschauer, ohne offizielle Angabe.",
+            "Die Fankultur hat uns stellenweise eher an Südamerika erinnert als an europäischen Amateurfußball. Die Kulisse kann heute je nach Gegner und Spielphase natürlich anders aussehen."
           ],
-          "links": [
-            {
-              "url": "https://rsssf.org/tablesc/curacao2022.html",
-              "label": "Spiele und Torschützen von 2022"
-            },
-            {
-              "url": "https://www.buzzsprout.com/2253650/episodes/19152154-2026-world-cup-debutants-how-curacao-built-a-world-cup-team-in-the-netherlands-ft-karym-leito-margo-groenewoud?t=0",
-              "label": "Zum Gespräch über Curaçaos Fußball"
-            },
-            {
-              "url": "https://www.jongcolombia.com/programma-s",
-              "label": "Projekte von Jong Colombia"
-            }
-          ]
+          "links": []
         },
         {
           "title": "Die Geschichte von Jong Colombia",
@@ -549,36 +298,10 @@
           "body": [
             "1951 in Boka Samí gegründet; elf Curaçao-Meistertitel zwischen 1963/64 und 2000. 1967 und 1979 erreichte der Verein jeweils das Finale des CONCACAF Champions’ Cup. 2022 verlor Jong das Inselfinale mit 1:4."
           ],
-          "links": [
-            {
-              "url": "https://www.jongcolombia.com/",
-              "label": "Jong Colombia"
-            },
-            {
-              "url": "https://www.curacao.com/nl/activity/boka-st-michiel",
-              "label": "Boka Samí"
-            },
-            {
-              "url": "https://es.concacaf.com/news/memorable-games-and-figures-of-the-concacaf-champions-cup",
-              "label": "CONCACAF zum Finale 1967"
-            },
-            {
-              "url": "https://rsssf.org/tablesc/cacups79.html",
-              "label": "Das Finale von 1979"
-            }
-          ]
-        }
-      ],
-      "n": "04"
-    },
-    {
-      "id": "duelle",
-      "label": "Derbys & Rivalitäten",
-      "title": "Derbys und interessante Duelle",
-      "lead": "Diese Begegnungen sind bei der Reiseplanung einen genaueren Blick wert.",
-      "blocks": [
+          "links": []
+        },
         {
-          "title": "Welche Spiele vormerken?",
+          "title": "Interessante Begegnungen",
           "time": "",
           "photo": "6965",
           "collapsed": false,
@@ -594,7 +317,7 @@
               ],
               [
                 "UNDEBA – Centro Dominguito",
-                "Lokal als Klásiko bezeichnet; angesetzt am 14. März 2027"
+                "Lokal als Klásiko bezeichnet"
               ],
               [
                 "Centro Barber – UNDEBA",
@@ -607,40 +330,8 @@
             ],
             "Nicht jedes dieser Spiele ist automatisch ein ausverkauftes Derby. Schaut vor allem auf die lokalen Ankündigungen."
           ],
-          "links": [
-            {
-              "url": "https://ufdcimages.uflib.ufl.edu/UF/00/10/14/47/06618/01-30-1956.pdf#page=6",
-              "label": "Zum Spielbericht von 1956"
-            },
-            {
-              "url": "https://www.wdbsport.com/pap/ffk/2do-divishon/",
-              "label": "Zweite Liga bei WDBSport"
-            },
-            {
-              "url": "https://www.sport.cw/centro-barber-a-gana-subt/",
-              "label": "Der Klásiko bei Sport.cw"
-            },
-            {
-              "url": "https://www.wdbsport.com/pap/ffk/1st-division/",
-              "label": "Aktuelle Ansetzungen"
-            },
-            {
-              "url": "https://gobiernu.cw/wp-content/uploads/2019/06/Buurtprofiel_Soto._.pdf#page=38",
-              "label": "Stadtteilporträt von Soto"
-            },
-            {
-              "url": "https://deportekorsou.com/inter-willemstad-kampion-prome-divishon-i-santa-rosa-kampion-di-dos-divishon/",
-              "label": "Der Aufstieg von Santa Rosa"
-            },
-            {
-              "url": "https://gobiernu.cw/wp-content/uploads/2019/06/Buurtprofiel_Santa_Rosa._.pdf#page=32",
-              "label": "Victory Boys im Viertel"
-            },
-            {
-              "url": "https://www.wdbsport.com/nl/team/deportivo-santa-rosa/",
-              "label": "Termine von Santa Rosa"
-            }
-          ]
+          "links": [],
+          "anchor": "duelle"
         },
         {
           "title": "Nationalmannschaft",
@@ -653,7 +344,7 @@
           "links": []
         }
       ],
-      "n": "05"
+      "n": "03"
     },
     {
       "id": "anreise",
@@ -667,21 +358,8 @@
           "photo": "",
           "collapsed": false,
           "body": [
-            [
-              [
-                "Flughafen",
-                "Anbieter / Verbindungen"
-              ],
-              [
-                "Amsterdam (AMS)",
-                "KLM, Corendon, TUI fly Nederland"
-              ],
-              [
-                "Düsseldorf (DUS)",
-                "Corendon im Winter Mo, Do, Sa (14.12.26–03.04.27); TUI Sommer Mo und Fr angekündigt"
-              ]
-            ],
-            "Flugtage kontrollieren und nicht nur nach Hinflügen suchen. Manchmal ist eine Pauschalreise trotz einfacher Unterkunft günstiger als der einzelne Flug."
+            "Ab Amsterdam-Schiphol sind KLM, Corendon und TUI fly Nederland die wichtigsten Anlaufstellen. Auch Düsseldorf ist seit Dezember 2026 mit Corendon nonstop angebunden; TUI hat für den Sommer 2027 ebenfalls Flüge angekündigt. Bei TUI und anderen Anbietern auf eventuelle Zwischenlandungen achten.",
+            "Unser Tipp: Schaut auf den niederländischen Seiten auch nach 'retour' (Hin- und Rückflug) und 'logies' (Unterkunft ohne Verpflegung). Der reine Flug muss nicht günstiger sein als das Gesamtpaket."
           ],
           "links": [
             {
@@ -695,18 +373,25 @@
             {
               "url": "https://www.corendon.de/nachcuracao",
               "label": "Corendon"
-            },
-            {
-              "url": "https://www.curacao.com/de/article/entdecke-curacao-mit-neuen-direktfluegen-ab-duesseldorf",
-              "label": "Flugtage ab Düsseldorf"
             }
           ]
         },
         {
           "title": "Preisvergleich: Flug oder Pauschalreise?",
-          "time": "Preisbeispiele vom 19. Dezember 2026",
+          "time": "",
           "photo": "",
           "collapsed": false,
+          "body": [
+            "Wir haben 2022 Flug und Unterkunft getrennt gebucht. Rückblickend würden wir zusätzlich die niederländischen Pauschalreiseangebote vergleichen. Gerade einfache Apartments oder Hotels ohne Verpflegung können den Preis drücken.",
+            "Hin- und Rückflüge für 400–450 € gab es bereits bei Corendon als Aktionspreise. Für die Planung einer bestimmten Finalwoche würde ich damit aber nicht rechnen."
+          ],
+          "links": []
+        },
+        {
+          "title": "Preisbeispiele · Recherche Dezember 2026",
+          "time": "",
+          "photo": "",
+          "collapsed": true,
           "body": [
             [
               [
@@ -730,89 +415,43 @@
                 "705 €"
               ]
             ],
-            "Beispiele vom 19.12.2026, pro Person; Pakete ohne Verpflegung, Belegung und Gepäck prüfen. Preise sind Momentaufnahmen. Für Alleinreisende gleich auf eine Person umstellen. Kosten für Anfahrt, Mietwagen oder Transfer hinzurechnen.",
-            "400–450 € für Hin- und Rückflug sind gelegentlich mögliche Aktionspreise, keine verlässliche Kalkulation."
+            "Das waren Einstiegspreise an unterschiedlichen Terminen, keine direkt vergleichbaren Angebote oder verbindlichen Preise. Gepäck, Belegung, Transfer und Anfahrt zum Flughafen einrechnen."
+          ],
+          "links": []
+        }
+      ],
+      "n": "04"
+    },
+    {
+      "id": "unterwegs",
+      "label": "Unterwegs auf der Insel",
+      "title": "Unterkunft, ÖPNV & Mietwagen",
+      "lead": "Für Fußballabende und abgelegene Grounds ist ein Mietwagen praktisch. Wer sparen will, kann Bus und Auto kombinieren.",
+      "blocks": [
+        {
+          "title": "Unterkunft: Bed & Bike Jan Thiel",
+          "time": "September 2022",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Das Bed & Bike Jan Thiel (Caracasbaaiweg 426) war 2022 für uns die günstigste Unterkunft mit dem besten Preis-Leistungs-Verhältnis. Mehrbett- und Privatzimmer, Pool, aber ein Stück Fußweg zum Strand. Wir organisierten über die Unterkunft auch ein Auto für rund 50 € am Tag inklusive Versicherung und ohne Kreditkarte. In den Randzeiten ließ sich beim Preis noch verhandeln.",
+            "Fragt heute den Preis für Zimmer und Auto als Paket und getrennt an. Wer vor allem Bus fahren möchte, wohnt mit einer Unterkunft in Willemstad praktischer. Jan Thiel ist für Strand und Ausflüge in den Osten gut gelegen; für Westpunt muss man einmal quer durch die Stadtregion."
           ],
           "links": [
             {
-              "url": "https://www.boeklastminute.com/aanbod/vakanties/nederlandse-antillen/curacao/willemstad/the-ritz-curacao/NzdxMHBuNTQ5N3EzNTA0bzExMjYxcDBwNDc4NzQ1MHA",
-              "label": "The Ritz ab Düsseldorf"
-            },
-            {
-              "url": "https://nuactueel.nl/vergelijken/reizen/curacao/curacao/februari",
-              "label": "Amsterdam im Februar"
-            },
-            {
-              "url": "https://www.corendon.nl/wauwie?ppag=2",
-              "label": "Corendon Nederland"
-            },
-            {
-              "url": "https://www.klm.nl/nl-nl/vluchten-amsterdam-naar-curacao",
-              "label": "KLM-Flugpreise"
+              "url": "https://bedandbikecuracao.com/jan-thiel-beach/",
+              "label": "Bed & Bike Jan Thiel"
             }
           ]
         },
         {
-          "title": "Touridee: Valentinswochenende 2027",
-          "time": "Touridee für Februar 2027",
-          "photo": "",
-          "collapsed": true,
-          "body": [
-            "Anreise 12. Februar ab Amsterdam: Samstag 19:00 Barber – Inter, 21:15 Santa Rosa – Dominguito. Sonntag 17:30 Jong Colombia – Atletiko Saliña, 19:45 UNDEBA – Jong Holland. Vier Partien in zwei Tagen, sofern die Ansetzungen bestehen bleiben."
-          ],
-          "links": [
-            {
-              "url": "https://www.wdbsport.com/pap/ffk/1st-division/",
-              "label": "Zum Februar-Spielplan"
-            },
-            {
-              "url": "https://www.instagram.com/curacao_football/?hl=de",
-              "label": "Plakate bei Instagram"
-            }
-          ]
-        }
-      ],
-      "n": "06"
-    },
-    {
-      "id": "unterwegs",
-      "label": "Unterkunft & Mobilität",
-      "title": "Unterwegs auf Curaçao",
-      "lead": "Für Fußballabende und abgelegene Grounds ist ein Mietwagen praktisch. Wer sparen will, kann Bus und Auto kombinieren.",
-      "blocks": [
-        {
-          "title": "ÖPNV: Buslinien für Groundhopper",
+          "title": "Öffentliche Verkehrsmittel",
           "time": "",
           "photo": "",
           "collapsed": false,
           "body": [
-            [
-              [
-                "Linie",
-                "Ziele"
-              ],
-              [
-                "10B",
-                "Punda – Bonam/Brievengat; Haltestelle Kaminda Brievengat bei Kaya Augustino Boelijn für Hato und Francisca"
-              ],
-              [
-                "6A",
-                "Mambo Beach, Caracasbaai, Jan Thiel"
-              ],
-              [
-                "3C",
-                "Lagun und Richtung Playa Kenepa"
-              ],
-              [
-                "9A",
-                "Christoffelpark und Westpunt"
-              ],
-              [
-                "4B",
-                "Flughafen Hato – Otrobanda"
-              ]
-            ],
-            "Die ABC-Tarife liegen bei 2 Cg für Stadt/Osten und 2,50 Cg Richtung Westen; Barzahlung im Bus möglich. In der ABC-Curaçao-App zuerst die Rückfahrt nach dem Abendspiel prüfen. Wenn keine Verbindung mehr fährt, Taxi oder Mietwagen organisieren. Gerade zum späten zweiten Spiel nicht auf spontane Busverbindungen verlassen."
+            "Mit den Bussen der Autobusbedrijf Curaçao (ABC) kommt ihr zu den wichtigsten Stränden und auch zu den Stadien. Für die beiden zentralen Spielorte in Brievengat ist die 10B relevant. Die Fahrpreise liegen bei 2 Cg in der Stadt bzw. im Osten und 2,50 Cg Richtung Westen. Barzahlung ist möglich.",
+            "Am besten in der ABC-Curaçao-App nicht nur die Hinfahrt, sondern zuerst die Rückfahrt nach Abpfiff prüfen. Gerade bei späten Doppelspielen lohnt sich ein Mietwagen oder ein vorab organisierter Rücktransport."
           ],
           "links": [
             {
@@ -822,29 +461,19 @@
             {
               "url": "https://autobusbedrijf.com/nl/route-informatie/plan-je-route/",
               "label": "ABC-Routenplaner"
-            },
-            {
-              "url": "https://www.rome2rio.com/s/Willemstad/Ergilio-Hato-Stadium",
-              "label": "Bus zum Ergilio Hato"
-            },
-            {
-              "url": "https://autobusbedrijf.com/nl/ontdek-curacao/",
-              "label": "Strände mit dem Bus"
-            },
-            {
-              "url": "https://www.onshoreday.com/curacao/bus",
-              "label": "Flughafenbus"
             }
-          ]
+          ],
+          "kind": "bus"
         },
         {
-          "title": "Mietwagen & Spartipps",
+          "title": "Mietwagen: wann lohnt er sich?",
           "time": "",
           "photo": "",
           "collapsed": false,
           "body": [
-            "Kleine Autos bei Autoverhuur in Curaçao: Hyundai i10 mit Schaltung ab 36,50 €/Tag, Automatik ab 42,50 €/Tag. Laut Anbieter ohne Kaution und Kreditkartengarantie. Selbstbeteiligung: 500 € am Mietwagen, 250 € bei Drittschäden.",
-            "Andere Tarife vom 17. Dezember bis 28. Februar; bei weniger als drei Miettagen ist der Ausschluss der Selbstbeteiligung Pflicht. Zwei und drei Miettage durchrechnen. Wer nur an den Spieltagen ein Auto braucht, kann den Rest per Bus erledigen."
+            "Wenn ihr vor allem zum Fußball und zu den Stränden im Westen wollt, ist ein Kleinwagen für einzelne Tage eine gute Lösung. In Willemstad steht das Auto im Berufsverkehr allerdings auch mal länger als gedacht. Für Grote und Kleine Knip einen gemeinsamen Ausflug einplanen und gegebenenfalls direkt zum Stadion in Brievengat weiterfahren.",
+            "Als Vergleich lohnt sich ein Blick auf Autoverhuur in Curaçao. Dort gibt es einen Hyundai i10 mit Schaltung ab 36,50 Euro pro Tag an, einen kleinen Automatikwagen ab 42,50 Euro. Laut Anbieter ohne Kaution und Kreditkartengarantie. Die Selbstbeteiligung liegt bei 500 Euro für Schäden am Mietwagen und 250 Euro für Schäden an Dritten.",
+            "Vom 17. Dezember 2026 bis zum 28. Februar 2027 gilt ein anderer Tarif. Und bei weniger als drei Miettagen ist der Ausschluss der Selbstbeteiligung dort Pflicht. Wer nur das Fußballwochenende motorisiert verbringen will, sollte deshalb zwei und drei Tage durchrechnen."
           ],
           "links": [
             {
@@ -852,35 +481,15 @@
               "label": "Preise und Mietbedingungen"
             }
           ]
-        },
-        {
-          "title": "Unterkunft: Bed & Bike Jan Thiel",
-          "time": "September 2022",
-          "photo": "6943",
-          "collapsed": false,
-          "body": [
-            "Unser Tipp aus September 2022: Bed & Bike Jan Thiel am Caracasbaaiweg 426. Mehrbett- und Privatzimmer, Pool, etwas abseits vom Strand. Damals organisierte uns die Unterkunft einen Kleinwagen für rund 50 €/Tag inklusive Versicherung und ohne Kreditkarte.",
-            "Heute Zimmer und Auto sowohl einzeln als auch als Paket anfragen. In Willemstad wohnen ist für Busfahrten praktischer; in Jan Thiel hat man dafür den Strand in der Nähe."
-          ],
-          "links": [
-            {
-              "url": "https://bedandbikecuracao.com/jan-thiel-beach/",
-              "label": "Bed & Bike Jan Thiel"
-            },
-            {
-              "url": "https://bedandbikecuracao.com/direct-booking-benefit/",
-              "label": "Angebote der Unterkunft"
-            }
-          ]
         }
       ],
-      "n": "07"
+      "n": "05"
     },
     {
       "id": "alltag",
-      "label": "Einreise, Geld & Internet",
-      "title": "Praktische Reiseinfos",
-      "lead": "Die Insel gehört zum Königreich der Niederlande, hat aber eigene Einreise-, Währungs- und Mobilfunkregeln.",
+      "label": "Spartipps & Reiseinfos",
+      "title": "Praktische Infos und Spartipps",
+      "lead": "Curaçao muss keine extrem teure Karibikreise werden. Gerade mit kleinen Entscheidungen bei Unterkunft, Verkehr und Tagesplanung lässt sich einiges sparen.",
       "blocks": [
         {
           "title": "Einreise",
@@ -888,16 +497,12 @@
           "photo": "",
           "collapsed": false,
           "body": [
-            "Für touristische Reisen mit deutschem Reisepass in der Regel kein Visum. Die digitale DI Card ist kostenlos und kann innerhalb der sieben Tage vor Anreise ausgefüllt werden. Aktuelle Bestimmungen vor Abflug prüfen."
+            "Mit deutschem Reisepass braucht ihr für einen normalen Urlaub in der Regel kein Visum. Die kostenlose Digital Immigration Card (DI) innerhalb der sieben Tage vor Anreise im offiziellen Portal ausfüllen. Bestätigung, Unterkunftsadresse und Rück- oder Weiterflug offline speichern. Für andere Reisepässe unbedingt die individuellen Regeln prüfen."
           ],
           "links": [
             {
               "url": "https://dicardcuracao.com/portal",
               "label": "Offizielle Einreisekarte"
-            },
-            {
-              "url": "https://www.curacao.com/en/article/what-do-i-need-to-visit-curacao",
-              "label": "Einreise nach Curaçao"
             },
             {
               "url": "https://www.auswaertiges-amt.de/de/service/laender/niederlande-node/niederlandesicherheit/211084",
@@ -911,21 +516,18 @@
           "photo": "",
           "collapsed": false,
           "body": [
-            "Seit 31. März 2025 gilt der Karibische Gulden (XCG, Cg) anstelle des Antillen-Guldens (ANG); Umstellung 1:1. 1 US-Dollar entspricht 1,79 Cg. Für Bus, kleine Imbisse und Stadion etwas Bargeld einplanen."
+            "Seit 31. März 2025 gilt der Karibische Gulden (XCG, Cg) anstelle des Antillen-Guldens (ANG); Umstellung 1:1. 1 US-Dollar entspricht 1,79 Cg. Für Bus, kleine Imbisse und Stadion etwas Bargeld einplanen.",
+            "Wenn eine Seite noch NAf. oder ANG anzeigt, entspricht der Betrag bei der Umstellung 1:1 dem neuen Gulden. Kleine Ausgaben vorher in Gulden kalkulieren."
           ],
-          "links": [
-            {
-              "url": "https://www.centralbank.cw/functions/banknotes-coins/caribbean-guilder",
-              "label": "Währung und Umstellung"
-            }
-          ]
+          "links": []
         },
         {
           "title": "Günstige eSIMs",
-          "time": "Tarife vom 19. Dezember 2026",
+          "time": "",
           "photo": "",
           "collapsed": false,
           "body": [
+            "2022 hatten wir noch eine lokale SIM. Heute lohnt der Vergleich kleiner eSIM-Pakete – niederländisches EU-Roaming gilt hier nicht automatisch.",
             [
               [
                 "Anbieter",
@@ -953,7 +555,7 @@
                 "50 US-$"
               ]
             ],
-            "Tarife vom 19. Dezember 2026. EU-Roaming nicht voraussetzen. Roamify: zwei 7-Tages-Pakete kosten zusammen 7,94 US-$; zweites erst nach Ablauf aktivieren. GoMoWorld ist für Inselhopping interessant. Offlinekarten vorab herunterladen und Netz/Länderliste prüfen."
+            "Preisstand 19.12.2026. Für zehn Tage sind bei Roamify zwei Siebentagespakete für zusammen 7,94 US-$ eine Option. GoMoWorld ist für mehrere ABC-Inseln interessant. Mit Offlinekarten und WLAN in der Unterkunft reicht oft ein kleines Paket. Netz, Gültigkeitsbeginn und Länderliste vor dem Kauf prüfen."
           ],
           "links": [
             {
@@ -963,10 +565,6 @@
             {
               "url": "https://www.gomoworld.com/de/destinations/Netherlands_Antilles",
               "label": "GoMoWorld"
-            },
-            {
-              "url": "https://www.digicelgroup.com/cw/en/mobile/prepaid/14-days-in-paradise--esim",
-              "label": "Digicel Curaçao"
             },
             {
               "url": "https://esimdb.com/curacao",
@@ -980,7 +578,8 @@
           "photo": "",
           "collapsed": true,
           "body": [
-            "Aktuelle Reisehinweise prüfen, Wertsachen nicht sichtbar im Auto lassen und die Rückfahrt abends vorab klären."
+            "Tagsüber haben wir uns bei unserer Reise im September 2022 wohlgefühlt. Nachts rund um die Partys fanden wir es stellenweise weniger entspannt. Das ist unser Eindruck aus zehn Tagen. Für die Heimfahrt vom Stadion oder vom Feiern würden wir vorher klären, wer fährt oder uns abholt.",
+            "Aktuelle Reisehinweise vor Abflug prüfen; Wertsachen nicht sichtbar im Auto lassen."
           ],
           "links": [
             {
@@ -988,9 +587,44 @@
               "label": "Aktuelle Reisehinweise"
             }
           ]
+        },
+        {
+          "title": "Unsere Spartipps",
+          "kind": "tips",
+          "body": [],
+          "time": "",
+          "photo": "",
+          "links": [],
+          "collapsed": false,
+          "tips": [
+            [
+              "Pauschalreise mitrechnen",
+              "Bei Flug und Unterkunft als Paket auf 'logies' achten. Als Alleinreisender von Anfang an nach einer Person suchen – sonst ist der scheinbare Preisvorteil schnell weg."
+            ],
+            [
+              "Mietwagen nur für bestimmte Tage",
+              "Die beiden Knips und weitere Ausflüge im Westen zusammenlegen. Zwei und drei Miettage durchrechnen: Bei manchen Anbietern ist der Ausschluss der Selbstbeteiligung unter drei Tagen Pflicht."
+            ],
+            [
+              "Strand ohne Liege",
+              "Eintritt und Liegenpreis sind zwei verschiedene Dinge. Öffentliche Strände, Handtuch und eigene Schnorchelmaske sparen schnell Geld."
+            ],
+            [
+              "Eigene Trinkflasche",
+              "Das Leitungswasser gilt als trinkbar. Statt täglich Wasserflaschen zu kaufen, füllt eure Flasche an der Unterkunft auf."
+            ],
+            [
+              "Mittags lokal essen",
+              "Plasa Bieu in Willemstad ist eine gute Adresse für ein Mittagessen. Wer schon tagsüber einkauft oder isst, muss nach dem letzten Spiel nicht noch auf Restaurantsuche gehen."
+            ],
+            [
+              "ABC-Inseln als Gabelflug",
+              "Bei mehreren Inseln für die Langstrecke die Option 'Mehrere Reiseziele' prüfen. Ein gesparter Inselflug kann mehr bringen als der vermeintlich günstigere Rückflug vom gleichen Flughafen."
+            ]
+          ]
         }
       ],
-      "n": "08"
+      "n": "06"
     },
     {
       "id": "baseball",
@@ -1006,68 +640,21 @@
           "body": [
             "Das Stadion di Rif liegt im Bereich Otrobanda; über seine Zukunft wurde diskutiert. Ein weiteres wichtiges Ziel ist der Tio Daou Ballpark. Wir haben 2022 auch beim Jugendbaseball vorbeigeschaut; den genauen Ground nahe der Emma-Brücke konnten wir nicht sicher identifizieren."
           ],
-          "links": [
-            {
-              "url": "https://www.google.com/maps/search/?api=1&query=Stadion%20di%20Rif%20Willemstad%2C%20Cura%C3%A7ao",
-              "label": "Stadion di Rif suchen"
-            },
-            {
-              "url": "https://www.curacaochronicle.com/post/local/rif-stadium-a-historical-sporting-and-cultural-landmark-must-not-disappear/",
-              "label": "Diskussion um das Stadion"
-            }
-          ]
+          "links": []
         },
         {
-          "title": "Profiliga · 24. Januar bis 4. Februar 2027",
-          "time": "24. Januar bis 4. Februar 2027",
+          "title": "Curaçao Professional Baseball League",
+          "time": "",
           "photo": "",
           "collapsed": false,
           "body": [
-            "Curaçao Suns, Curaçao Goats und Willemstad Cannons spielen im Tio Daou Ballpark jeweils ab 19:30 Uhr, sieben Innings.",
-            [
-              [
-                "Datum 2027",
-                "Programm"
-              ],
-              [
-                "24.–30. Januar",
-                "Jeden Abend ein Spiel"
-              ],
-              [
-                "31. Januar",
-                "Spielfrei"
-              ],
-              [
-                "1. Februar",
-                "Goats bei den Suns"
-              ],
-              [
-                "2. Februar",
-                "Goats bei den Cannons"
-              ],
-              [
-                "3. Februar",
-                "Reserve für Nachholspiele"
-              ],
-              [
-                "4. Februar",
-                "Finale der besten beiden"
-              ]
-            ],
-            "Die Liga bietet eine monatliche Fanmitgliedschaft (19,99 US-$) mit Zugang zu allen Spielen an. Einzelkartenpreis vorab erfragen."
+            "In der Profiliga spielen unter anderem die Curaçao Suns, Curaçao Goats und Willemstad Cannons im Tio Daou Ballpark. Das veröffentlichte Programm für Januar/Februar 2027 umfasst Abendspiele mit sieben Innings. Den konkreten Kalender gibt es beim Veranstalter.",
+            "Zum Recherchestand wurde eine monatliche Fanmitgliedschaft (19,99 US-$) mit Stadionzugang zu allen Spielen angeboten; wer nur einmal hinwill, fragt vorab nach Einzelkarten."
           ],
           "links": [
             {
               "url": "https://curprofbaseball.com/schedule",
               "label": "Spielplan der Profiliga"
-            },
-            {
-              "url": "https://curprofbaseball.com/membership",
-              "label": "Fanmitgliedschaft"
-            },
-            {
-              "url": "https://www.google.com/maps/search/?api=1&query=Tio%20Daou%20Ball%20Park%2C%20Cura%C3%A7ao",
-              "label": "Tio Daou auf der Karte"
             }
           ]
         },
@@ -1075,81 +662,36 @@
           "title": "Weitere Ligen & lokale Quellen",
           "time": "",
           "photo": "",
-          "collapsed": true,
+          "collapsed": false,
           "body": [
-            "Für AA-Liga und Jugendwettbewerbe beim Verband FEBeKo und in lokalen Medien nachschauen. Der AA-Meister wurde im August 2026 in einer Best-of-seven-Serie ermittelt. Zeiten für einzelne Parallelveranstaltungen vorher abgleichen."
+            "Auch die lokale AA-Liga und der Nachwuchs sind interessant. Der Verband FEBeKo veröffentlicht Ansetzungen über seine Kanäle. Die AA-Meisterschaft 2026 wurde im August in einer Best-of-seven-Serie entschieden."
           ],
           "links": [
             {
               "url": "https://www.facebook.com/baseballcuracao/",
               "label": "Verband auf Facebook"
-            },
-            {
-              "url": "https://www.instagram.com/baseballcuracao/",
-              "label": "FEBeKo bei Instagram"
-            },
-            {
-              "url": "https://kikotapasando.com/cbf-ta-sera-temporada-regular-di-cnc-aa-en-grande/",
-              "label": "CNC AA auf Papiamentu"
-            },
-            {
-              "url": "https://ffk.cw/ffk-championship/?view=competition/2532/schedule",
-              "label": "Zweitligatermine der FFK"
             }
           ]
         }
       ],
-      "n": "09"
+      "n": "07"
     },
     {
       "id": "insel",
       "label": "Sehenswertes & Spartipps",
       "title": "Was lohnt sich neben dem Fußball?",
-      "lead": "Die Strände sind auf Curaçao kein schlechter Lückenfüller zwischen zwei Spieltagen.",
+      "lead": "Wer Fußball und Urlaub verbinden möchte, findet auf Curaçao genügend Alternativen für spielfreie Tage.",
       "blocks": [
         {
           "title": "Strände",
           "time": "Unsere Favoriten im September 2022",
-          "photo": "",
+          "photo": "6943",
           "collapsed": false,
           "body": [
-            [
-              [
-                "Ziel",
-                "Tipp"
-              ],
-              [
-                "Grote Knip & Kleine Knip",
-                "Unsere Favoriten 2022; Westen der Insel"
-              ],
-              [
-                "Playa Piskadó",
-                "Chancen auf Schildkröten; Abstand halten"
-              ],
-              [
-                "Jan Thiel & Mambo Beach",
-                "Gut mit einem Fußballabend kombinierbar; Kosten für Eintritt/Liegen prüfen"
-              ]
-            ]
+            "Unsere Lieblingsstrände aus September 2022 waren Grote Knip und Kleine Knip, auch Playa Kenepa Grandi und Kenepa Chiki genannt. Beide liegen nah beieinander im Westen der Insel. Playa Grandi bei Westpunt (Playa Piskadó) ist ein weiterer Anlaufpunkt für Schildkröten; haltet Abstand zu den Tieren.",
+            "Mambo Beach und Jan Thiel lassen sich gut mit dem Fußball verbinden. Bei den kommerziellen Beachclubs Eintritt und Liegen getrennt prüfen."
           ],
-          "links": [
-            {
-              "url": "https://www.lonelyplanet.com/points-of-interest/grote-knip/1548571",
-              "label": "Lonely Planet zu Grote Knip"
-            },
-            {
-              "url": "https://www.reddit.com/r/curacao/comments/1iap3cw",
-              "label": "Strände und Liegen"
-            },
-            {
-              "url": "https://www.curacao.com/en/activity/playa-grandi-playa-piskado",
-              "label": "Playa Piskadó"
-            },
-            {
-              "url": "https://www.curacao.com/nl/questions/other/is-it-ok-to-drink-the-tap-water-in-curacao",
-              "label": "Infos zum Leitungswasser"
-            }
-          ]
+          "links": []
         },
         {
           "title": "Willemstad: Essen & Geschichte",
@@ -1157,29 +699,14 @@
           "photo": "",
           "collapsed": false,
           "body": [
-            "Plasa Bieu ist eine gute Adresse für lokales Mittagessen (z. B. Stoba und Funchi). Punda, Otrobanda und Pietermaai zu Fuß erkunden. Wenn die Emma-Brücke geöffnet ist, fährt der kleine Ponchi kostenlos zwischen den Ufern.",
-            "Das Museum Kura Hulanda und die Geschichte des Aufstands um Tula 1795 bei Kenepa gehören für uns zur historischen Einordnung."
+            "Wer in Willemstad etwas essen will, sollte die alte Markthalle Plasa Bieu zum Mittagessen ansteuern. Dort sitzt ihr an langen Tischen und bekommt zum Beispiel Stobá, einen Eintopf, oder Fisch mit Funchi aus Maismehl. Fürs Abendessen nach dem Spätspiel ist die Markthalle die denkbar schlechteste Adresse.",
+            "Punda, Otrobanda und Pietermaai zu Fuß erkunden. Wenn die Emma-Brücke für ein Schiff zur Seite schwenkt, bringt euch der kleine Ponchi kostenlos ans andere Ufer.",
+            "Bei Kenepa begann 1795 der von Tula angeführte Aufstand versklavter Menschen. Das Museum Kura Hulanda in Otrobanda hilft, die Geschichte der Insel besser einzuordnen."
           ],
           "links": [
             {
-              "url": "https://www.canonvannederland.nl/nl/page/362873/de-opstand-van-tula",
-              "label": "Die Geschichte von Tula"
-            },
-            {
               "url": "https://www.curacao.com/nl/activity/kura-hulanda-museum",
               "label": "Museum Kura Hulanda"
-            },
-            {
-              "url": "https://www.naarcuracao.com/lokaal-eten-curacao/",
-              "label": "Lokale Küche und Plasa Bieu"
-            },
-            {
-              "url": "https://www.atlasobscura.com/places/the-abandoned-pietermaai-mansions-willemstad-curacao",
-              "label": "Historische Bilder aus Pietermaai"
-            },
-            {
-              "url": "https://www.lonelyplanet.com/articles/top-things-to-do-in-curacao",
-              "label": "Willemstad bei Lonely Planet"
             }
           ]
         },
@@ -1189,77 +716,33 @@
           "photo": "7292",
           "collapsed": false,
           "body": [
-            "Gut mit Jan Thiel kombinierbar: Fort Beekenburg an der Caracasbaai, daneben Tugboat Beach mit einem Wrack im flachen Wasser. Für den Christoffelberg im gleichnamigen Nationalpark früh starten (Aufstieg 6–10 Uhr). Flamingos lassen sich u. a. bei Jan Kok beobachten."
+            "Fort Beekenburg an der Caracasbaai ist frei zugänglich. Am Tugboat Beach liegt der namensgebende Schlepper in rund fünf Metern Tiefe. Für den Christoffelberg früh losfahren: Aufstieg nur zwischen 6 und 10 Uhr (Stand Dezember 2026). Flamingos könnt ihr mit etwas Glück an den Salinen bei Jan Kok beobachten."
           ],
           "links": [
-            {
-              "url": "https://augustjuly.com/blog/fort-beekenburg-curacao/",
-              "label": "Fort Beekenburg und Tugboat Beach"
-            },
             {
               "url": "https://www.christoffelpark.org/nl_NL/opening-hours-fees",
               "label": "Startzeiten im Christoffelpark"
-            },
-            {
-              "url": "https://www.curacao.com/en/activity/landhuis-jan-kok",
-              "label": "Jan Kok und die Salinen"
-            },
-            {
-              "url": "https://www.curacao.com/en/activity/tug-boat",
-              "label": "Wrack am Tugboat Beach"
-            }
-          ]
-        },
-        {
-          "title": "Kleine Spartipps",
-          "time": "",
-          "photo": "",
-          "collapsed": true,
-          "body": [
-            "Leitungswasser ist trinkbar. Eigene Trinkflasche mitnehmen, kostenlose Strände nutzen und Liegenpreise kontrollieren. Für Lebensmittel und Mittagessen auch abseits der Beachclubs schauen."
-          ],
-          "links": [
-            {
-              "url": "https://www.curacao.com/nl/questions/other/is-it-ok-to-drink-the-tap-water-in-curacao",
-              "label": "Infos zum Leitungswasser"
-            },
-            {
-              "url": "https://www.reddit.com/r/curacao/comments/1iap3cw",
-              "label": "Strände und Liegen"
             }
           ]
         }
       ],
-      "n": "10"
+      "n": "08"
     },
     {
       "id": "abc",
       "label": "ABC-Inselhopping",
       "title": "Aruba & Bonaire kombinieren",
-      "lead": "Drei Fußballverbände reden sich leichter als drei Inseln bereisen lassen.",
+      "lead": "Aruba und Bonaire lassen sich mit einem Aufenthalt auf Curaçao kombinieren. Zwischen den drei Inseln gibt es allerdings noch keine buchbare öffentliche Fähre.",
       "blocks": [
         {
           "title": "Fähre: bisher nur ein Projekt",
-          "time": "Stand vom 19. Dezember 2026",
+          "time": "",
           "photo": "",
           "collapsed": false,
           "body": [
-            "Am 7. Dezember 2026 wurde eine Absichtserklärung für eine Verbindung der ABC-Inseln bekannt. Aruba vergab eine Machbarkeitsstudie (233.290 US-$). Ein buchbarer öffentlicher Fährverkehr zwischen den Inseln existiert zum Recherchestand nicht."
+            "Zwischen Aruba, Bonaire und Curaçao gibt es bislang keine reguläre buchbare Passagierfähre. Eine Absichtserklärung der drei Inseln vom Dezember 2026 und eine Machbarkeitsstudie geben Anlass zur Hoffnung. Für die Reiseplanung vorerst mit Flügen rechnen."
           ],
-          "links": [
-            {
-              "url": "https://bonairegov.com/es/actualidad/resumen-de-noticias/artikel/bonaire-aruba-y-curazao-fortalecen-la-cooperacion-regional-con-la-firma-de-un-acuerdo",
-              "label": "Mitteilung der Regierung von Bonaire"
-            },
-            {
-              "url": "https://www.gobierno.aw/gunning-van-een-project-in-het-kader-van-het-landspakketproject-request-for-proposals",
-              "label": "Auftrag für die Machbarkeitsstudie"
-            },
-            {
-              "url": "https://nu.cw/2026/12/08/abc-eilanden-tekenen-akkoord-en-onderzoeken-komst-veerverbinding/",
-              "label": "Einordnung bei Nu.cw"
-            }
-          ]
+          "links": []
         },
         {
           "title": "Inselflüge & Zusatzkosten",
@@ -1267,21 +750,8 @@
           "photo": "",
           "collapsed": false,
           "body": [
-            [
-              [
-                "Route",
-                "Preisbeispiel"
-              ],
-              [
-                "Curaçao – Bonaire",
-                "Winair 17.–24.04.27 ab 208 US-$ retour + 75 US-$ Besucherabgabe zum Regelsatz"
-              ],
-              [
-                "Curaçao – Aruba",
-                "14.01.27 ab 159 US-$ einfach + i. d. R. 20 US-$ Abgabe für Fluganreise"
-              ]
-            ],
-            "Divi Divi Air, Z Air und Winair vergleichen. Bei Abgaben Ausnahmen, aktuelle Regeln und Rückflug einkalkulieren."
+            "Divi Divi Air, Z Air und Winair vergleichen. Bei unserer Recherche lagen Flüge nach Bonaire beispielsweise ab rund 208 US-$ retour und nach Aruba ab 159 US-$ einfach. Die Preise sind Momentaufnahmen.",
+            "Auf Bonaire kommen für erwachsene Urlauber zum Regelsatz 75 US-$ Besucherabgabe hinzu, auf Aruba für Fluganreisen in der Regel 20 US-$ Abgabe. Ausnahmen und aktuelle Regeln prüfen."
           ],
           "links": [
             {
@@ -1295,14 +765,6 @@
             {
               "url": "https://flights.winair.sx/en/flights-from-curacao",
               "label": "Winair ab Curaçao"
-            },
-            {
-              "url": "https://bonairegov.com/en/products-and-services/nature-and-environment/visitor-entry-tax",
-              "label": "Besucherabgabe Bonaire"
-            },
-            {
-              "url": "https://www.aruba.com/us/plan-your-visit/getting-to-aruba/online-ed-card",
-              "label": "Einreise Aruba"
             }
           ]
         },
@@ -1312,22 +774,17 @@
           "photo": "",
           "collapsed": false,
           "body": [
-            "Beispielsweise Amsterdam – Curaçao, Inselwechsel, Rückflug Aruba – Amsterdam vergleichen. So spart ihr eventuell einen Regionalflug. Bei getrennten Tickets ausreichend Umsteigepuffer einplanen."
+            "Bei einer Kombination bietet sich Amsterdam–Curaçao und Aruba–Amsterdam als Gabelflug an. Die Strecke dazwischen könnt ihr separat buchen. So entfällt ein Regionalflug. Kostet der sonst nötige Inselflug 120 € und der Gabelflug nur 70 € mehr, spart ihr 50 € pro Kopf (Rechenbeispiel). Bei getrennten Tickets ausreichend Puffer einplanen."
           ],
-          "links": [
-            {
-              "url": "https://www.klm.aw/en-aw/flights-from-oranjestad-aruba",
-              "label": "KLM ab Aruba"
-            }
-          ]
+          "links": []
         },
         {
           "title": "Fußball auf den Nachbarinseln",
           "time": "",
           "photo": "",
-          "collapsed": true,
+          "collapsed": false,
           "body": [
-            "Aruba und Bonaire organisieren eigene Wettbewerbe. Aruba ist FIFA-Mitglied, Bonaire Mitglied der CONCACAF. Ob ihr beide als Länderpunkt zählt, hängt von eurer Zählweise ab."
+            "Auf Aruba nach der Division di Honor (AVB), auf Bonaire nach der FFB Championship suchen. Erst Spieltage und dann Flüge abgleichen. Curaçao und Aruba gehören der FIFA an, Bonaire nur der CONCACAF – die Entscheidung über den Länderpunkt überlassen wir euch."
           ],
           "links": [
             {
@@ -1337,19 +794,169 @@
             {
               "url": "https://www.facebook.com/BonaireFootballFederation/",
               "label": "Verband von Bonaire"
-            },
-            {
-              "url": "https://www.concacaf.com/inside-concacaf/member-associations/bonaire",
-              "label": "Bonaire bei der CONCACAF"
-            },
-            {
-              "url": "https://www.curacao.com/nl/article/bruggen",
-              "label": "Die Emma-Brücke und der Ponchi"
             }
           ]
         }
       ],
-      "n": "11"
+      "n": "09"
+    }
+  ],
+  "leagueSeason": {
+    "eyebrow": "SAISONKALENDER · ERSTE LIGA",
+    "title": "SAISONZEITEN AUF CURAÇAO",
+    "factWindow": "Dez–Mär",
+    "factNote": "Hinrunde 2026/27 · weitere Termine offen",
+    "lead": "Die Saisonzeiten wechseln. Die beiden jüngsten Spielzeiten begannen im Oktober bzw. Dezember. Die markierten Monate sind daher eine Orientierung für den aktuellen Spielbetrieb und kein fester jährlicher Rhythmus.",
+    "peakMonths": [
+      12,
+      1,
+      2,
+      3
+    ],
+    "fringeMonths": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "nextSeasonNote": "Für 2026/27 ist die Hinrunde bis Mitte März 2027 veröffentlicht. Termine der Rückrunde und der Meisterrunde sind noch offen. Prüft den aktuellen Kalender der FFK, bevor ihr bucht.",
+    "alternateNote": "Auch zweite und dritte Liga, Pokal, Nachwuchsfußball oder Baseball prüfen.",
+    "checkedAt": "2026-12-19",
+    "history": [
+      {
+        "year": "2026/27",
+        "start": "11.12.2026",
+        "end": "offen",
+        "note": "Hinrunde bis 14.03.2027"
+      },
+      {
+        "year": "2025/26",
+        "start": "19.10.2025",
+        "end": "31.05.2026"
+      },
+      {
+        "year": "2024/25",
+        "start": "–",
+        "end": "–",
+        "note": "Keine Meisterschaft"
+      },
+      {
+        "year": "2023/24",
+        "start": "–",
+        "end": "–",
+        "note": "Saison abgebrochen"
+      },
+      {
+        "year": "2022",
+        "start": "März",
+        "end": "Oktober"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://es.concacaf.com/news/memorable-games-and-figures-of-the-concacaf-champions-cup",
+      "label": "CONCACAF zum Finale 1967"
+    },
+    {
+      "url": "https://gobiernu.cw/wp-content/uploads/2019/06/Buurtprofiel_Soto._.pdf#page=38",
+      "label": "Stadtteilporträt von Soto"
+    },
+    {
+      "url": "https://deportekorsou.com/inter-willemstad-kampion-prome-divishon-i-santa-rosa-kampion-di-dos-divishon/",
+      "label": "Der Aufstieg von Santa Rosa"
+    },
+    {
+      "url": "https://www.rome2rio.com/s/Willemstad/Ergilio-Hato-Stadium",
+      "label": "Bus zum Ergilio Hato"
+    },
+    {
+      "url": "https://www.onshoreday.com/curacao/bus",
+      "label": "Flughafenbus"
+    },
+    {
+      "url": "https://www.curacao.com/en/activity/playa-grandi-playa-piskado",
+      "label": "Playa Piskadó"
+    },
+    {
+      "url": "https://www.curacao.com/nl/questions/other/is-it-ok-to-drink-the-tap-water-in-curacao",
+      "label": "Infos zum Leitungswasser"
+    },
+    {
+      "url": "https://www.canonvannederland.nl/nl/page/362873/de-opstand-van-tula",
+      "label": "Die Geschichte von Tula"
+    },
+    {
+      "url": "https://bonairegov.com/en/products-and-services/nature-and-environment/visitor-entry-tax",
+      "label": "Besucherabgabe Bonaire"
+    },
+    {
+      "url": "https://www.aruba.com/us/plan-your-visit/getting-to-aruba/online-ed-card",
+      "label": "Einreise Aruba"
+    },
+    {
+      "url": "https://www.rsssf.org/tablesc/curacao2026.html",
+      "label": "Tabellen und Ergebnisse"
+    },
+    {
+      "url": "https://www.cvv-willemstad.com/blog/inter-willemstad-kampioen-2025-2026",
+      "label": "So erlebte Inter das Finale"
+    },
+    {
+      "url": "https://www.wdbsport.com/nl/team/deportivo-santa-rosa/",
+      "label": "Spielplan von Santa Rosa"
+    },
+    {
+      "url": "https://kikotapasando.com/2026/08/12/torneo-kopa-korsou-2026-ta-kla-pa-ranka-sali-awe-anochi-12-di-ougustus-2026/",
+      "label": "Pokalstart auf Papiamentu"
+    },
+    {
+      "url": "https://kikotapasando.com/kopa-korsou/",
+      "label": "Die beiden Endspiele"
+    },
+    {
+      "url": "https://paradisefm.cw/inter-willemstad-winnaar-kopa-korsou-2026/",
+      "label": "Vier Minuten im Dezember"
+    },
+    {
+      "url": "https://www.rsssf.org/tablesc/curacaochamp.html",
+      "label": "Meister und Spielzeiten"
+    },
+    {
+      "url": "https://www.google.com/maps/search/?api=1&query=SV%20Vesta%20Stadion%20Jo%20Mathilda%2C%20Cura%C3%A7ao&query_place_id=ChIJk1wPeACdhI4RbVJwLIpUHtI",
+      "label": "Stadion Jo Mathilda"
+    },
+    {
+      "url": "https://www.jongcolombia.com/",
+      "label": "Jong Colombia"
+    },
+    {
+      "url": "https://www.sport.cw/centro-barber-a-gana-subt/",
+      "label": "Der Klásiko bei Sport.cw"
+    },
+    {
+      "url": "https://www.digicelgroup.com/cw/en/mobile/prepaid/14-days-in-paradise--esim",
+      "label": "Digicel Curaçao"
+    },
+    {
+      "url": "https://www.google.com/maps/search/?api=1&query=Tio%20Daou%20Ball%20Park%2C%20Cura%C3%A7ao",
+      "label": "Tio Daou auf der Karte"
+    },
+    {
+      "url": "https://www.instagram.com/baseballcuracao/",
+      "label": "FEBeKo bei Instagram"
+    },
+    {
+      "url": "https://bonairegov.com/es/actualidad/resumen-de-noticias/artikel/bonaire-aruba-y-curazao-fortalecen-la-cooperacion-regional-con-la-firma-de-un-acuerdo",
+      "label": "Mitteilung der Regierung von Bonaire"
+    },
+    {
+      "url": "https://www.klm.aw/en-aw/flights-from-oranjestad-aruba",
+      "label": "KLM ab Aruba"
     }
   ]
 }

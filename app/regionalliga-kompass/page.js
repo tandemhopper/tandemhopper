@@ -6,10 +6,35 @@ import leagues from './data/leagues.json'
 import Simulator from './Simulator'
 import './kompass.css'
 
-export const metadata={
-  title:'Regionalliga-Kompass · Das Kompassmodell simulieren',
-  description:'Stell vier Regionalligen zusammen, teste das Kompassmodell und berechne auf der Deutschlandkarte alle 19 Auswärtsfahrten für deinen Verein.',
-  alternates:{canonical:'/regionalliga-kompass'}
+const title = 'Regionalliga-Kompass | Tandemhopper'
+const description = 'Wie könnten die vier Regionalligen ab 2028/29 aussehen? Vergleiche mögliche Staffeln, Derbys und Auswärtsfahrten auf der Karte.'
+const canonical = '/regionalliga-kompass'
+const image = {
+  url: 'https://cdn.sanity.io/images/90kx3kio/production/e2fc26348201e8cabc431939542538203f562ad5-1286x675.jpg',
+  width: 1286,
+  height: 675,
+  alt: 'Regionalliga-Kompass mit Deutschlandkarte, Vereinswappen und dem Beispiel BSG Chemie Leipzig.'
+}
+
+export const metadata = {
+  title: 'Regionalliga-Kompass · Das Kompassmodell simulieren',
+  description,
+  alternates: {canonical},
+  openGraph: {
+    type: 'website',
+    locale: 'de_DE',
+    siteName: 'Tandemhopper',
+    url: canonical,
+    title,
+    description,
+    images: [image]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [{url: image.url, alt: image.alt}]
+  }
 }
 export const revalidate=300
 

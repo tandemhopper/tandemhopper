@@ -1,0 +1,531 @@
+{
+  "deck": "Die ruhige Seite der Karibik.",
+  "intro": [
+    "Bonaire ist deutlich kleiner und ruhiger als Curaçao und Aruba. Die Insel ist unkompliziert zu bereisen, ideal zum Schnorcheln und Tauchen, und für einen Urlaub mit ein bisschen Fußball bestens geeignet. Wer dagegen möglichst viele verschiedene Grounds sammeln möchte, sollte sich vorher sehr genau mit den Spielplänen beschäftigen.",
+    "Bonaire gehört als besondere Gemeinde zu den Niederlanden. Fußballerisch ist die Insel Mitglied der CONCACAF, aber nicht der FIFA. Für alle, die streng nach FIFA-Mitgliedern zählen, ist Bonaire damit kein eigener Länderpunkt."
+  ],
+  "highlights": [
+    [
+      "anreise",
+      "Anreise",
+      "Ab Amsterdam",
+      "Pauschalangebote mit Flug und Hotel lohnen sich.",
+      "flight"
+    ],
+    [
+      "alltag",
+      "Einreise",
+      "Reisepass · $75",
+      "Visumfrei für deutsche Urlauber; Touristenabgabe beachten.",
+      "entry"
+    ],
+    [
+      "unterwegs",
+      "Mobilität",
+      "Golfcart & Mietwagen",
+      "Erste Buslinie nach Rincon in Vorbereitung.",
+      "car"
+    ],
+    [
+      "abc",
+      "Inselhopping",
+      "Curaçao & Aruba",
+      "Regionalflüge; Fähre bislang nur ein Projekt.",
+      "islands"
+    ]
+  ],
+  "photos": {},
+  "leagueSeason": {
+    "eyebrow": "SAISONKALENDER · ERSTE LIGA",
+    "title": "SAISONZEITEN AUF BONAIRE",
+    "factWindow": "Nov–Mai",
+    "factNote": "Orientierung · Finaltermine variieren",
+    "lead": "Die Saison beginnt meist im Herbst. November bis Mai war in den letzten abgeschlossenen Spielzeiten die verlässlichere Orientierung; die Finalrunden fallen aber je nach Saison sehr unterschiedlich aus.",
+    "peakMonths": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "fringeMonths": [
+      9,
+      10,
+      6,
+      7,
+      8
+    ],
+    "nextSeasonNote": "Für 2026/27 liegt uns noch kein bestätigter Saisonkalender vor. 2025/26 wurde der Spielbetrieb zeitweise unterbrochen; das Finale fand erst Ende November 2026 statt. Vor der Flugbuchung Termine vor Ort überprüfen.",
+    "alternateNote": "Nations League, FFB Cup, ABC Unity Cup und Frauen- bzw. Jugendfußball prüfen.",
+    "checkedAt": "2026-12-19",
+    "history": [
+      {
+        "year": "2026/27",
+        "start": "offen",
+        "end": "offen"
+      },
+      {
+        "year": "2025/26",
+        "start": "07.11.2025",
+        "end": "29.11.2026",
+        "note": "Unterbrechung im Spielbetrieb"
+      },
+      {
+        "year": "2024/25",
+        "start": "24.11.2024",
+        "end": "30.08.2025"
+      },
+      {
+        "year": "2023/24",
+        "start": "29.09.2023",
+        "end": "28.06.2024"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "saison",
+      "label": "Saison & Spielpläne",
+      "title": "Wann wird Fußball gespielt?",
+      "lead": "Ligaspiele sind häufig am Abend. Wer nur wenige Tage auf der Insel hat, sollte mit einem festen Spieltermin planen.",
+      "blocks": [
+        {
+          "title": "Saisonkalender",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [],
+          "links": [],
+          "kind": "season"
+        },
+        {
+          "title": "Wo findet man Ansetzungen?",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Die erste Anlaufstelle ist der Verband FFB. Lokale Spieltagsplakate und kurzfristige Änderungen erscheinen vor allem in sozialen Medien. Bonaire.nu berichtet regelmäßig über die Liga, die Nationalmannschaft und die Endspiele. Auch die App FFBoneiru ist einen Blick wert; die Aktualität der einzelnen Einträge immer überprüfen."
+          ],
+          "links": [
+            {
+              "label": "FFB · Facebook",
+              "url": "https://www.facebook.com/BonaireFootballFederation/"
+            },
+            {
+              "label": "Bonaire.nu · Sport",
+              "url": "https://www.bonaire.nu/nieuws/sport"
+            }
+          ],
+          "kind": "fixtures"
+        },
+        {
+          "title": "Ligasystem",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "2025/26 begannen zehn Mannschaften gemeinsam in der regulären Saison. Die sechs besten spielten anschließend in der Eredivisie, die übrigen vier in der Tweede Divisie. Zum Abschluss gab es Endspiele. Atletiko Flamingo gewann das Meisterschaftsfinale Ende November 2026 gegen Vespo mit 3:2 nach Verlängerung. In vorherigen Jahren gab es eine Kaya 6 und Kaya 4. Das Format ist also nicht in Stein gemeißelt."
+          ],
+          "links": []
+        },
+        {
+          "title": "Nationalmannschaft & Länderpunkt",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Seit 2014 ist Bonaire Vollmitglied der CONCACAF. Einen Platz in der FIFA-Weltrangliste gibt es nicht. In der regionalen CONCACAF-Rangliste lag Bonaire am 31. Juli 2026 auf Platz 32 von 41. Im November 2026 stieg die Auswahl aus League B ab. Einige Nationalspieler sind in niederländischen Ligen unterwegs, unter anderem Jort van der Sande.",
+            "Nations-League-Spielblöcke sind für Hopper besonders interessant: 2024 fanden in Rincon vier Länderspiele in wenigen Tagen statt. Aber aufgepasst: Nicht jedes nominelle Heimspiel findet auf Bonaire statt; auch an neutralen Austragungsorten oder gelegentlich in den Niederlanden wird gespielt. Entscheidend ist der Spielort, nicht die Heim/Auswärts-Anzeige."
+          ],
+          "links": [
+            {
+              "label": "CONCACAF · Nations League",
+              "url": "https://www.concacaf.com/competitions/nations-league/"
+            }
+          ]
+        },
+        {
+          "title": "Tickets",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Beim Länderspiel gegen El Salvador im September 2024 haben wir unserer Erinnerung nach etwa 20 Euro bezahlt. Rund 950 Zuschauer waren da, Karten bekamen wir vor Ort. Für die Liga oder künftige Länderspiele sind das keine verbindlichen Preise. Bei einem Finale frühzeitig die Ankündigung des Verbands beachten."
+          ],
+          "links": []
+        }
+      ],
+      "n": "01"
+    },
+    {
+      "id": "stadien",
+      "label": "Stadien & Fankultur",
+      "title": "Wo lohnt sich der Stadionbesuch?",
+      "lead": "Die Auswahl ist klein. Wer aber ein gut besuchtes Spiel in Rincon erwischt, bekommt deutlich mehr mit als nur einen Haken auf der Karte.",
+      "blocks": [
+        {
+          "title": "Stadion Antonio Trenidat · Rincon",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Der wichtigste Spielort für die Liga und viele Länderspiele, mit Kunstrasen, Flutlicht und überdachter Stahltribüne. Nebenan befindet sich ein Baseballplatz. 2024 saßen wir hier beim Länderspiel gegen El Salvador direkt neben einer Trommelgruppe. Besonders interessant ist ein Abend mit mehreren Spielen."
+          ],
+          "links": []
+        },
+        {
+          "title": "Stadion in Playa · Kralendijk",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Das alte Stadion im Zentrum von Kralendijk wird auch Municipal Stadium genannt. Es liegt nur wenige Gehminuten vom Hauptplatz und vom Kreuzfahrthafen entfernt. Das Sportgelände wurde 2023/24 renoviert, unter anderem die Leichtathletikanlage. Ob hier aktuell regulärer Fußball ausgetragen wird, konnten wir nicht verbindlich bestätigen. Vor dem Besuch gezielt nach Ansetzungen fragen."
+          ],
+          "links": []
+        },
+        {
+          "title": "Die interessanten Vereine",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Real Rincon und Vespo kommen beide aus Rincon. Auch die Begegnungen zwischen Real Rincon und Atletiko Flamingo sind einen Blick wert. Beim Endspiel dieser beiden Mannschaften im August 2025 waren laut lokaler Presse 1.961 Zuschauer im Antonio Trenidat – für Bonaire eine beachtliche Kulisse. Beim ABC Unity Cup treffen zudem Vereine aus Aruba, Curaçao und Bonaire aufeinander. 2025 gewann Britannia aus Aruba gegen Jong Colombia aus Curaçao. Feste jährliche Termine sind nicht bestätigt."
+          ],
+          "links": []
+        }
+      ],
+      "n": "02"
+    },
+    {
+      "id": "anreise",
+      "label": "Anreise & Pauschalreisen",
+      "title": "Pauschalurlaub oder selbst buchen?",
+      "lead": "Gerade ab Amsterdam sind Flug und Unterkunft als Paket häufig interessanter als ein reines Flugticket.",
+      "blocks": [
+        {
+          "title": "Ab Amsterdam nach Bonaire",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Im veröffentlichten Winterflugplan 2026/27 stehen KLM, TUI und Corendon ab Amsterdam. Je nach Umlauf gibt es einen Zwischenstopp auf einer anderen Insel. Ab Düsseldorf ist uns kein regulärer Nonstopflug nach Bonaire bekannt. Zusätzlich gibt es Verbindungen aus Nordamerika, etwa Miami, Atlanta, Newark, Houston und saisonal Toronto. Wer aus Deutschland kommt, sollte zunächst ab Amsterdam suchen."
+          ],
+          "links": []
+        },
+        {
+          "title": "Was kostet die Reise?",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Unser Schnäppchen im September 2024: eine Woche im Corallium Hotel & Villas mit KLM-Flug für 650 Euro pro Person. Gebucht über VakantieDiscounter, veranstaltet von Corendon, später kam noch eine Erstattung hinzu. Das war ein ungewöhnlich guter Preis, kein allgemeines Preisniveau.",
+            "Zum Vergleich am 19.12.2026: KLM bewarb einen Hin- und Rückflug im März/April 2027 ab 729 Euro. Pauschalangebote für sieben Nächte lagen bei der Recherche im März 2027 bei etwa 1.060–1.150 Euro pro Person (Corendon bzw. TUI; andere Termine und Unterkünfte). Die Angebote sind Momentaufnahmen, keine identische Vergleichsreise."
+          ],
+          "links": [
+            {
+              "label": "VakantieDiscounter",
+              "url": "https://www.vakantiediscounter.nl/"
+            },
+            {
+              "label": "Corendon Bonaire",
+              "url": "https://www.corendon.nl/bonaire"
+            },
+            {
+              "label": "TUI Bonaire",
+              "url": "https://www.tui.nl/reizen/bonaire/"
+            }
+          ]
+        },
+        {
+          "title": "Wo übernachten?",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Kralendijk und die Gegend um den Flughafen sind als Ausgangspunkt praktisch. Unser Resort war so nah am Flughafen, dass wir zu Fuß hinliefen. Wer tagsüber schnorcheln möchte und abends nach Rincon fährt, braucht in der Regel keine Unterkunft direkt beim Stadion. Eine Küche spart bei den Lebensmitteln schnell Geld."
+          ],
+          "links": []
+        }
+      ],
+      "n": "03"
+    },
+    {
+      "id": "unterwegs",
+      "label": "Mobilität",
+      "title": "Golfcart, Mietwagen & ÖPNV",
+      "lead": "2024 hatten wir keinen Linienbus zur Verfügung. Inzwischen gibt es zumindest einen konkreten Plan.",
+      "blocks": [
+        {
+          "title": "Erste öffentliche Buslinie: Playa–Rincon",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Der Fahrplan der ersten Buslinie wurde am 14. Dezember 2026 veröffentlicht. Geplant sind acht Rundfahrten montags bis samstags, zunächst sechs Monate kostenlos. Letzte Abfahrt Richtung Rincon am Mentor-Haltepunkt: 18:04 Uhr. Ein Startdatum stand bei der Recherche jedoch noch nicht fest. Für abendliche Fußballspiele sollte man die Rückfahrt deshalb noch nicht mit dem Bus einplanen."
+          ],
+          "links": [
+            {
+              "label": "Geplanter Fahrplan",
+              "url": "https://transportepublikobonaire.com/"
+            }
+          ]
+        },
+        {
+          "title": "Golfcart oder Auto?",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Wir sind 2024 mit dem Golfcart durch den Norden und Süden gefahren. Für die kurzen Entfernungen war das eine schöne Alternative, allerdings nicht unbedingt billiger als ein Kleinwagen: Bonaire Cruisers nennt für einen Zweisitzer aktuell 75 US-Dollar für 24 Stunden, 295 Dollar für eine Woche; andere Vermieter werben ab 45 Dollar pro Tag. Vergleicht Selbstbehalt, Kreditkartenanforderungen, Versicherung und Rückgabezeiten. Tagesmieten können an Kreuzfahrttagen eingeschränkt sein.",
+            "Wer nachts nach Rincon fährt oder in den Washington Slagbaai Nationalpark möchte, ist mit einem geeigneten Auto flexibler. Golfcarts sind im Nationalpark nicht zugelassen. Bei der Tankstelle wird häufig zuerst bezahlt."
+          ],
+          "links": [
+            {
+              "label": "Golfcart · Preise",
+              "url": "https://www.bonairecruisers.com/nl/verblijf-op-bonaire/"
+            }
+          ]
+        },
+        {
+          "title": "Zwei Runden über die Insel",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Im Süden liegen die Salzfelder, die Sklavenhütten, das Pekelmeer und der Leuchtturm Willemstoren. Im Norden geht es von Kralendijk über Sabadeco, 1000 Steps und Karpata nach Rincon. Plant gerade mit dem Golfcart ausreichend Zeit für Stopps ein; die eigentliche Nationalpark-Runde kommt noch dazu."
+          ],
+          "links": [],
+          "kind": "islandRoutes"
+        }
+      ],
+      "n": "04"
+    },
+    {
+      "id": "alltag",
+      "label": "Einreise, Alltag & Spartipps",
+      "title": "Praktische Infos und Spartipps",
+      "lead": "Bonaire ist Teil der Niederlande, aber europäische Preise, EU-Roaming und eine Reise mit Personalausweis sollte man nicht einfach voraussetzen.",
+      "blocks": [
+        {
+          "title": "Einreise",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Für deutsche Staatsangehörige ist normaler Urlaub bis zu 90 Tagen innerhalb von 180 Tagen grundsätzlich visumfrei. Ein gültiger Reisepass ist erforderlich, der Personalausweis allein reicht nicht. Bei der Einreise können unter anderem Rückreise, Unterkunft und ausreichende Mittel überprüft werden.",
+            "Die Visitor Entry Tax beträgt derzeit 75 US-Dollar ab 13 Jahren bzw. 10 Dollar für jüngere Reisende. Online ab sieben Tagen vor Abreise oder am Flughafen (bargeldlos). Der QR-Code gilt einen Monat ab Einreise, auch bei einer Rückkehr von Curaçao."
+          ],
+          "links": [
+            {
+              "label": "Offizielle Visitor Entry Tax",
+              "url": "https://tourismtax.bonairegov.com/"
+            }
+          ]
+        },
+        {
+          "title": "Unsere Spartipps",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [],
+          "links": [],
+          "kind": "tips",
+          "tips": [
+            [
+              "Paketpreise zuerst vergleichen",
+              "Unsere 650 Euro 2024 waren nur durch eine spontane Pauschalreise möglich. Außerhalb der Ferien flexibel suchen."
+            ],
+            [
+              "Leichtes Gepäck",
+              "Es ist ganzjährig warm. Handgepäck reicht vielen Reisenden; Sonnenschutz, Badeschuhe und eventuell Schnorchelausrüstung einplanen."
+            ],
+            [
+              "Supermärkte vergleichen",
+              "Van den Tweel ist gut sortiert, aber viele Produkte sind teuer. Wir haben oft Brot und Ziegenkäse gegessen. Kleinere Läden und Eigenmarken vergleichen, Unterkunft mit Küche suchen."
+            ],
+            [
+              "Internet",
+              "EU-Roaming gilt nicht automatisch. Offlinekarten herunterladen. Roamify bot am 19.12.2026 z. B. 1 GB/7 Tage für 3,97 US-Dollar und 3 GB/30 Tage für 15,97 Dollar auf Bonaire an."
+            ],
+            [
+              "Kreuzfahrtschiffe beachten",
+              "Kralendijk ist an Hafentagen deutlich voller. Wenn möglich Innenstadt und Golfcart-Tagesmiete auf einen Tag ohne Schiff legen."
+            ]
+          ]
+        },
+        {
+          "title": "Geld, Wetter & Sicherheit",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Gezahlt wird in US-Dollar. Zeitverschiebung: fünf Stunden im deutschen Winter, sechs im Sommer (UTC−4). Bonaire ist ganzjährig warm, gelegentliche Schauer und tropische Wetterlagen sind trotzdem möglich. Wir haben uns 2024 sehr sicher gefühlt; auch hier Wertsachen nicht sichtbar im Mietwagen lassen."
+          ],
+          "links": []
+        }
+      ],
+      "n": "05"
+    },
+    {
+      "id": "insel",
+      "label": "Neben dem Fußball",
+      "title": "Was lohnt sich neben dem Fußball?",
+      "lead": "Die Insel ist vor allem unter Wasser deutlich spektakulärer als auf der Haupttribüne.",
+      "blocks": [
+        {
+          "title": "Norden & Süden",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Der nördliche Küstenabschnitt mit 1000 Steps und Karpata lohnt sich auch ohne Tauchkurs. Washington Slagbaai ist ein großer Nationalpark mit eigenen Schotterstraßen; dafür ein geeignetes Fahrzeug einplanen. Im Süden lassen sich pinke Salzbecken, historische Sklavenhütten und Flamingos verbinden. Abstand zu den Tieren halten und gesperrte Gebiete respektieren."
+          ],
+          "links": []
+        },
+        {
+          "title": "Klein Bonaire & Schnorcheln",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Klein Bonaire ist per Wassertaxi erreichbar, ohne Hotelanlage oder größere Infrastruktur am Strand. Wasser und Sonnenschutz selbst mitnehmen. Wer ins Meer geht, benötigt in der Regel die STINAPA Nature Fee von aktuell 40 US-Dollar pro Kalenderjahr (zusätzlich zur Einreiseabgabe); Kinder unter 13 und bestimmte Einwohner sind ausgenommen. Damit ist auch der Nationalpark abgedeckt."
+          ],
+          "links": [
+            {
+              "label": "STINAPA · Regeln und Gebühren",
+              "url": "https://stinapabonaire.org/contact/frequently-asked-questions/"
+            }
+          ]
+        }
+      ],
+      "n": "06"
+    },
+    {
+      "id": "abc",
+      "label": "ABC-Inseln",
+      "title": "Curaçao und Aruba kombinieren",
+      "lead": "Die Entfernungen sehen auf der Karte nach einer unkomplizierten Fährfahrt aus. Praktisch müsst ihr derzeit fliegen.",
+      "blocks": [
+        {
+          "title": "Inselhopping per Flugzeug",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Divi Divi Air und Z Air bedienen Inselverbindungen. Preise inklusive Gepäck und Flughafengebühren vergleichen. Unsere beiden ABC-Reisen waren getrennt gebucht: Teilweise waren die kurzen Regionalflüge so teuer, dass wir dafür beinahe eine weitere Pauschalreise hätten buchen können. Eine Gabelfluglösung (z. B. hin nach Curaçao, zurück von Bonaire) kann sich bei einer Kombireise rechnen."
+          ],
+          "links": [
+            {
+              "label": "Divi Divi Air",
+              "url": "https://www.flydivi.com/"
+            },
+            {
+              "label": "Z Air",
+              "url": "https://www.flyzair.com/"
+            }
+          ]
+        },
+        {
+          "title": "Wann kommt die Fähre?",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Am 7. Dezember 2026 vereinbarten Aruba, Bonaire und Curaçao, die regionale Zusammenarbeit auszubauen und eine mögliche ABC-Fähre zu untersuchen. Für eine Verbindung Aruba–Curaçao wurde bereits im November ein Beratungsauftrag über 233.290 US-Dollar vergeben. Laut Bericht vom 18. Dezember verzögerte sich die Vorstudie, weil das ursprüngliche Budget nicht ausreichte; die erste Bewertung soll Anfang 2027 vorliegen.",
+            "Damit ist noch kein Schiff bestellt und kein Fahrplan beschlossen. Ob eine Verbindung technisch, wirtschaftlich und finanziell tragfähig ist, wird gerade erst geprüft. Auch für die Strecke Bonaire–Curaçao gibt es bislang keinen verlässlichen Betriebsbeginn. Plant deshalb nicht auf Basis einer angekündigten Fähre."
+          ],
+          "links": [
+            {
+              "label": "Offizielle ABC-Vereinbarung vom 7.12.2026",
+              "url": "https://bonairegov.com/nieuwsoverzicht/artikel/bonaire-aruba-en-curacao-versterken-regionale-samenwerking-met-ondertekening-overeenkomst/"
+            }
+          ]
+        },
+        {
+          "title": "Weiter nach Curaçao?",
+          "time": "",
+          "photo": "",
+          "collapsed": false,
+          "body": [
+            "Wer mehr Fußball, größere Stadien und eine größere Auswahl an Spieltagen sucht, findet auf Curaçao deutlich bessere Voraussetzungen. Beide Inseln lassen sich bei günstigen Regionalflügen kombinieren."
+          ],
+          "links": [],
+          "kind": "relatedGuide",
+          "href": "/laender/curacao"
+        }
+      ],
+      "n": "07"
+    }
+  ],
+  "sources": [
+    {
+      "label": "CONCACAF · Verband & Nationalmannschaft",
+      "url": "https://www.concacaf.com/inside-concacaf/member-associations/bonaire"
+    },
+    {
+      "label": "RSSSF · Saisonarchiv 2025/26",
+      "url": "https://www.rsssf.org/tablesb/bonaire2026.html"
+    },
+    {
+      "label": "Bonaire.nu · Meisterschaftsfinale 2025/26",
+      "url": "https://www.bonaire.nu/nieuws/sport/99203/atletiko-flamingo-kroont-zich-tot-kampioen-van-ffb-championship"
+    },
+    {
+      "label": "Bonaire.nu · Finale 2024/25",
+      "url": "https://www.bonaire.nu/nieuws/sport/78904/real-rincon-opnieuw-kampioen-van-bonaire-na-beladen-finale"
+    },
+    {
+      "label": "Bonaire.nu · ABC Unity Cup 2025",
+      "url": "https://www.bonaire.nu/nieuws/sport/79228/sv-britannia-wint-abc-unity-cup-atletiko-flamingo-pakt-derde-plaats"
+    },
+    {
+      "label": "Flughafen Bonaire · Flugplan",
+      "url": "https://bonaireinternationalairport.com/flight-information/flight-schedule-2/"
+    },
+    {
+      "label": "Rijksdienst Caribisch Nederland · Einreise",
+      "url": "https://english.rijksdienstcn.com/justice--security/royal-netherlands-marechaussee/travel-with-a-non-dutch-passport"
+    },
+    {
+      "label": "OLB · Busfahrplan vom 14.12.2026",
+      "url": "https://bonairegov.com/nieuwsoverzicht/artikel/directie-ro-maakt-dienstregeling-eerste-busverbinding-playa-rincon-bekend"
+    },
+    {
+      "label": "Bonaire.nu · Start der Buslinie noch offen",
+      "url": "https://www.bonaire.nu/nieuws/verkeer/99873/tijden-bekend-maar-bus-rijdt-nog-niet"
+    },
+    {
+      "label": "OLB · Fährprojekt vom 07.12.2026",
+      "url": "https://bonairegov.com/en/updates/news-overview/artikel/bonaire-aruba-and-curacao-strengthen-regional-cooperation-by-signing-an-agreement"
+    },
+    {
+      "label": "Aruba · Auftrag zur Machbarkeitsstudie",
+      "url": "https://www.gobierno.aw/gunning-van-een-project-in-het-kader-van-het-landspakketproject-request-for-proposals"
+    },
+    {
+      "label": "Curaçao Chronicle · Fährprojekt (18.12.2026)",
+      "url": "https://www.curacaochronicle.com/post/local/aruba-curacao-ferry-project-faces-delays-after-initial-budget-proves-insufficient"
+    },
+    {
+      "label": "Lonely Planet · Washington Slagbaai",
+      "url": "https://www.lonelyplanet.com/points-of-interest/washington-slagbaai-national-park/365861"
+    },
+    {
+      "label": "STINAPA · Nature Fee",
+      "url": "https://stinapabonaire.org/contact/frequently-asked-questions/"
+    }
+  ],
+  "relatedStory": {
+    "href": "/geschichten/bonaire-groundhopping-september-2024",
+    "title": "Bonaire für 650 Euro: Golfcart, Flamingos und ein Flutlichtausfall",
+    "teaser": "Unser September 2024: eine Woche im fast leeren Resort, vier Länderspiel-Ansetzungen und ein Golfcart."
+  },
+  "editorialNotes": [
+    "Fotos fehlen noch. Nur eigene Bonaire-Fotos verwenden, Foto-Slots ergänzen und Guide erst nach Gestaltungskontrolle auf main übernehmen.",
+    "Quelle NOS Football noch nicht eindeutig identifiziert; FFB/Bonaire.nu nutzen, ggf. Link vom Nutzer nachreichen.",
+    "Exakte Mietwagen-/Golfcart-Erfahrung und Erstattung optional präzisieren; keine heutige Preisgarantie.",
+    "Bonaire–Curaçao gegenseitig verlinken; Reisebericht nach Fotoeinbau veröffentlichen, nicht vorher."
+  ]
+}

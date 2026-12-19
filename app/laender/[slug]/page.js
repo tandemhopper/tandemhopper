@@ -7,6 +7,7 @@ import {getCountryGuide} from '../../../lib/countryGuides'
 import {getArticles} from '../../../lib/sanity'
 import {imageUrl} from '../../../lib/imageUrl'
 import MacauEditorialPage from '../../../components/MacauEditorialPage'
+import CuracaoEditorialPage from '../../../components/CuracaoEditorialPage'
 import EthiopiaEditorialPage from '../../../components/EthiopiaEditorialPage'
 import {getEthiopiaEditorialSettings} from '../../../lib/ethiopiaEditorialSettings'
 import HongkongEditorialPage from '../../../components/HongkongEditorialPage'
@@ -19,13 +20,14 @@ import '../../hongkong-editorial.css'
 import '../../country-community.css'
 import '../../laenderkompass.css'
 import '../../ethiopia-editorial.css'
+import '../../curacao.css'
 
 export const revalidate = 60
 const topics = {tickets:['🎟️','Fußball & Tickets'],fanszenen:['🔥','Fanszenen & Spiele'],einreise:['✈️','Anreise & Einreise'],verkehr:['🚆','Verkehr vor Ort'],tipps:['💡','Tipps & Tricks'],weiteres:['📌','Weitere Informationen']}
 const portableComponents = {types:{image:({value})=>value?.src?<figure className="country-inline-image"><img src={imageUrl(value.src,1400,82)} alt={value.alt||''} loading="lazy"/>{value.caption&&<figcaption>{value.caption}</figcaption>}</figure>:null}}
 
 function countryMetadata(slug,name,description,hero,alt){
-  const title='Groundhopping in '+name+' – Länderkompass'
+  const title=(slug==='curacao'?'Groundhopping auf ':'Groundhopping in ')+name+' – Länderkompass'
   const url='/laender/'+slug
   const image='/social/portrait/'+encodeURIComponent(slug)
   return {title,description,alternates:{canonical:url},
@@ -64,6 +66,7 @@ export default async function CountryPage({params}) {
   }
   const country=await getCountryGuide(slug)
   if(!country) notFound()
+  if(slug==='curacao' && country._id==='static-curacao-guide')return <CuracaoEditorialPage communityEnabled={communityEnabled}/>
   if(slug === 'macau') {
     const settings = await getMacauEditorialSettings()
     return <MacauEditorialPage settings={settings} communityEnabled={communityEnabled}/>

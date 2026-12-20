@@ -7,7 +7,7 @@ import {getCalendarData} from '../../lib/calendar'
 import {getCountryGuides} from '../../lib/countryGuides'
 
 // Keep the full calendar response cached between periodic refreshes.
-export const revalidate = 300
+export const revalidate = 900
 
 export const metadata = {
   title: 'Groundhopping-Spieltipps',
@@ -17,7 +17,7 @@ export const metadata = {
 }
 
 export default async function Kalender() {
-  const [{matches},guides,background] = await Promise.all([getCalendarData(),getCountryGuides(),getDestinationCover('calendar')])
+  const [{matches},guides,background] = await Promise.all([getCalendarData(),getCountryGuides({summaryOnly:true}),getDestinationCover('calendar')])
 
   return <>
     <Header />

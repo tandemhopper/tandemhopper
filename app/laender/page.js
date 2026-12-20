@@ -10,7 +10,7 @@ import {getEthiopiaEditorialSettings} from '../../lib/ethiopiaEditorialSettings'
 import {imageUrl} from '../../lib/imageUrl'
 import '../macau-editorial.css'
 
-export const revalidate = 300
+export const revalidate = 3600
 export const metadata = {
   title:'Länderkompass – Fußballreisen & Groundhopping',
   description:'Groundhopping weltweit: Stadien, Fußballspiele, Einreise, Tickets und Tipps aus eigener Erfahrung. Der Tandemhopper Länderkompass.',
@@ -22,7 +22,7 @@ export const metadata = {
 const continents=[['europa','Europa'],['asien','Asien'],['afrika','Afrika'],['nordamerika','Nordamerika'],['suedamerika','Südamerika'],['ozeanien','Ozeanien']]
 
 export default async function CountriesPage(){
-  const [sanityGuides,macauSettings,hongkongSettings,background,ethiopiaSettings]=await Promise.all([getCountryGuides(),getMacauEditorialSettings(),getHongkongEditorialSettings(),getDestinationCover('countries'),getEthiopiaEditorialSettings()])
+  const [sanityGuides,macauSettings,hongkongSettings,background,ethiopiaSettings]=await Promise.all([getCountryGuides({summaryOnly:true}),getMacauEditorialSettings(),getHongkongEditorialSettings(),getDestinationCover('countries'),getEthiopiaEditorialSettings()])
   const imageOverride=macauSettings?.images?.find(image=>image.slot==='tile'&&image.url)?.url
   const hkTile=hongkongSettings?.images?.find(image=>image.slot==='tile'&&image.url)?.url
   const hongkong={_id:'static-hongkong-guide',slug:'hongkong',title:'Hongkong',continent:'asien',region:'Ostasien',flag:'🇭🇰',teaser:'Ein Wochenende, viele Grounds: Nationalmannschaft, Rennbahn, Hongkongs Ligakalender und günstige Reisetipps.',tile:hkTile||'/assets/laender/hongkong/kai-tak-hong-kong-fans.webp'}

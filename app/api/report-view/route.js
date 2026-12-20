@@ -1,8 +1,9 @@
 import {createHash} from 'node:crypto'
-import {sanityClient,getArticleBySlug} from '../../../lib/sanity'
+import {sanityClient} from '../../../lib/sanity'
+import {isReportEligible} from '../../../lib/reportEligibility'
 
 export const runtime='nodejs'
-export const dynamic='force-dynamic'
+// POST is never cached; only the public eligibility registry is cached.
 const recent=new Map()
 const reply=status=>new Response(null,{status,headers:{'Cache-Control':'no-store'}})
 const allowedOrigins=new Set(['https://tandemhopper.de','https://www.tandemhopper.de'])
@@ -22,8 +23,7 @@ export async function POST(request){
   if(typeof slug!=='string'||slug.length>180||!/^[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*$/.test(slug))return reply(400)
   const token=process.env.SANITY_REPORT_VIEWS_WRITE_TOKEN||process.env.SANITY_COMMENT_WRITE_TOKEN
   if(!token)return reply(503)
-  const article=await getArticleBySlug(slug)
-  if(!article||article.categoryKey!=='spielbericht')return reply(404)
+  if(!await isReportEligible(slug))return reply(404)
   // Lightweight per-instance burst guard, keyed only by public article slug.
   // This is an aggregate readership signal, not audited unique visitor analytics.
   const now=Date.now()

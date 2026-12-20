@@ -24,8 +24,8 @@ import '../../ethiopia-editorial.css'
 import '../../curacao.css'
 
 // Public content has no request-specific data. Render new slugs on first visit,
-// then reuse the rendered page until its five-minute ISR refresh.
-export const revalidate = 300
+// then reuse the rendered page until its hourly ISR refresh.
+export const revalidate = 3600
 export const dynamic = 'force-static'
 export function generateStaticParams(){ return [] }
 const topics = {tickets:['🎟️','Fußball & Tickets'],fanszenen:['🔥','Fanszenen & Spiele'],einreise:['✈️','Anreise & Einreise'],verkehr:['🚆','Verkehr vor Ort'],tipps:['💡','Tipps & Tricks'],weiteres:['📌','Weitere Informationen']}
@@ -62,7 +62,7 @@ export default async function CountryPage({params}) {
   const {slug}=await params
   const communityEnabled=Boolean(process.env.SANITY_COMMENT_WRITE_TOKEN)
   if(slug==='aethiopien'){
-    const [settings,articles]=await Promise.all([getEthiopiaEditorialSettings(),getArticles()])
+    const [settings,articles]=await Promise.all([getEthiopiaEditorialSettings(),getArticles(3600)])
     return <EthiopiaEditorialPage settings={settings} articles={articles} communityEnabled={communityEnabled}/>
   }
   if(slug==='hongkong'){
@@ -77,7 +77,7 @@ export default async function CountryPage({params}) {
     const settings = await getMacauEditorialSettings()
     return <MacauEditorialPage settings={settings} communityEnabled={communityEnabled}/>
   }
-  const articles=await getArticles()
+  const articles=await getArticles(3600)
   const related=articles.filter(a=>a.place?.country?.toLocaleLowerCase('de')===country.title.toLocaleLowerCase('de')).slice(0,6)
   const sections=(country.sections||[]).filter(s=>s.topic&&(s.content?.length||s.tip||s.sources?.length||s.notice?.text))
   return <><Header/><main className="country-guide">

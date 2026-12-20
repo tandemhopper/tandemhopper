@@ -69,7 +69,7 @@ export default async function Article({params}){
   const a=await getArticleBySlug(slug)
   if(!a) notFound()
 
-  const [allArticles,guides] = await Promise.all([getArticles(),getCountryGuides()])
+  const [allArticles,guides] = await Promise.all([getArticles(),getCountryGuides({summaryOnly:true})])
   const countryGuide=findGuide(a.place?.country,guides)
   const categoryFilter=['spielbericht','fankultur','reisen'].includes(a.categoryKey)?a.categoryKey:''
   const related = allArticles

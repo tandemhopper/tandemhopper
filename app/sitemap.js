@@ -4,7 +4,7 @@ import {getCountryGuides} from '../lib/countryGuides';
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://tandemhopper.de').replace(/\/$/, '');
 
 export default async function sitemap() {
-  const [articles,countries] = await Promise.all([getArticles(),getCountryGuides()]);
+  const [articles,countries] = await Promise.all([getArticles(),getCountryGuides({summaryOnly:true})]);
 
   const staticPages = [
     {url: `${siteUrl}/`, changeFrequency: 'weekly', priority: 1},

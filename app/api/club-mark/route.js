@@ -131,11 +131,11 @@ async function fetchPinnedBadge(url) {
 }
 
 // External source files keep their long fetch cache. The public route is
-// cached for five minutes so editorial corrections still propagate promptly.
+// cached for one hour; a missing badge is retried after five minutes.
 const SUCCESS_CACHE_HEADERS = {
-  'Cache-Control': 'public, max-age=300',
-  'CDN-Cache-Control': 'public, max-age=300',
-  'Vercel-CDN-Cache-Control': 'public, max-age=300',
+  'Cache-Control': 'public, max-age=3600',
+  'CDN-Cache-Control': 'public, max-age=3600',
+  'Vercel-CDN-Cache-Control': 'public, max-age=3600',
 }
 
 const FALLBACK_CACHE_HEADERS = {

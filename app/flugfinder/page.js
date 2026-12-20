@@ -4,7 +4,7 @@ import path from 'node:path';
 import FlugfinderClient from './FlugfinderClient';
 import {getDestinationCover} from '../../lib/destinationCovers';
 
-export const revalidate=60;
+export const revalidate=300;
 
 export default async function Flugfinder(){
  const backgroundPromise=getDestinationCover('flight');

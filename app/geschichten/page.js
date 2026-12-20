@@ -64,7 +64,7 @@ export async function generateMetadata({searchParams}){
     twitter:{...baseMetadata.twitter,title:view.title+' | Tandemhopper',description:view.description},
   }
 }
-export const revalidate = 60
+export const revalidate = 300
 
 const filters=[
   {key:'',label:'ALLE'},
@@ -88,7 +88,7 @@ export default async function Stories({searchParams}){
   let flightRoutesImage=null
   if(visible.some(a=>a===specialFlight)){
     try{
-      flightRoutesImage=await sanityClient.fetch('*[_id == "flightRoutesSettings" && _type == "flightRoutesSettings"][0]{"url":heroImage.asset->url,"alt":heroImage.alt}',{},{next:{revalidate:60}})
+      flightRoutesImage=await sanityClient.fetch('*[_id == "flightRoutesSettings" && _type == "flightRoutesSettings"][0]{"url":heroImage.asset->url,"alt":heroImage.alt}',{},{next:{revalidate:300}})
     }catch{}
   }
   const pageHref=number=>archiveHref(filter,q,number)
@@ -112,7 +112,7 @@ export default async function Stories({searchParams}){
       {visible.map(a=>{
         const isSpecial=a===specialFlight
         const hero=isSpecial?flightRoutesImage?.url:a.hero
-        return <Link className="archive-card" href={a.href||'/geschichten/'+a.slug} key={a.slug}>
+        return <Link prefetch={false} className="archive-card" href={a.href||'/geschichten/'+a.slug} key={a.slug}>
           {hero?<img src={imageUrl(hero,720,80)} srcSet={`${imageUrl(hero,360,76)} 360w, ${imageUrl(hero,720,80)} 720w, ${imageUrl(hero,900,80)} 900w`} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 30vw" alt={isSpecial?(flightRoutesImage?.alt||'Flugzeug'):a.heroAlt} loading="lazy" decoding="async"/>:isSpecial?<div className="archive-flight-fallback">NEUE FLÜGE.<br/>NEUE GROUNDS.</div>:null}
           <span className="tag">{a.tag.toUpperCase()}</span><h2>{a.title}</h2><p>{a.teaser}</p><time>{a.displayDate||a.dateDisplay}</time>
         </Link>

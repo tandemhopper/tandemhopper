@@ -7,7 +7,7 @@ import {getCalendarData} from '../../lib/calendar'
 import {getCountryGuides} from '../../lib/countryGuides'
 
 // Keep the full calendar response cached between periodic refreshes.
-export const revalidate = 60
+export const revalidate = 300
 
 export const metadata = {
   title: 'Groundhopping-Spieltipps',

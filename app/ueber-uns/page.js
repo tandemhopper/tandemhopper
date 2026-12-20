@@ -35,7 +35,7 @@ const offers = [
   { title: 'Spielberichte', text: 'Eigene Eindrücke und Hintergründe mit journalistischem Anspruch, auch aus wenig beachteten Ligen, Regionen und Wettbewerben.', href: '/geschichten?filter=spielbericht', link: 'Berichte lesen' },
 ]
 
-export const revalidate=60
+export const revalidate=300
 export default async function About(){
   const background=await getDestinationCover('about')
   return <>

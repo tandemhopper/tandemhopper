@@ -3,7 +3,7 @@ import KompassIcon from '../components/KompassIcon'
 import EntryPhotography, {EntryMotionToggle,EntryPhotoCaption} from '../components/EntryPhotography'
 import {getLandingPhotos} from '../lib/landingPhotos'
 
-export const revalidate=60
+export const revalidate=300
 
 export const metadata={
   title:{absolute:'Tandemhopper – Groundhopping & Fankultur'},

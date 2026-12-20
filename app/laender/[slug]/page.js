@@ -23,7 +23,11 @@ import '../../laenderkompass.css'
 import '../../ethiopia-editorial.css'
 import '../../curacao.css'
 
-export const revalidate = 60
+// Public content has no request-specific data. Render new slugs on first visit,
+// then reuse the rendered page until its five-minute ISR refresh.
+export const revalidate = 300
+export const dynamic = 'force-static'
+export function generateStaticParams(){ return [] }
 const topics = {tickets:['🎟️','Fußball & Tickets'],fanszenen:['🔥','Fanszenen & Spiele'],einreise:['✈️','Anreise & Einreise'],verkehr:['🚆','Verkehr vor Ort'],tipps:['💡','Tipps & Tricks'],weiteres:['📌','Weitere Informationen']}
 const portableComponents = {types:{image:({value})=>value?.src?<figure className="country-inline-image"><img src={imageUrl(value.src,1400,82)} alt={value.alt||''} loading="lazy"/>{value.caption&&<figcaption>{value.caption}</figcaption>}</figure>:null}}
 

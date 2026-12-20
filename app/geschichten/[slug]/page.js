@@ -12,7 +12,11 @@ import {getCountryGuides} from '../../../lib/countryGuides'
 import {findGuide} from '../../../lib/guideLinks'
 import {absoluteUrl, siteUrl} from '../../../lib/site'
 
+// Public content has no request-specific data. Render new slugs on first visit,
+// then reuse the rendered page until its five-minute ISR refresh.
 export const revalidate = 300
+export const dynamic = 'force-static'
+export function generateStaticParams(){ return [] }
 
 function relatedScore(article, current) {
   let score = 0

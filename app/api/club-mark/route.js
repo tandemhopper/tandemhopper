@@ -131,17 +131,17 @@ async function fetchPinnedBadge(url) {
 }
 
 // External source files keep their long fetch cache. The public route is
-// refreshed frequently so editorial corrections are not stuck in browsers.
+// cached for five minutes so editorial corrections still propagate promptly.
 const SUCCESS_CACHE_HEADERS = {
-  'Cache-Control': 'public, max-age=60',
-  'CDN-Cache-Control': 'public, max-age=60',
-  'Vercel-CDN-Cache-Control': 'public, max-age=60',
+  'Cache-Control': 'public, max-age=300',
+  'CDN-Cache-Control': 'public, max-age=300',
+  'Vercel-CDN-Cache-Control': 'public, max-age=300',
 }
 
 const FALLBACK_CACHE_HEADERS = {
-  'Cache-Control': 'public, max-age=60',
-  'CDN-Cache-Control': 'public, max-age=60',
-  'Vercel-CDN-Cache-Control': 'public, max-age=60',
+  'Cache-Control': 'public, max-age=300',
+  'CDN-Cache-Control': 'public, max-age=300',
+  'Vercel-CDN-Cache-Control': 'public, max-age=300',
 }
 
 function normalize(value = '') {
@@ -260,7 +260,7 @@ export async function GET(request) {
   try {
     const lookup=await getClubBadgeLookup()
     const override=lookup(team)
-    if(override)return new Response(null,{status:307,headers:{Location:override,'Cache-Control':'no-store','X-Club-Mark-Status':'editorial'}})
+    if(override)return new Response(null,{status:307,headers:{Location:override,...SUCCESS_CACHE_HEADERS,'X-Club-Mark-Status':'editorial'}})
     const badge = await fetchBadge(team)
     if (badge) {
       return new Response(badge.body, {

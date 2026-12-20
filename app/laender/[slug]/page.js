@@ -34,10 +34,10 @@ const portableComponents = {types:{image:({value})=>value?.src?<figure className
 function countryMetadata(slug,name,description,hero,alt){
   const title=(['curacao','bonaire'].includes(slug)?'Groundhopping auf ':'Groundhopping in ')+name+' – Länderkompass'
   const url='/laender/'+slug
-  const image='/social/portrait/'+encodeURIComponent(slug)
+  const image=slug==='curacao' ? '/assets/laender/curacao/willemstad.webp' : slug==='bonaire' ? 'https://cdn.sanity.io/images/90kx3kio/production/ec65dbddaaad466eaed4cd27d426e27749809fd2-1942x809.png' : (hero || '/assets/grounds-oldschool.jpg')
   return {title,description,alternates:{canonical:url},
-    openGraph:{type:'website',locale:'de_DE',siteName:'Tandemhopper',url,title,description,images:[{url:image,width:300,height:400,alt:alt||name+' – Tandemhopper Länderkompass'}]},
-    twitter:{card:'summary',title,description,images:[image]}}
+    openGraph:{type:'website',locale:'de_DE',siteName:'Tandemhopper',url,title,description,images:[{url:image,width:1200,height:630,alt:alt||name+' – Tandemhopper Länderkompass'}]},
+    twitter:{card:'summary_large_image',title,description,images:[image]}}
 }
 export async function generateMetadata({params}) {
   const {slug}=await params

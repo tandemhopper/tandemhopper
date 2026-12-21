@@ -975,6 +975,142 @@
       "verifiedAt": "2026-12-09",
       "seasonal": null,
       "additionalSourceUrl": "https://www.stuttgart-airport.com/de/reisende-besucher/fliegen/ankunft-abflug?traffic=departures"
+    },
+    {
+      "from": "EIN",
+      "to": "BEG",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/belgrade",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "OTP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/bucharest",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "BUD",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/budapest",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "CLJ",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/cluj-napoca",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "DEB",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/debrecen",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "GDN",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/gdansk",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "EVN",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/yerevan",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "IAS",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/iasi",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "KTW",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/katowice",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "KRK",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/cracow",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "SKP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/skopje",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "SOF",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/sofia",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "TIA",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/tirana",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "VAR",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/varna",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "VNO",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/vilnius",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "WAW",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/warsaw",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "WRO",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/wroclaw",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
     }
   ]
 }

@@ -1335,6 +1335,78 @@
       "sourceUrl": "https://ber.berlin-airport.de/en/am_flughafen/news/2026-12-15-mailand-wizz-air.html",
       "verifiedAt": "2026-12-21",
       "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "BUD",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "OTP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "SJJ",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "TIA",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "SOF",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "VNO",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "CLJ",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "VAR",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "TZL",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
     }
   ]
 }

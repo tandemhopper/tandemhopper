@@ -1111,6 +1111,302 @@
       "sourceUrl": "https://www.eindhovenairport.nl/en/wroclaw",
       "verifiedAt": "2026-12-21",
       "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "BNX",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "BEG",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "GHV",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "OTP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "BUD",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "RMO",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "CLJ",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "IAS",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "KTW",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "KUT",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "INI",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "OHD",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "SZY",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "OMR",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "SBZ",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "SKP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "SOF",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "SCV",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "TSR",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "TIA",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "TZL",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "VAR",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "VNO",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "WAW",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "DTM",
+      "to": "EVN",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.dortmund-airport.com/p/de.pinuts.dtm.flightplanDownload/serve/en",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "MXP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ber.berlin-airport.de/en/am_flughafen/news/2026-12-15-mailand-wizz-air.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "PRN",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ber.berlin-airport.de/en/am_flughafen/news/2026-12-15-mailand-wizz-air.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "SCV",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ber.berlin-airport.de/en/am_flughafen/news/2026-12-15-mailand-wizz-air.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "BUD",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "OTP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "SJJ",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "TIA",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "SOF",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "VNO",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "CLJ",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "VAR",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "TZL",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
     }
   ]
 }

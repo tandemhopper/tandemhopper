@@ -1479,6 +1479,30 @@
       "sourceUrl": "https://www.caa.gov.mk/wp-content/uploads/2026/10/Time-Table-Winter-2026-2027.pdf",
       "verifiedAt": "2026-12-21",
       "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "KUT",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ber.berlin-airport.de/en/fliegen/destinationen-ab-ber.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "BEG",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ber.berlin-airport.de/en/fliegen/destinationen-ab-ber.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "BTS",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://ber.berlin-airport.de/en/fliegen/destinationen-ab-ber.html",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
     }
   ]
 }

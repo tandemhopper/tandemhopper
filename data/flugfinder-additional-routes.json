@@ -1503,6 +1503,110 @@
       "sourceUrl": "https://ber.berlin-airport.de/en/fliegen/destinationen-ab-ber.html",
       "verifiedAt": "2026-12-21",
       "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "LIS",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/lisbon",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "VLC",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/valencia",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "PRG",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/prague",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "FAO",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/faro",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "AGP",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/malaga",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "ACE",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/lanzarote",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "NCE",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/nice",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "ATH",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/athens",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "TFS",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/tenerife",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "ALC",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/alicante",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "BCN",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/barcelona",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "SZG",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/salzburg",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "INN",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/innsbruck",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
     }
   ]
 }

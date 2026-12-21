@@ -6,11 +6,11 @@ import DestinationCover from '../../components/DestinationCover';
 import LoadingIndicator from '../../components/LoadingIndicator';
 
 const RED='#b02a20',ORANGE='#f27c22',TEAL='#087f82';
-const LINE_COLORS={Ryanair:RED,easyJet:ORANGE,Eurowings:'#673AB7',Volotea:'#15935B',Vueling:'#E5B721','Wizz Air':'#D21C86',Pegasus:'#F6B51C',AJet:'#2373BE'};
+const LINE_COLORS={Transavia:'#12984b',Ryanair:RED,easyJet:ORANGE,Eurowings:'#673AB7',Volotea:'#15935B',Vueling:'#E5B721','Wizz Air':'#D21C86',Pegasus:'#F6B51C',AJet:'#2373BE'};
 const fitsMonth=(r,month)=>Boolean(r[4]&&r[5]&&r[4]<=month+'-31'&&r[5]>=month+'-01');
 const formatDate=date=>{if(!date)return '';const [year,mon,day]=date.split('-');return day+'.'+mon+'.'+year};
 const WEEKDAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
-const AIRLINES={Pegasus:{url:'https://www.flypgs.com/en/route-map',status:'active'},AJet:{url:'https://ajet.com/en/flights',status:'active'},'Wizz Air':{url:'https://wizzair.com/',status:'active'},Ryanair:{url:'https://www.ryanair.com/gb/en/flights',status:'active'},easyJet:{url:'https://www.easyjet.com/en/routemap',status:'active'},Transavia:{url:'https://www.transavia.com/destinations/en-nl',status:'pending'},Vueling:{url:'https://www.vueling.com/en/deals-destination-map',status:'active'},Volotea:{url:'https://www.volotea.com/en/destinations/',status:'active'},Eurowings:{url:'https://www.eurowings.com/de/entdecken/reiseziele/flugplan.html',status:'active'}};
+const AIRLINES={Pegasus:{url:'https://www.flypgs.com/en/route-map',status:'active'},AJet:{url:'https://ajet.com/en/flights',status:'active'},'Wizz Air':{url:'https://wizzair.com/',status:'active'},Ryanair:{url:'https://www.ryanair.com/gb/en/flights',status:'active'},easyJet:{url:'https://www.easyjet.com/en/routemap',status:'active'},Transavia:{url:'https://www.transavia.com/destinations/en-nl',status:'active'},Vueling:{url:'https://www.vueling.com/en/deals-destination-map',status:'active'},Volotea:{url:'https://www.volotea.com/en/destinations/',status:'active'},Eurowings:{url:'https://www.eurowings.com/de/entdecken/reiseziele/flugplan.html',status:'active'}};
 const monthOptions=()=>{const d=new Date();return Array.from({length:12},(_,i)=>{const a=new Date(d.getFullYear(),d.getMonth()+i,1);return {value:a.getFullYear()+'-'+String(a.getMonth()+1).padStart(2,'0'),label:a.toLocaleDateString('de-DE',{month:'long',year:'numeric'})}})};
 const verifiedDaysKey=(r,month)=>r[0]+'-'+r[1]+'-'+month;
 const COUNTRY_NAMES={DE:'Deutschland',AT:'Österreich',CH:'Schweiz',BE:'Belgien',LU:'Luxemburg',NL:'Niederlande'};
@@ -219,7 +219,7 @@ export default function FlugfinderClient({network,background}){
      <option value="ALL">Alle erfassten Airlines</option>
      {Object.keys(AIRLINES).map(name=><option key={name} value={name} disabled={!data.routes.some(r=>r[2]===name)}>{name}{!data.routes.some(r=>r[2]===name)?' · Daten folgen':''}</option>)}
     </select>
-    <details className="ghf-source-note"><summary>Stand der Airline-Daten</summary><p>Eurowings und Volotea stammen aus einem geprüften Partner-Teilnetz. Bei Vueling sind sechs direkte Barcelona-Strecken erfasst. Wizz Air umfasst ein wachsendes, aber unvollständiges Teilnetz. Pegasus und AJet sind mit den ersten offiziell belegten Nonstopstrecken ergänzt. Für mehrere Airlines fehlen weiterhin Flugtage und vollständige Saisonangaben. Transavia ist noch nicht angebunden.</p></details>
+    <details className="ghf-source-note"><summary>Stand der Airline-Daten</summary><p>Eurowings und Volotea stammen aus einem geprüften Partner-Teilnetz. Bei Vueling sind sechs direkte Barcelona-Strecken erfasst. Wizz Air umfasst ein wachsendes, aber unvollständiges Teilnetz. Pegasus und AJet sind mit den ersten offiziell belegten Nonstopstrecken ergänzt. Für mehrere Airlines fehlen weiterhin Flugtage und vollständige Saisonangaben. Transavia ist zunächst mit ausgewählten Direktstrecken ab Eindhoven vertreten.</p></details>
 </div>
 <div className="ghf-field">    <label htmlFor="gh-country">{mode==='outbound'?'Zielland':'Abflugland'}</label>
     <select id="gh-country" value={country} onChange={e=>setCountry(e.target.value)}><option value="ALL">Alle Länder</option>{countries.map(code=><option key={code} value={code}>{countryName(code)}</option>)}</select>
@@ -260,7 +260,7 @@ export default function FlugfinderClient({network,background}){
     <div className="ghf-legend">
      <span><i className="ghf-legend-origin"/> Abflughafen</span><span><i className="ghf-legend-target"/> Zielflughafen</span>
      <span><i className="ghf-legend-line" style={{background:RED}}/> Ryanair</span><span><i className="ghf-legend-line" style={{background:ORANGE}}/> easyJet</span>
-     <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Eurowings}}/> Eurowings</span>
+     <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Transavia}}/> Transavia</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.Eurowings}}/> Eurowings</span>
      <span><i className="ghf-legend-line" style={{background:LINE_COLORS.Volotea}}/> Volotea</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.Vueling}}/> Vueling</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS["Wizz Air"]}}/> Wizz Air</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.Pegasus}}/> Pegasus</span><span><i className="ghf-legend-line" style={{background:LINE_COLORS.AJet}}/> AJet</span>
      <small>Karte: © OpenStreetMap-Mitwirkende · Flughafenpositionen: OurAirports</small>
     </div>
@@ -270,7 +270,7 @@ export default function FlugfinderClient({network,background}){
      {weekday!=='ALL'&&!scheduleReady&&<LoadingIndicator compact label="Flugtage werden geprüft …"/>}
      {scheduleReady&&visible.map((r,i)=>{
       const otherCode=mode==='outbound'?r[1]:r[0],other=data.airports[otherCode];
-      const routeEvidence=['Vueling','Wizz Air','Pegasus','AJet'].includes(r[2])?data.additionalSources?.find(x=>x.from===r[0]&&x.to===r[1]&&x.airline===r[2]):null;
+      const routeEvidence=['Transavia','Vueling','Wizz Air','Pegasus','AJet'].includes(r[2])?data.additionalSources?.find(x=>x.from===r[0]&&x.to===r[1]&&x.airline===r[2]):null;
       const url=routeEvidence?.sourceUrl||(r[2]==='easyJet'?airlineSource.easyJet+'?rmo='+r[0]:(airlineSource[r[2]]||airlineSource.Ryanair));
       return <a className="ghf-card" href={url} target="_blank" rel="noopener noreferrer" key={r.join('-')+'-'+i}>
        <span className="ghf-airline" style={{color:LINE_COLORS[r[2]]||ORANGE}}>{r[2]}</span>

@@ -7,7 +7,7 @@ export const revalidate=300
 
 export const metadata={
   title:{absolute:'Tandemhopper – Groundhopping & Fankultur'},
-  description:'Handverlesene Spieltipps, Berichte aus den Kurven, Flugverbindungen und Groundhopping-Guides für deine nächste Fußballreise.',
+  description:'Spieltipps, Reiseberichte, Fanszenen und praktische Tools für Groundhopper. Von Fußballfans, die selbst gerne unterwegs sind.',
   alternates:{canonical:'/'},
   openGraph:{url:'/',type:'website',locale:'de_DE',siteName:'Tandemhopper',title:'Tandemhopper – Groundhopping & Fankultur',images:[{url:'/assets/grounds-oldschool.jpg',alt:'Zuschauer an einem alten Fußballplatz'}]},
 }

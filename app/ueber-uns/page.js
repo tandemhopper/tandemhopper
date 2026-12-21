@@ -28,11 +28,11 @@ export const metadata={
 
 const offers = [
   { title: 'Spieltipps', text: 'Ausgewählte Derbys, besondere Stadien und interessante Fanszenen – mit Terminen und Gründen für einen Besuch.', href: '/kalender', link: 'Spieltipps ansehen' },
-  { title: 'Länderkompass', status: 'Im Aufbau', text: 'Spielpläne, Ticketkauf, Fanszenen und Reisetipps für Länderpunktsammler. Hongkong und Macau sind unsere ersten Modellversuche.', href: '/laender', link: 'Länder entdecken' },
+  { title: 'Länderkompass', status: 'Im Aufbau', text: 'Spielpläne, Tickets, Fanszenen und Reisetipps aus verschiedenen Ländern – mit eigenen Erfahrungen und euren Hinweisen.', href: '/laender', link: 'Länder entdecken' },
   { title: 'Kurzmeldungen', text: 'Terminierungen, Gästefanverbote, Stadionwechsel und andere für Hopper relevante Neuigkeiten.', href: '/geschichten?filter=fankultur', link: 'Meldungen lesen' },
-  { title: 'WhatsApp-Kanal', text: 'Die nützlichsten Meldungen und Spieltipps regelmäßig direkt aufs Handy.', href: 'https://whatsapp.com/channel/0029Vb8tvGq29756PquCbC1F', link: 'Kanal abonnieren' },
+  { title: 'WhatsApp-Kanal', text: 'Meldungen und Spieltipps aus der Fußballwelt direkt aufs Handy.', href: 'https://whatsapp.com/channel/0029Vb8tvGq29756PquCbC1F', link: 'Kanal abonnieren' },
   { title: 'Flugfinder', status: 'Im Aufbau', text: 'Flugverbindungen und Ideen für die nächste Fußballreise.', href: '/flugfinder', link: 'Flugfinder öffnen' },
-  { title: 'Spielberichte', text: 'Eigene Eindrücke und Hintergründe mit journalistischem Anspruch, auch aus wenig beachteten Ligen, Regionen und Wettbewerben.', href: '/geschichten?filter=spielbericht', link: 'Berichte lesen' },
+  { title: 'Spielberichte', text: 'Unsere Eindrücke aus Stadien und Kurven, von großen Spielen bis zu weniger bekannten Ligen.', href: '/geschichten?filter=spielbericht', link: 'Berichte lesen' },
 ]
 
 export const revalidate=86400
@@ -41,12 +41,12 @@ export default async function About(){
   return <>
     <Header/>
     <main className="destination-shell about-destination">
-      <DestinationCover variant="about" background={background} eyebrow="DAS PROJEKT / TANDEMHOPPER" title="VON HOPPERN." accent="FÜR HOPPER." description="Fußballreisen einfacher machen, Erfahrungen teilen und die Welt abseits der großen Arenen entdecken. Ein privates Projekt aus der Kurve." photo="/assets/grounds-oldschool.jpg" position="50% 46%" target="unser-projekt" action="LERNE UNS KENNEN"/>
+      <DestinationCover variant="about" background={background} eyebrow="DAS PROJEKT / TANDEMHOPPER" title="VON HOPPERN." accent="FÜR HOPPER." description="Wir sind gerne beim Fußball unterwegs und teilen hier unsere Spieltipps, Reiseerfahrungen und Geschichten von unterwegs." photo="/assets/grounds-oldschool.jpg" position="50% 46%" target="unser-projekt" action="LERNE UNS KENNEN"/>
       <div className={styles.page} id="unser-projekt">
       <section className="about-manifesto">
         <p className="eyebrow">WAS UNS ANTREIBT</p>
         <h2>FUSSBALL<span>.</span><br/>FANKULTUR<span>.</span><br/>FERNWEH<span>.</span></h2>
-        <div><p>Wir betreiben Tandemhopper in unserer Freizeit. Uns interessieren nicht nur die großen Spiele, sondern auch die Geschichten neben dem Platz, die kleinen Stadien und die nächste Reise.</p><p>Wir bündeln unser Reisewissen und entwickeln das Projekt mit euren Erfahrungen und eurem Feedback weiter.</p></div>
+        <div><p>Wir betreiben Tandemhopper in unserer Freizeit. Uns interessieren nicht nur die großen Spiele, sondern auch die Geschichten neben dem Platz, die kleinen Stadien und die nächste Reise.</p><p>Wir teilen, was wir unterwegs lernen, und freuen uns über eure Erfahrungen und euer Feedback.</p></div>
       </section>
       <section className={styles.formats}>
         <h2>WAS DU HIER FINDEST</h2>

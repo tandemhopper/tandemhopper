@@ -1407,6 +1407,78 @@
       "sourceUrl": "https://corporate.berlin-airport.de/de/unternehmen-presse/presseportal/pressemitteilungen/2026-10-26-wizzair-vilnius.html",
       "verifiedAt": "2026-12-21",
       "seasonal": null
+    },
+    {
+      "from": "FDH",
+      "to": "SKP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.caa.gov.mk/wp-content/uploads/2026/10/Time-Table-Winter-2026-2027.pdf",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "HHN",
+      "to": "SKP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.caa.gov.mk/wp-content/uploads/2026/10/Time-Table-Winter-2026-2027.pdf",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BSL",
+      "to": "SKP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.caa.gov.mk/wp-content/uploads/2026/10/Time-Table-Winter-2026-2027.pdf",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BER",
+      "to": "SKP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.caa.gov.mk/wp-content/uploads/2026/10/Time-Table-Winter-2026-2027.pdf",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "STR",
+      "to": "SKP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.caa.gov.mk/wp-content/uploads/2026/10/Time-Table-Winter-2026-2027.pdf",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "HAM",
+      "to": "SKP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.caa.gov.mk/wp-content/uploads/2026/10/Time-Table-Winter-2026-2027.pdf",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "FKB",
+      "to": "SKP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.caa.gov.mk/wp-content/uploads/2026/10/Time-Table-Winter-2026-2027.pdf",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "CGN",
+      "to": "SKP",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.caa.gov.mk/wp-content/uploads/2026/10/Time-Table-Winter-2026-2027.pdf",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "BSL",
+      "to": "OHD",
+      "airline": "Wizz Air",
+      "sourceUrl": "https://www.caa.gov.mk/wp-content/uploads/2026/10/Time-Table-Winter-2026-2027.pdf",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
     }
   ]
 }

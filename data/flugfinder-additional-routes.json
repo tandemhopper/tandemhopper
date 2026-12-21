@@ -1607,6 +1607,78 @@
       "sourceUrl": "https://www.eindhovenairport.nl/en/innsbruck",
       "verifiedAt": "2026-12-21",
       "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "SVQ",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/seville",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "BIO",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/bilbao",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "OLB",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/olbia",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "BLQ",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/bologna",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "RAK",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/marrakesh",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "CPH",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/copenhagen",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "IBZ",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/ibiza",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "RHO",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/rhodes",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
+    },
+    {
+      "from": "EIN",
+      "to": "KGS",
+      "airline": "Transavia",
+      "sourceUrl": "https://www.eindhovenairport.nl/en/kos",
+      "verifiedAt": "2026-12-21",
+      "seasonal": null
     }
   ]
 }

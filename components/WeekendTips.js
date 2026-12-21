@@ -24,7 +24,7 @@ export default function WeekendTips({matches=[]}){
         {m.categories?.length>0&&<div className="weekend-tags">{m.categories.slice(0,2).map(key=><span key={key}>{categoryLabels[key]||key}</span>)}</div>}
         <div className="weekend-card-foot"><span>{[m.city,m.stadium].filter(Boolean).join(" · ")}</span><span className="weekend-arrow" aria-hidden="true">↗</span></div>
       </Link>
-    })}</div>:<p className="weekend-empty">Für dieses Wochenende haben wir aktuell keine fest datierten Empfehlungen. Weitere ausgewählte Spiele findest du im Kalender.</p>}
-    <div className="weekend-footer"><p>Handverlesen von uns: Derbys, Fanszenen und besondere Grounds.</p><Link href="/kalender">ALLE KOMMENDEN SPIELE ENTDECKEN <span aria-hidden="true">→</span></Link></div>
+    })}</div>:<p className="weekend-empty">Für dieses Wochenende haben wir gerade keine Spiele mit festem Datum. Weitere Tipps findest du im Kalender.</p>}
+    <div className="weekend-footer"><p>Unsere Tipps: Derbys, Fanszenen und besondere Grounds.</p><Link href="/kalender">ZUM KALENDER <span aria-hidden="true">→</span></Link></div>
   </section>
 }

@@ -37,7 +37,7 @@ export default function Selection({draft,update,run,reset,revert,busy,notice,cha
       <p className="kc-small">Zum Start zählen die Plätze 17–20 der 3. Liga und je Regionalliga alle Teams ab Rang 1 bis zum Kontingent. Die Tabellenführer bleiben dabei.</p>
       <div className="kc-counts">{n.map((v,k)=><button key={k} className={v===quotas[k]?'':'kc-warn'}
         onClick={()=>{setLeague(k);setQuery('');setOnly(false)}}>{regions[k]} <b>{v} / {quotas[k]}</b></button>)}</div>
-      <p className="kc-small" role="status">{diff>0?'Noch '+diff+' Teams auswählen.':diff<0?(-diff)+' Teams abwählen.':matches?'Alle sechs Kontingente stimmen.':'Freies Szenario mit abweichenden Kontingenten.'} {ids.filter(i=>clubs[i].league>5).length} aus Oberligen.</p>
+      <p className="kc-small" role="status">{diff>0?'Noch '+diff+' Teams auswählen.':diff<0?(-diff)+' Teams abwählen.':matches?'Alle sechs Kontingente stimmen.':'Freies Szenario: Die Kontingente weichen ab.'} {ids.filter(i=>clubs[i].league>5).length} aus Oberligen.</p>
       {up.length>0&&<div className="kc-small"><b>In die 3. Liga</b>{up.map(i=><button className="kc-remove" key={i} onClick={()=>promote(i)}>{clubs[i].name} ×</button>)}</div>}
       <button className="kc-primary kc-full" disabled={busy||!ok} onClick={run}>{busy?'Berechne Staffeln …':'Staffeln berechnen →'}</button>
       {notice&&<p role="status" className="kc-small">{notice}</p>}
@@ -55,7 +55,7 @@ export default function Selection({draft,update,run,reset,revert,busy,notice,cha
           <option value={-1}>Alle 20 Ligen</option>
           {leagues.map((l,i)=><option key={i} value={i}>{l.name}</option>)}
         </select>
-        <input aria-label="Verein oder Stadion suchen" placeholder="Alle Vereine und Stadien suchen" type="search" value={query} onChange={e=>setQuery(e.target.value)}/>
+        <input aria-label="Verein oder Stadion suchen" placeholder="Verein oder Stadion suchen" type="search" value={query} onChange={e=>setQuery(e.target.value)}/>
       </div>
       <div className="kc-flex kc-small">
         <label><input type="checkbox" checked={only} onChange={()=>setOnly(!only)}/>Nur ausgewählte Teams</label>

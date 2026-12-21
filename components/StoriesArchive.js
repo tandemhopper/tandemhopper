@@ -113,7 +113,7 @@ export default async function StoriesArchive({query:sp={}}){
           <span className="tag">{a.tag.toUpperCase()}</span><h2>{a.title}</h2><p>{a.teaser}</p><time>{a.displayDate||a.dateDisplay}</time>
         </Link>
       })}
-    </div>:<div className="archive-empty">{q?'Keine passenden Berichte gefunden. Probiere einen anderen Suchbegriff oder wähle „Alle“.':'In diesem Bereich liegt gerade noch nichts.'}</div>}
+    </div>:<div className="archive-empty">{q?'Dazu haben wir nichts gefunden. Probier einen anderen Suchbegriff oder wähle „Alle“.':'Hier gibt es noch keine Beiträge.'}</div>}
     {totalPages>1&&<nav aria-label="Archivseiten" style={{display:'flex',justifyContent:'center',alignItems:'center',gap:16,margin:'32px auto',flexWrap:'wrap'}}>{page>1&&<Link href={pageHref(page-1)}>← Neuere Artikel</Link>}<span>Seite {page} von {totalPages}</span>{page<totalPages&&<Link href={pageHref(page+1)}>Ältere Artikel →</Link>}</nav>}
   </main><Footer/></>
 }

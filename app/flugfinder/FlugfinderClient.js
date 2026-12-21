@@ -187,14 +187,14 @@ export default function FlugfinderClient({network,background}){
  },[data,destinationCodes]);
  const date=data?.generatedAt?new Date(data.generatedAt).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
  return <><Header/><main className="ghf">
-  <DestinationCover variant="flight" background={background} eyebrow="TANDEMHOPPER / GROUNDHOPPING-TOOL" title="FLUGFINDER" accent="FÜR HOPPER." description="Welche Direktflüge gibt es ab deinem Flughafen? Oder finde heraus, von wo du dein Reiseziel erreichst. Billigflugstrecken ab Deutschland, Österreich, der Schweiz und Benelux." target="flug-suche" action="ZUM FLUGFINDER">
+  <DestinationCover variant="flight" background={background} eyebrow="TANDEMHOPPER / GROUNDHOPPING-TOOL" title="FLUGFINDER" accent="FÜR HOPPER." description="Wohin geht’s direkt von deinem Flughafen? Oder von wo kommst du an dein Reiseziel? Hier sammeln wir Flugstrecken ab Deutschland, Österreich, der Schweiz und Benelux." target="flug-suche" action="ZUM FLUGFINDER">
     <div className="destination-cover-tags">{data?<><span>{data.routes.length.toLocaleString('de-DE')} STRECKEN</span><span>{origins.length} ABFLUGHÄFEN</span><span>STAND {date}</span></>:<span>STRECKENDATEN NICHT VERFÜGBAR</span>}</div>
-    <p className="destination-cover-note">Die Daten wachsen laufend. Keine Preis- oder Buchungssuche.</p>
+    <p className="destination-cover-note">Wir ergänzen laufend Strecken. Preise und Buchungen findest du bei den Airlines.</p>
   </DestinationCover>
   <div id="flug-suche" className="ghf-tool-start destination-tool">
-   <div className="destination-section-heading"><p className="eyebrow">DEINE NÄCHSTE TOUR</p><h2>FLÜGE FINDEN</h2><p>Abflughafen oder Ziel wählen. Die Karte und die Ergebnisse passen sich deinen Filtern an.</p></div>
+   <div className="destination-section-heading"><p className="eyebrow">DEINE NÄCHSTE TOUR</p><h2>FLÜGE FINDEN</h2><p>Wähle einen Abflughafen oder ein Ziel und schau, welche Strecken wir bisher gefunden haben.</p></div>
   </div>
-  {!data?<div className="ghf-error">Die Flugroutendaten stehen gerade nicht zur Verfügung. Bitte versuche es erneut.</div>:
+  {!data?<div className="ghf-error">Die Flugstrecken können gerade nicht geladen werden. Versuch es bitte noch einmal.</div>:
   <section className="ghf-workspace ghf-wide-workspace" aria-label="Interaktiver Flugfinder">
    <div className="ghf-panel ghf-filters">
     <div className="ghf-mode-toggle" role="group" aria-label="Suchrichtung auswählen">
@@ -211,7 +211,7 @@ export default function FlugfinderClient({network,background}){
      <select id="gh-target" value={target} onChange={e=>setSelectedTarget(e.target.value)}>
       {targetGroups.map(g=><optgroup key={g.code} label={countryName(g.code)}><option value={'country:'+g.code}>Ganzes Land: {countryName(g.code)}</option>{g.list.map(code=><option key={code} value={code}>{data.airports[code][2]} ({code}) · {destinationCount[code]||0}</option>)}</optgroup>)}
      </select>
-     <p className="ghf-hint">Türkise Kreise auf der Karte sind Zielflughäfen. Klicke einen an, um mögliche Abflughäfen zu entdecken.</p>
+     <p className="ghf-hint">Die türkisen Kreise zeigen Zielflughäfen. Klick einen an, um die möglichen Abflughäfen zu sehen.</p>
     </>}
 </div>
 <div className="ghf-field">    <label htmlFor="gh-airline">Airline</label>
@@ -281,7 +281,7 @@ export default function FlugfinderClient({network,background}){
        <em>{routeEvidence?'Quellennachweis ansehen ↗':'Strecke bei der Airline prüfen ↗'}</em>
       </a>
      })}
-     {scheduleReady&&!visible.length&&<p className="ghf-empty">Für diese Auswahl und diese Filter sind im erfassten Streckennetz keine Direktverbindungen aufgeführt. Das ist keine Aussage über Verbindungen an einem konkreten Reisetag.</p>}
+     {scheduleReady&&!visible.length&&<p className="ghf-empty">Für diese Auswahl haben wir keine Direktverbindung in unseren Daten gefunden. Das heißt nicht unbedingt, dass es keine gibt.</p>}
     </div>
    </div>
   </section>}

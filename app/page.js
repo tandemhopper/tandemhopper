@@ -14,7 +14,7 @@ export const metadata={
 
 const destinations=[
   {number:'01',title:'Berichte & News',copy:'Spielberichte, Fankultur und aktuelle Meldungen.',href:'/startseite',icon:'news'},
-  {number:'02',title:'Spieltipps',copy:'Handverlesene Spiele, Derbys und besondere Grounds.',href:'/kalender',icon:'calendar'},
+  {number:'02',title:'Spieltipps',copy:'Derbys, besondere Grounds und unsere Spieltipps.',href:'/kalender',icon:'calendar'},
   {number:'03',title:'Flugfinder',copy:'Direktflüge für deine nächste Fußballreise.',href:'/flugfinder',icon:'flight'},
   {number:'04',title:'Länderkompass',copy:'Groundhopping-Guides, Tickets und Reisetipps weltweit.',href:'/laender',icon:'guide'},
   {number:'05',title:'Regionalliga-Kompass',copy:'Vier Staffeln bilden und Auswärtsfahrten berechnen.',href:'/regionalliga-kompass',icon:'compass'},
@@ -71,7 +71,7 @@ export default async function Landing(){
         <div className="entry-about-copy">
           <p className="eyebrow">ÜBER TANDEMHOPPER</p>
           <h2 id="entry-about-title">VON GROUNDHOPPERN.<br/>FÜR GROUNDHOPPER<span>.</span></h2>
-          <p>Tandemhopper macht Fußballreisen einfacher: mit handverlesenen Spieltipps, Berichten aus den Kurven und praktischem Reisewissen.</p>
+          <p>Bei Tandemhopper sammeln wir Spieltipps, berichten von unseren Touren und teilen, was euch bei der Planung weiterhelfen kann.</p>
           <p>Wir betreiben das Projekt in unserer Freizeit und entwickeln es mit euren Erfahrungen und eurem Feedback weiter.</p>
           <div className="entry-about-actions"><Link href="/ueber-uns">MEHR ÜBER UNS <span aria-hidden="true">→</span></Link><Link href="/startseite">ZU DEN BERICHTEN <span aria-hidden="true">→</span></Link></div>
         </div>

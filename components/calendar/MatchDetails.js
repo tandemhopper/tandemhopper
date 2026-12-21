@@ -22,7 +22,7 @@ function formatDate(value) {
 }
 
 function formatSchedule(match) {
-  if (match.dateStatus === 'unscheduled') return 'Termin noch nicht angesetzt'
+  if (match.dateStatus === 'unscheduled') return 'Termin steht noch nicht fest'
   if (match.dateStatus === 'window') {
     const from = formatDate(match.dateFrom)
     const to = formatDate(match.dateTo)
@@ -94,7 +94,7 @@ export default function MatchDetails({match, onClose, archived=false, guide=null
           </div>
         </div>
 
-        {archived&&<p className="portal-calendar-note">Historischer Spieltipp – Ansetzung und Reiseinformationen entsprechen dem damaligen Kenntnisstand, kein bestätigtes Ergebnis.</p>}
+        {archived&&<p className="portal-calendar-note">Dieser Spieltipp stammt aus dem Archiv. Termin und Reiseinfos entsprechen dem damaligen Stand; ob das Spiel stattgefunden hat, ist damit nicht bestätigt.</p>}
         {categories.length ? <div className="calendar-tags calendar-detail-tags">{categories.map((category) => <span key={category}>{category}</span>)}</div> : null}
 
         <section className="calendar-detail-section">
@@ -120,7 +120,7 @@ export default function MatchDetails({match, onClose, archived=false, guide=null
         {match.lastChecked ? <p className="calendar-detail-check">Zuletzt überprüft: {formatDate(match.lastChecked)}</p> : null}
         {guide&&<Link className="calendar-detail-link" href={'/laender/'+guide.slug}>{guide.title} · Länderkompass →</Link>}
         <Link className="calendar-detail-link" href="/flugfinder">Flugfinder →</Link>
-        {match.article?.slug ? <Link className="calendar-detail-link" href={`/geschichten/${match.article.slug}`}>Ausführlichen Hintergrund lesen →</Link> : null}
+        {match.article?.slug ? <Link className="calendar-detail-link" href={`/geschichten/${match.article.slug}`}>Zum Artikel →</Link> : null}
       </aside>
     </div>
   )

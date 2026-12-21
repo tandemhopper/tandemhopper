@@ -41,7 +41,7 @@ function displayDate(match, today) {
 }
 
 function scheduleLabel(match) {
-  if (match.dateStatus === 'unscheduled') return 'Termin noch nicht angesetzt'
+  if (match.dateStatus === 'unscheduled') return 'Termin steht noch nicht fest'
   if (match.dateStatus === 'window') {
     return `${shortDate(match.dateFrom)}–${shortDate(match.dateTo)} · TBC`
   }
@@ -63,7 +63,7 @@ function MatchCard({match, onOpen, archived=false, saved=false, onSave, guides})
     <p className="calendar-tip-label" style={{color:"#505960"}}>GROUNDHOPPING-EVENT · GROUNDHOP UK</p>
     <div className="calendar-match-head"><div><h3 style={{color:"#202428"}}>{match.homeTeam}</h3><p style={{color:"#505960"}}>{match.country} · {shortDate(match.dateFrom)}–{shortDate(match.dateTo)} · {match.count} Spiele · Vorläufig</p></div><div className="calendar-match-visual" style={{alignSelf:"center"}}><span className="calendar-status calendar-status-window">TBC</span></div></div>
     <p className="calendar-match-copy" style={{color:"#343a40"}}>{match.shortDescription}</p>
-    <details id={`program-${match._id}`} style={{marginTop:12}}> <summary style={{cursor:"pointer",fontWeight:700}}>Spielplan & Informationen</summary><div style={{whiteSpace:'pre-line',lineHeight:1.7,margin:'12px 0'}}>{match.program}</div><p>Alle Termine vorbehaltlich Bestätigung. Zeiten in Ortszeit.</p><a style={{color:'#343a40',textDecoration:'underline'}} href={match.sourceUrls[0]} target="_blank" rel="noopener noreferrer">Offizielle Veranstalterseite →</a></details>
+    <details id={`program-${match._id}`} style={{marginTop:12}}> <summary style={{cursor:"pointer",fontWeight:700}}>Spielplan & Informationen</summary><div style={{whiteSpace:'pre-line',lineHeight:1.7,margin:'12px 0'}}>{match.program}</div><p>Die Termine sind noch nicht bestätigt. Alle Zeiten sind Ortszeit.</p><a style={{color:'#343a40',textDecoration:'underline'}} href={match.sourceUrls[0]} target="_blank" rel="noopener noreferrer">Offizielle Veranstalterseite →</a></details>
     <div className="calendar-match-foot"><span>Groundhop UK</span><div className="calendar-match-links"><button type="button" className="portal-save" aria-pressed={saved} onClick={()=>onSave(match._id)}><svg viewBox="0 0 20 20" aria-hidden="true" fill={saved?'currentColor':'none'} stroke="currentColor" strokeWidth="1.5"><path d="M5 3h10v14l-5-3-5 3Z"/></svg>{saved?'Gemerkt':'Merken'}</button><a href={`#program-${match._id}`} onClick={event=>{event.preventDefault();const el=document.getElementById(`program-${match._id}`);if(el){el.open=!el.open;if(el.open)calendarEvent('calendar-details',match)}}}>Details →</a></div></div>
   </article>
   return (
@@ -309,8 +309,8 @@ export default function CalendarExplorer({matches: regularMatches = [],guides=[]
         <button type="button" aria-pressed={view==='saved'} onClick={()=>switchView('saved')}>MERKLISTE ({savedIds.length})</button>
         <a href="mailto:kontakt@tandemhopper.de?subject=Spielhinweis%20f%C3%BCr%20Tandemhopper&body=Spiel%3A%0ADatum%3A%0AOrt%3A%0AWarum%20interessant%3A%0AQuelle%3A">SPIEL MELDEN →</a>
       </div>
-      {view==='archive'&&<p className="portal-calendar-note">Vergangene Termine aus unseren vorhandenen redaktionellen Spieltipps. Ein Eintrag belegt nicht, dass die Begegnung tatsächlich stattgefunden hat. Ticket- und Gästefaninfos sind historisch.</p>}
-      {view==='saved'&&<p className="portal-calendar-note">Deine Merkliste bleibt in diesem Browser, ohne Anmeldung. Vergangene gemerkte Spiele bleiben sichtbar. {storageError?'Die dauerhafte Speicherung ist hier nicht verfügbar.':''}</p>}
+      {view==='archive'&&<p className="portal-calendar-note">Hier stehen unsere bisherigen Spieltipps. Ob ein Spiel tatsächlich stattgefunden hat, lässt sich daraus nicht ablesen. Ticket- und Gästefaninfos entsprechen dem damaligen Stand.</p>}
+      {view==='saved'&&<p className="portal-calendar-note">Deine Merkliste wird in diesem Browser gespeichert – ganz ohne Anmeldung. Auch vergangene Spiele bleiben hier stehen. {storageError?'In diesem Browser können wir deine Merkliste gerade nicht dauerhaft speichern.':''}</p>}
       {view==='upcoming'&&<div className="calendar-weekend-toggle"><button type="button" aria-pressed={weekendOnly} onClick={()=>{const next=!weekendOnly;const url=new URL(window.location.href);if(next)url.searchParams.set('zeit','wochenende');else url.searchParams.delete('zeit');window.history.replaceState({},'',url);setWeekendOnly(next)}}>{weekendOnly?'✓ ':''}DIESES WOCHENENDE</button><span>Freitag bis Sonntag · nur datierte Spiele</span></div>}
       <CalendarFilters
         category={category}
@@ -349,7 +349,7 @@ export default function CalendarExplorer({matches: regularMatches = [],guides=[]
       {watchlist.length > 0 && (
         <section className="spieltipps-undated" aria-label="Vorgemerkte Begegnungen ohne Termin">
           <h2 className="spieltipps-month-title">Vorgemerkt · Termin offen</h2>
-          <p className="spieltipps-watchlist-note">Interessante Begegnungen ohne belastbare Ansetzung. Kein bestätigter Reisetermin.</p>
+          <p className="spieltipps-watchlist-note">Diese Spiele haben wir schon auf dem Zettel. Wann sie stattfinden, steht aber noch nicht fest.</p>
           <div className="spieltipps-undated-items">
             {watchlist.map((match) => <MatchCard key={match._id} match={match} onOpen={openDetails} archived={isPast(match)} saved={savedIds.includes(match._id)} onSave={toggleSaved} guides={guides} />)}
           </div>
@@ -357,8 +357,8 @@ export default function CalendarExplorer({matches: regularMatches = [],guides=[]
       )}
       {!monthGroups.length && !watchlist.length && (
         <div className="calendar-empty" role="status">
-          <h3>{view==='saved'?'Keine passenden gemerkten Spiele.':'Keine passenden Spieltipps.'}</h3>
-          <p>{view==='saved'?'Speichere interessante Spiele über „Merken“ in der Spielübersicht.':'Probiere einen anderen Suchbegriff, eine andere Region oder Kategorie.'}</p>
+          <h3>{view==='saved'?'Keine passenden Spiele auf deiner Merkliste.':'Hier haben wir gerade keine passenden Spiele gefunden.'}</h3>
+          <p>{view==='saved'?'Mit „Merken“ kannst du Spiele für später aufheben.':'Probier einen anderen Suchbegriff oder ändere die Filter.'}</p>
           {(category || region || onlyHighlights || query || season || country || weekendOnly) && <button type="button" onClick={resetFilters}>Alle Spieltipps anzeigen →</button>}
         </div>
       )}

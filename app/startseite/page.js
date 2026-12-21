@@ -117,9 +117,9 @@ export default async function Home(){
     </section>}
     <PopularArticles articles={articles}/>
     <section className="portal-planning magazine-planning" aria-labelledby="planning-title">
-      <div className="portal-section-head"><h2 id="planning-title">DEINE NÄCHSTE TOUR</h2><Link href="/">ALLE ANGEBOTE →</Link></div>
+      <div className="portal-section-head"><h2 id="planning-title">DEINE NÄCHSTE TOUR</h2><Link href="/">ALLE TOOLS →</Link></div>
       <div className="magazine-tools magazine-tools-four">
-        <Link href="/kalender"><ToolIcon type="calendar"/><span><strong>SPIELTIPPS</strong><small>{upcoming>0?upcoming+' handverlesene Spiele mit Datum':'Handverlesene Spiele und Derbys'}</small></span><i aria-hidden="true">→</i></Link>
+        <Link href="/kalender"><ToolIcon type="calendar"/><span><strong>SPIELTIPPS</strong><small>{upcoming>0?upcoming+' Spiele mit Datum':'Spiele, Derbys und besondere Grounds'}</small></span><i aria-hidden="true">→</i></Link>
         <Link href="/laender"><ToolIcon type="guide"/><span><strong>LÄNDERKOMPASS</strong><small>Tickets, Stadien und Reisetipps</small></span><i aria-hidden="true">→</i></Link>
         <Link href="/flugfinder"><ToolIcon type="flight"/><span><strong>FLUGFINDER</strong><small>Passende Direktverbindungen</small></span><i aria-hidden="true">→</i></Link>
         <Link href="/regionalliga-kompass" prefetch={false}><KompassIcon/><span><strong>REGIONALLIGA-<wbr/>KOMPASS</strong><small>Staffeln und Auswärtsfahrten simulieren</small></span><i aria-hidden="true">→</i></Link>

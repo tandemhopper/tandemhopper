@@ -15,8 +15,8 @@ export const metadata = {
   title:'Länderkompass – Fußballreisen & Groundhopping',
   description:'Groundhopping weltweit: Stadien, Fußballspiele, Einreise, Tickets und Tipps aus eigener Erfahrung. Der Tandemhopper Länderkompass.',
   alternates:{canonical:'/laender'},
-  openGraph:{type:'website',locale:'de_DE',siteName:'Tandemhopper',url:'/laender',title:'Länderkompass – Unser Groundhopping-Guide',description:'Dein nächster Länderpunkt: Stadien, Tickets, Fanszenen und praktische Reisetipps aus eigener Erfahrung.',images:[{url:'/assets/grounds-oldschool.jpg',width:1200,height:630,alt:'Tandemhopper Länderkompass'}]},
-  twitter:{card:'summary_large_image',title:'Länderkompass – Unser Groundhopping-Guide',description:'Dein nächster Länderpunkt: Stadien, Tickets, Fanszenen und praktische Reisetipps aus eigener Erfahrung.',images:['/assets/grounds-oldschool.jpg']},
+  openGraph:{type:'website',locale:'de_DE',siteName:'Tandemhopper',url:'/laender',title:'Länderkompass – Unser Groundhopping-Guide',description:'Stadien, Tickets, Fanszenen und Reisetipps für eure nächsten Fußballreisen.',images:[{url:'/assets/grounds-oldschool.jpg',width:1200,height:630,alt:'Tandemhopper Länderkompass'}]},
+  twitter:{card:'summary_large_image',title:'Länderkompass – Unser Groundhopping-Guide',description:'Stadien, Tickets, Fanszenen und Reisetipps für eure nächsten Fußballreisen.',images:['/assets/grounds-oldschool.jpg']},
 }
 
 const continents=[['europa','Europa'],['asien','Asien'],['afrika','Afrika'],['nordamerika','Nordamerika'],['suedamerika','Südamerika'],['ozeanien','Ozeanien']]
@@ -36,8 +36,8 @@ export default async function CountriesPage(){
   const countryTile=country=>previewImages[country.slug]?.url||(country.slug==='macau'&&imageOverride?imageOverride:country.tile)
   const countryTileAlt=country=>previewImages[country.slug]?.alt||country.title+' – Groundhopping'
   return <><Header/><main className="destination-shell">
-    <DestinationCover variant="countries" background={background} eyebrow="TANDEMHOPPER / LÄNDERKOMPASS" title="FUSSBALL." accent="WELTWEIT." description="Dein nächster Länderpunkt: Stadien, Tickets, Fanszenen und praktische Reisetipps aus eigener Erfahrung." photo="/assets/unterwegs.jpg" position="50% 50%" target="laenderguides" action="LÄNDER ENTDECKEN"><div className="destination-cover-tags">{continents.filter(([key])=>guides.some(g=>g.continent===key)).filter(()=>new Set(guides.map(g=>g.continent)).size>1).map(([key,label])=><a key={key} href={'#continent-'+key}>{label} ↘</a>)}<span>{guides.length} LÄNDERGUIDES</span></div></DestinationCover>
-    <div className="th-countries destination-tool" id="laenderguides"><div className="destination-section-heading"><p className="eyebrow">DEIN LÄNDERKOMPASS</p><h2>ENTDECKE DIE GUIDES</h2></div>
+    <DestinationCover variant="countries" background={background} eyebrow="TANDEMHOPPER / LÄNDERKOMPASS" title="FUSSBALL." accent="WELTWEIT." description="Stadien, Tickets, Fanszenen und Reisetipps für eure nächsten Fußballreisen." photo="/assets/unterwegs.jpg" position="50% 50%" target="laenderguides" action="LÄNDER ENTDECKEN"><div className="destination-cover-tags">{continents.filter(([key])=>guides.some(g=>g.continent===key)).filter(()=>new Set(guides.map(g=>g.continent)).size>1).map(([key,label])=><a key={key} href={'#continent-'+key}>{label} ↘</a>)}<span>{guides.length} LÄNDERGUIDES</span></div></DestinationCover>
+    <div className="th-countries destination-tool" id="laenderguides"><div className="destination-section-heading"><p className="eyebrow">DEIN LÄNDERKOMPASS</p><h2>UNSERE LÄNDERGUIDES</h2></div>
     {continents.map(([key,label],ci)=>{
       const countries=guides.filter(g=>g.continent===key)
       if(!countries.length)return null
@@ -53,8 +53,8 @@ export default async function CountriesPage(){
         </Link>)}</div>}
       </section>
     })}
-    {!guides.length&&<div className="th-upcoming"><strong>DIE ERSTEN GUIDES ENTSTEHEN.</strong><p>Hier findest du demnächst praktische Informationen für deine nächsten Länderpunkte.</p></div>}
-    {guides.length>0&&<aside className="th-upcoming"><strong>WEITERE LÄNDER FOLGEN.</strong><p>Als Nächstes geplant: China. Die Guides wachsen mit den Reisen und den Rückmeldungen aus der Szene.</p></aside>}
+    {!guides.length&&<div className="th-upcoming"><strong>DIE ERSTEN GUIDES ENTSTEHEN.</strong><p>Hier sammeln wir bald unsere ersten Tipps für Fußballreisen.</p></div>}
+    {guides.length>0&&<aside className="th-upcoming"><strong>WEITERE LÄNDER FOLGEN.</strong><p>Als Nächstes planen wir einen Guide für China. Mit unseren Reisen und euren Tipps kommen nach und nach weitere Länder dazu.</p></aside>}
     </div>
   </main><Footer/></>
 }

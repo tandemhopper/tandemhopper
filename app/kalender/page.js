@@ -22,10 +22,10 @@ export default async function Kalender() {
   return <>
     <Header />
     <main className="destination-shell">
-      <DestinationCover variant="calendar" background={background} eyebrow="TANDEMHOPPER / GROUNDHOPPING-RADAR" title="SPIELE, DIE SICH" accent="LOHNEN." description="Handverlesene Derbys, aktive Fanszenen und besondere Grounds. Kein gewöhnlicher Spielplan – sondern unsere Auswahl für deine nächste Tour." photo="/assets/fans-close.jpg" position="50% 45%" target="spieltipps" action="ZU DEN SPIELTIPPS"/>
-      <div className="calendar-page destination-tool" id="spieltipps"><div className="destination-section-heading"><p className="eyebrow">HANDVERLESEN VON TANDEMHOPPER</p><h2>SPIELTIPPS</h2></div>
+      <DestinationCover variant="calendar" background={background} eyebrow="TANDEMHOPPER / GROUNDHOPPING-RADAR" title="SPIELE, DIE SICH" accent="LOHNEN." description="Derbys, besondere Stadien und Spiele, die uns aufgefallen sind. Hier sammeln wir Termine für eure nächsten Touren." photo="/assets/fans-close.jpg" position="50% 45%" target="spieltipps" action="ZU DEN SPIELTIPPS"/>
+      <div className="calendar-page destination-tool" id="spieltipps"><div className="destination-section-heading"><p className="eyebrow">UNSERE AUSWAHL</p><h2>SPIELTIPPS</h2></div>
       <CalendarExplorer matches={matches} guides={guides.map(({slug,title})=>({slug,title}))} />
-      <p className="calendar-note"><strong>Bewusst unvollständig.</strong> Fehlt ein Derby, ist das kein Datenfehler. Wir nehmen nur Spiele auf, bei denen wir einen konkreten Grund sehen, genauer hinzuschauen. Termine und Gästefanregeln vor der Reise bitte nochmals prüfen.</p>
+      <p className="calendar-note"><strong>Ein Spiel fehlt?</strong> Unser Kalender ist eine Auswahl und kein vollständiger Spielplan. Wenn ihr einen Tipp habt, meldet euch gerne bei uns. Termine und Gästefanregeln solltet ihr vor der Reise noch einmal prüfen.</p>
       </div>
     </main>
     <Footer />

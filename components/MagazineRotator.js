@@ -12,7 +12,6 @@ export default function MagazineRotator({items}){
   const [visible,setVisible]=useState(true)
   const [inView,setInView]=useState(true)
   const [reduced,setReduced]=useState(false)
-  const [restart,setRestart]=useState(0)
   const [loaded,setLoaded]=useState([0])
   const root=useRef(null)
   const active=index%Math.max(1,count)
@@ -37,9 +36,8 @@ export default function MagazineRotator({items}){
     setLoaded(old=>old.includes(next)?old:[...old,next])
     const timer=setTimeout(()=>setIndex(next),delay)
     return ()=>clearTimeout(timer)
-  },[active,count,running,restart])
+  },[active,count,running])
 
-  function select(i){setLoaded(old=>old.includes(i)?old:[...old,i]);setIndex(i);setRestart(v=>v+1)}
   if(!count)return null
   return <div ref={root} className="magazine-grid magazine-rotator" aria-label="Die neuesten Beiträge"
     onFocusCapture={event=>setFocus(event.target.matches(':focus-visible'))}
@@ -53,13 +51,12 @@ export default function MagazineRotator({items}){
     <div className="magazine-rail">
       <div className="magazine-rail-head"><span>NEU IM MAGAZIN</span>{count>1&&!reduced&&<button type="button" className="magazine-auto" onClick={()=>setPaused(v=>!v)} aria-pressed={!paused} aria-label={paused?'Automatischen Artikelwechsel aktivieren':'Automatischen Artikelwechsel deaktivieren'}>AUTOMATIK: {paused?'AUS':'AN'}</button>}</div>
       <div className="magazine-secondary" style={{'--magazine-count':count,'--magazine-duration':delay+'ms'}}>
-        {items.map((item,i)=><div className={'magazine-row'+(active===i?' is-active':'')} key={item.slug}>
-          <button type="button" className="magazine-small" aria-pressed={active===i} onClick={()=>select(i)} aria-label={'Im Aufmacher anzeigen: '+item.title}>
+        {items.map((item,i)=><div className={'magazine-row'+(active===i?' is-active':'')} key={item.slug} style={{gridTemplateColumns:'minmax(0,1fr)'}}>
+          <Link className="magazine-small" href={item.href}>
             <span className="magazine-thumb">{item.thumbnail&&<img src={item.thumbnail} alt="" loading="lazy" decoding="async"/>}</span>
             <span className="magazine-small-copy"><span className="eyebrow">{item.tag}</span><strong>{item.title}</strong><time>{item.date}</time></span>
-          </button>
-          <Link className="magazine-row-link" href={item.href} aria-label={'Artikel lesen: '+item.title}>↗</Link>
-          {active===i&&running&&<span key={restart+'-'+i} className="magazine-progress" aria-hidden="true"/>}
+          </Link>
+          {active===i&&running&&<span key={i} className="magazine-progress" aria-hidden="true"/>}
         </div>)}
       </div>
     </div>

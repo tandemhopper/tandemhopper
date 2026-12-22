@@ -103,6 +103,21 @@ function CupFixture({value}) {
   </div>
 }
 
+function EredivisieFixtures({block}) {
+  return <section aria-label={block.title || 'Spielübersicht'} style={{background:'#f5f3ef',borderLeft:'3px solid var(--red)',padding:'16px',margin:'1.2rem 0',borderRadius:3}}>
+    {block.title && <h3 style={{margin:'0 0 10px',fontSize:'1rem'}}>{block.title}</h3>}
+    <div>{(block.items || []).map((item, index) => <div key={item._key || index} style={{display:'flex',flexWrap:'wrap',alignItems:'center',columnGap:14,rowGap:6,padding:'10px 0',borderTop:'1px solid var(--line)'}}>
+      <span style={{color:'var(--red)',fontWeight:700,fontSize:'.82rem',fontVariantNumeric:'tabular-nums',minWidth:105}}>{item.label}</span>
+      <div style={{display:'grid',gap:6,flex:'1 1 190px',minWidth:0}}>
+        {String(item.value || '').split(' oder ').map((fixture, fixtureIndex) => <div key={fixtureIndex} style={{minWidth:0}}>
+          {fixtureIndex > 0 && <small style={{display:'block',color:'var(--muted)',marginBottom:4}}>oder</small>}
+          <CupFixture value={fixture}/>
+        </div>)}
+      </div>
+    </div>)}</div>
+  </section>
+}
+
 function CupRoute({block, showDay}) {
   const [day, ...region] = block.title.split(' · ')
   const isRoute = day === 'SAMSTAG' || day === 'SONNTAG'
@@ -185,6 +200,7 @@ export default function ArticleBody({blocks = [], slug}) {
         </div>
       }
       if (block._type === 'factBox') {
+        if (slug === 'eredivisie-terminierung-fruehjahr-2027') return <EredivisieFixtures key={key} block={block}/>
         if (slug === 'fa-cup-groundhopping-januar-2027' && /^(SAMSTAG ·|SONNTAG ·|5 Spiele in 4 Tagen)/.test(block.title || '')) {
           const day = block.title.split(' · ')[0]
           const previous = visibleBlocks[index-1]

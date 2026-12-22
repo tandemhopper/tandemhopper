@@ -34,7 +34,7 @@ export default async function CountriesPage(){
     bonaire:{url:'https://cdn.sanity.io/images/90kx3kio/production/ec65dbddaaad466eaed4cd27d426e27749809fd2-1942x809.png',alt:'Flamingos in einer Lagune auf Bonaire – KI-aufbereitet nach eigener Reiseaufnahme'},
   }
   const countryTile=country=>previewImages[country.slug]?.url||(country.slug==='macau'&&imageOverride?imageOverride:country.tile)
-  const countryTileAlt=country=>previewImages[country.slug]?.alt||country.title+' – Groundhopping'
+  const countryTileAlt=country=>previewImages[country.slug]?.alt||country.tileAlt||country.title+' – Groundhopping'
   return <><Header/><main className="destination-shell">
     <DestinationCover variant="countries" background={background} eyebrow="TANDEMHOPPER / LÄNDERKOMPASS" title="FUSSBALL." accent="WELTWEIT." description="Stadien, Tickets, Fanszenen und Reisetipps für eure nächsten Fußballreisen." photo="/assets/unterwegs.jpg" position="50% 50%" target="laenderguides" action="LÄNDER ENTDECKEN"><div className="destination-cover-tags">{continents.filter(([key])=>guides.some(g=>g.continent===key)).filter(()=>new Set(guides.map(g=>g.continent)).size>1).map(([key,label])=><a key={key} href={'#continent-'+key}>{label} ↘</a>)}<span>{guides.length} LÄNDERGUIDES</span></div></DestinationCover>
     <div className="th-countries destination-tool" id="laenderguides"><div className="destination-section-heading"><p className="eyebrow">DEIN LÄNDERKOMPASS</p><h2>UNSERE LÄNDERGUIDES</h2></div>
@@ -45,10 +45,10 @@ export default async function CountriesPage(){
       return <section className="th-continent" key={key} aria-labelledby={'continent-'+key}>
         <div className="th-continent-head"><span>{String(ci+1).padStart(2,'0')}</span><h2 id={'continent-'+key}>{label.toUpperCase()}</h2><small>{countries.length} {countries.length===1?'LÄNDERGUIDE':'LÄNDERGUIDES'}</small></div>
         {featured?<Link className="th-country-feature" href={'/laender/'+featured.slug}>
-          <div className="th-country-feature-photo">{countryTile(featured)&&<img src={imageUrl(countryTile(featured),1200,84)} alt={countryTileAlt(featured)} loading="eager"/>}</div>
+          <div className="th-country-feature-photo">{countryTile(featured)&&<img src={imageUrl(countryTile(featured),1200,84)} alt={countryTileAlt(featured)} style={featured.tilePosition?{objectPosition:featured.tilePosition}:undefined} loading="eager"/>}</div>
           <div className="th-country-feature-copy"><span>LÄNDERGUIDE · {featured.region?.toUpperCase()||label.toUpperCase()}</span><h3>{featured.title.toUpperCase()}</h3><p>{featured.teaser||'Stadien, Fußball & Reiseplanung'}</p><strong>GUIDE ANSEHEN ↗</strong></div>
         </Link>:<div className="th-country-list">{countries.map(country=><Link href={'/laender/'+country.slug} key={country._id}>
-          <div className="th-country-list-photo">{countryTile(country)&&<img src={imageUrl(countryTile(country),850,82)} alt={countryTileAlt(country)} loading="lazy"/>}</div>
+          <div className="th-country-list-photo">{countryTile(country)&&<img src={imageUrl(countryTile(country),850,82)} alt={countryTileAlt(country)} style={country.tilePosition?{objectPosition:country.tilePosition}:undefined} loading="lazy"/>}</div>
           <strong>{country.title.toUpperCase()}</strong><p>{country.teaser}</p>
         </Link>)}</div>}
       </section>

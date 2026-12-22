@@ -1,0 +1,607 @@
+{
+  "photos": {
+    "sky": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/62350ea75252fcc9f45bcdd3e6d5a4c862a061ea-2048x1542.webp",
+      "alt": "Skyline Dar es Salaam vom Indischen Ozean",
+      "caption": "Skyline Dar es Salaam vom Indischen Ozean",
+      "width": 2048,
+      "height": 1542
+    },
+    "hero": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/585a1920d34fa2c245eaa5241f0702b4b60d93cc-2048x1536.webp",
+      "alt": "Uhuru Stadium neben Benjamin Mkapa Stadium",
+      "caption": "Uhuru Stadium neben Benjamin Mkapa Stadium",
+      "width": 2048,
+      "height": 1536
+    },
+    "simba": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/de5f772d8c5250bce0a75d3b6ea7546b840c327c-2048x1542.webp",
+      "alt": "Fans des Simba SC",
+      "caption": "Fans des Simba SC",
+      "width": 2048,
+      "height": 1542
+    },
+    "azam": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/5b51761743e52fdb0264f43d9b236813849acb7f-2048x1542.webp",
+      "alt": "Fans des Azam FC",
+      "caption": "Fans des Azam FC",
+      "width": 2048,
+      "height": 1542
+    },
+    "yanga": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/5f69b17c22ac8b38554b5d8afc5169c98f817ec8-2048x1542.webp",
+      "alt": "Fans der Young Africans",
+      "caption": "Fans der Young Africans",
+      "width": 2048,
+      "height": 1542
+    },
+    "vendor": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/7e2b6190ad7f87f716b5df48235d92693ee0b18c-1542x2048.webp",
+      "alt": "Verkäufer im Stadion",
+      "caption": "Verkäufer im Stadion",
+      "width": 1542,
+      "height": 2048
+    },
+    "construction": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/91f6e31a1858f17075df663067fe214c963582e9-2048x1542.webp",
+      "alt": "Umbau Benjamin Mkapa Stadium",
+      "caption": "Umbau Benjamin Mkapa Stadium",
+      "width": 2048,
+      "height": 1542
+    },
+    "ferryhall": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/c373e5816e53c8139bbb59f9e807cab83315bd13-2048x1536.webp",
+      "alt": "Wartehalle am Fährterminal",
+      "caption": "Wartehalle am Fährterminal",
+      "width": 2048,
+      "height": 1536
+    },
+    "ferry": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/9e4a619c16427fa164cf9fa7fdeeef23a7adf4da-1536x2048.webp",
+      "alt": "Schnellfähre Falcon of the Sea",
+      "caption": "Schnellfähre Falcon of the Sea",
+      "width": 1536,
+      "height": 2048
+    },
+    "bus": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/0cfbdbd9010805d654d025c6d7d70656d06b0737-1542x2048.webp",
+      "alt": "DART Station DUCE",
+      "caption": "DART Station DUCE",
+      "width": 1542,
+      "height": 2048
+    },
+    "tuk": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/f3c441007427f8ea0a89a222c6057745998b5d74-2048x1536.webp",
+      "alt": "Im Tuk-Tuk durch Dar es Salaam",
+      "caption": "Im Tuk-Tuk durch Dar es Salaam",
+      "width": 2048,
+      "height": 1536
+    },
+    "night": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/b204e15691b59c5b10f553e1344f538aef1f5ba0-2048x1536.webp",
+      "alt": "Dar es Salaam am Wasser am Abend",
+      "caption": "Dar es Salaam am Wasser am Abend",
+      "width": 2048,
+      "height": 1536
+    },
+    "port": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/3e43d0a57ca10efc2083cd542ca1704a310e6706-1542x2048.webp",
+      "alt": "Vor dem Fährterminal von Dar es Salaam",
+      "caption": "Vor dem Fährterminal von Dar es Salaam",
+      "width": 1542,
+      "height": 2048
+    },
+    "truck": {
+      "url": "https://cdn.sanity.io/images/90kx3kio/production/0419a54fa13504c2fd3ecb290505dd98e8b27c7d-1542x2048.webp",
+      "alt": "Yanga Fans auf einem LKW",
+      "caption": "Yanga Fans auf einem LKW",
+      "width": 1542,
+      "height": 2048
+    }
+  },
+  "deck": "Ein Tag in Dar es Salaam reicht für den Länderpunkt. Für die Fußballkultur der Stadt würden wir beim nächsten Mal deutlich länger bleiben.",
+  "intro": [
+    "Wir waren Ende November 2026 für einen Tag auf dem tansanischen Festland. Von Sansibar ging es mit der Fähre nach Dar es Salaam, zum Champions-League-Spiel von Simba gegen Orlando Pirates. Was uns am meisten überrascht hat: wie viel Fußball hier auch außerhalb des Stadions stattfindet und wie gut man sich in der Stadt zurechtfindet.",
+    "Dar es Salaam ist nicht die Hauptstadt (das ist Dodoma), aber für Groundhopper mit Abstand unser erster Anlaufpunkt. Drei große Vereine, internationale Spiele und eine direkte Fährverbindung nach Sansibar. Den Strandurlaub kann man also gleich mitnehmen."
+  ],
+  "highlights": [
+    [
+      "einreise",
+      "Einreise",
+      "Visum & Pflichtversicherung",
+      "Online vor der Reise erledigen.",
+      "entry"
+    ],
+    [
+      "spiele",
+      "Spielplanung",
+      "Ligi Kuu",
+      "Offizielle Ansetzungen, auch unterhalb der Premier League.",
+      "news"
+    ],
+    [
+      "tickets",
+      "Tickets",
+      "M-Pesa",
+      "Am besten eine lokale SIM oder Hilfe beim Bezahlen organisieren.",
+      "tickets"
+    ],
+    [
+      "faehre",
+      "Anreise",
+      "Sansibar + Dar",
+      "Schnellfähre, rund zwei Stunden.",
+      "islands"
+    ],
+    [
+      "mobil",
+      "Verkehr",
+      "Bolt & Dala-Dala",
+      "Auch Tuk-Tuks und Schnellbusse.",
+      "car"
+    ],
+    [
+      "reisezeit",
+      "Reisezeit",
+      "Juni bis September",
+      "An der Küste meist trockener und etwas kühler.",
+      "flight"
+    ]
+  ],
+  "sections": [
+    {
+      "id": "spiele",
+      "label": "Fußball & Spielpläne",
+      "title": "Wo findet ihr die Spiele?",
+      "lead": "Für uns ist Tansania eines der interessantesten Fußballreiseziele Ostafrikas. Gerade die großen Spiele in Dar sind eine Reise wert.",
+      "blocks": [
+        {
+          "title": "Afrika-Cup 2027: die Gelegenheit",
+          "body": [
+            "Vom 19. Juni bis 17. Juli 2027 richten Tansania, Kenia und Uganda gemeinsam den Afrika-Cup aus. Wer zum ersten Mal zum Fußball nach Ostafrika möchte, sollte sich den Zeitraum vormerken. In Tansania sind unter anderem Dar es Salaam, Arusha und Sansibar als Standorte vorgesehen. Die endgültigen Spielorte und Anstoßzeiten bitte vor der Buchung prüfen.",
+            "Auch ohne Turnier: Simba gegen Yanga ist das Spiel, für das wir am ehesten wiederkommen würden. Für uns gehört das Kariakoo-Derby neben das Soweto-Derby ganz oben auf die Liste. Und anders als in manch anderen Ländern ziehen hier auch die internationalen Klubspiele richtig gut."
+          ],
+          "links": [
+            {
+              "label": "CAF · AFCON 2027",
+              "url": "https://www.cafonline.com/afcon/news/kenya-tanzania-and-uganda-to-each-host-an-opening-ceremony-at-the-historic-totalenergies-caf-afcon-pamoja-2027/"
+            },
+            {
+              "label": "Stand der Stadionvorbereitungen",
+              "url": "https://www.ippmedia.co.tz/the-guardian/sports/football/read/tanzanias-afcon-2027-preparations-over-90-percent-complete-says-tenga-2026-12-18-163528"
+            }
+          ]
+        },
+        {
+          "title": "Die wichtigsten Anlaufstellen",
+          "body": [
+            "Ligi Kuu ist die offizielle Seite des Ligaverbands. Dort findet ihr die Premier League, Championship und teilweise die First League über die Vereinsseiten. Achtung: Auf einzelnen Vereinsseiten stehen auch alte Ansetzungen noch unter „Fixtures“. Für die First League gibt es zusätzlich einen Instagram-Kanal.",
+            "Für Spiele darunter sucht nach dem Heimverein oder dem Regionalverband (in Dar es Salaam: DRFA). Ein Gesamtportal mit allen kleinen Ligen haben wir nicht gefunden."
+          ],
+          "kind": "fixtures",
+          "links": [
+            {
+              "label": "Ligi Kuu – Spielpläne",
+              "url": "https://ligikuu.co.tz/"
+            },
+            {
+              "label": "First League Tanzania · Instagram",
+              "url": "https://www.instagram.com/firstleaguetz/"
+            },
+            {
+              "label": "DRFA · Hintergrund",
+              "url": "https://www.therespondents.co.tz/2026/01/drfa-aims-to-boost-dar-es-salaam.html"
+            }
+          ]
+        },
+        {
+          "title": "Wann wird gespielt?",
+          "body": [
+            "Die NBC Premier League läuft gewöhnlich etwa von August/September bis Mai/Juni. Internationale Spiele, Pokal und Nationalmannschaft können davon abweichen. Gerade vor einem größeren Spiel lohnt der Blick auf die Social-Media-Kanäle der Vereine. Auch noch einmal am Spieltag prüfen, wo gespielt wird."
+          ],
+          "kind": "season"
+        },
+        {
+          "title": "Mit Swahili findet ihr deutlich mehr",
+          "body": [
+            "Ratiba = Spielplan, mechi leo = Spiele heute, kesho = morgen, uwanja = Stadion/Sportplatz, ligi daraja la kwanza = First Division, mabadiliko ya ratiba = Spielplanänderung.",
+            "Suchbeispiele: ratiba ligi mkoa Dar es Salaam · ratiba first league Tanzania · mechi leo Dar es Salaam.",
+            "Noch etwas zur Uhrzeit: In der traditionellen Swahili-Zeitrechnung bedeutet saa 10 jioni 16 Uhr. Bei unklaren Grafiken lieber nachfragen, ob die Uhrzeit westlich oder nach Swahili-Zeit angegeben ist."
+          ],
+          "collapsed": true,
+          "quote": "Hello! I would love to watch your next match. Is the game against [team] still taking place on [date]? Could you please confirm the kick-off time and send me the location of the ground? Thank you!"
+        }
+      ]
+    },
+    {
+      "id": "vereine",
+      "label": "Vereine & Stadien",
+      "title": "Drei Vereine, eine Stadt.",
+      "lead": "Wer in Dar es Salaam zum Fußball geht, kommt an Simba und Young Africans eigentlich nicht vorbei. Azam ist die dritte große Adresse.",
+      "blocks": [
+        {
+          "kind": "clubs",
+          "title": "Die großen Drei",
+          "body": [],
+          "clubs": [
+            {
+              "photo": "simba",
+              "name": "SIMBA SC",
+              "subtitle": "Rot-Weiß",
+              "text": "Eine riesige Anhängerschaft, auch bei internationalen Spielen. Wir haben Simba gegen Orlando Pirates im Uhuru Stadium gesehen.",
+              "url": "https://simbasc.co.tz/"
+            },
+            {
+              "photo": "yanga",
+              "name": "YOUNG AFRICANS (YANGA)",
+              "subtitle": "Grün-Gelb",
+              "text": "Der große Stadtrivale. Das Kariakoo-Derby gegen Simba ist aus unserer Sicht der wichtigste Termin im Kalender."
+            },
+            {
+              "photo": "azam",
+              "name": "AZAM FC",
+              "subtitle": "Blau-Weiß",
+              "text": "Der jüngere Herausforderer aus dem Umfeld der Bakhresa-Gruppe. Azam begegnet euch auch abseits des Fußballs: Fähren, Getränke, Lebensmittel und Fernsehen."
+            }
+          ]
+        },
+        {
+          "title": "Benjamin Mkapa und Uhuru liegen direkt nebeneinander",
+          "body": [
+            "Das Benjamin Mkapa National Stadium fasst rund 60.000 Zuschauer und wird für den Afrika-Cup umgebaut. Bei unserem Besuch im November 2026 wurde dort noch gearbeitet, während Simba im kleineren Uhuru Stadium direkt daneben spielte. Größere Spiele sind dort eine ganz andere Nummer, was Tickets und Einlass angeht. Für Azam ist außerdem der Azam Complex in Chamazi interessant.",
+            "Die Tribünen füllten sich bei unserem Spiel sehr spät. Das würden wir nicht zum Anlass nehmen, selbst erst zum Anpfiff zu kommen. Lieber früh hin: Das Geschehen rund um die Stadien gehört ohnehin dazu."
+          ],
+          "photos": [
+            "construction",
+            "vendor"
+          ]
+        },
+        {
+          "kind": "story",
+          "title": "Nebenplatzfalle in der Champions League",
+          "body": [
+            "Simba SC – Orlando Pirates: 2:2 im Uhuru Stadium. Warum wir eigentlich mit einem anderen Stadion gerechnet hatten und wie es auf den Rängen zuging."
+          ],
+          "href": "/geschichten/champions-league-nebenplatz-simba-orlando-pirates",
+          "image": "hero"
+        },
+        {
+          "title": "Nicht nur die Premier League",
+          "body": [
+            "Wer einen zweiten Ground mitnehmen möchte, sollte neben der Championship und First League auch nach Regionalspielen suchen. Auch CAF Champions League, Confederation Cup und Länderspiele sind für einen Besuch interessant. Die Spielstätte kann sich ändern – also nicht allein auf einen automatischen Spielplan verlassen."
+          ],
+          "photo": "truck"
+        }
+      ]
+    },
+    {
+      "id": "tickets",
+      "label": "Tickets & M-Pesa",
+      "title": "Die Karte ist billig. Das Bezahlen ist das Problem.",
+      "lead": "Bei unserem Spiel lagen die normalen Eintrittspreise umgerechnet bei wenigen Euro. Der eigentliche Aufwand ist, an den QR-Code zu kommen.",
+      "blocks": [
+        {
+          "title": "Wo gibt es Tickets?",
+          "body": [
+            "Jeder Veranstalter kocht ein bisschen sein eigenes Süppchen. Der Verband hat ein Ticketportal, Simba und Yanga verkaufen auch über ihre eigenen Kanäle. Seit November 2026 arbeitet der Ligaverband für die NBC Premier League mit Lipa Tickets. Schaut deshalb zuerst auf die aktuelle Spielankündigung und nicht auf irgendeinen alten Ticketlink.",
+            "Bei uns waren die Karten einfache QR-Codes ohne Personalisierung. Bezahlt wird häufig über ein lokales Mobile-Money-System wie M-Pesa. Wenn ihr das nicht habt, fragt im Hotel oder bei einem offiziellen Mobile-Money-Shop nach Hilfe. Lasst euch den QR-Code vor der Abfahrt schicken und speichert ihn offline. Den Preis vorher klären."
+          ],
+          "kind": "fixtures",
+          "links": [
+            {
+              "label": "TFF Tickets",
+              "url": "https://tff-tickets.com/"
+            },
+            {
+              "label": "Ligi Kuu Tickets",
+              "url": "https://tickets.ligikuu.tz/"
+            },
+            {
+              "label": "Verband zur neuen Ticketplattform",
+              "url": "https://ligikuu.co.tz/tplb-lipa-tickets-kusimamia-mfumo-wa-tiketi-za-ligi-kuu-ya-nbc/"
+            },
+            {
+              "label": "Simba SC · Spiele und Tickets",
+              "url": "https://simbasc.co.tz/matches?season=2026%2F27"
+            },
+            {
+              "label": "Yanga · Lipa Yanga",
+              "url": "https://yanga.lipatickets.tz/"
+            }
+          ]
+        },
+        {
+          "title": "M-Pesa: So funktioniert es",
+          "body": [
+            "M-Pesa ist ein an eure lokale Mobilfunknummer gekoppeltes Guthabenkonto von Vodacom. Damit könnt ihr nicht nur Geld verschicken, sondern auch Rechnungen und Tickets bezahlen. Airtel hat mit Airtel Money ein eigenes System; schaut beim jeweiligen Ticketanbieter, was akzeptiert wird.",
+            "Kauft eine lokale SIM beim offiziellen Anbieter, dafür den Reisepass mitnehmen. Lasst euch SIM und Mobile Money gleich im Shop einrichten und erklären. Es kann etwas dauern. Unter den Sonnenschirmen der Telefonshops an den Straßen findet ihr registrierte Agenten, bei denen man gegen Bargeld Guthaben aufladen kann. Kontrolliert Empfänger, Betrag und Bestätigung; die eigene PIN bleibt bei euch.",
+            "Wer nur eine Daten-eSIM für Touristen hat, bekommt damit in der Regel kein tansanisches Mobile-Money-Konto. Ohne lokales Konto kann ein Hotelmitarbeiter oder ein offizieller Agent die Zahlung für euch erledigen, gegen Bargeld."
+          ],
+          "links": [
+            {
+              "label": "Vodacom · SIM-Registrierung",
+              "url": "https://www.vodacom.co.tz/sim-registration"
+            }
+          ]
+        },
+        {
+          "title": "Wenn ihr es bequemer wollt",
+          "body": [
+            "Simba hatte bei unserem Besuch auch ein Angebot in Kooperation mit dem Dar es Salaam Serena Hotel. Solche Pakete können interessant sein, wenn der Kartenkauf oder die Anfahrt kompliziert ist. Ob es das für euer Spiel gibt, müsst ihr direkt beim Verein oder Hotel erfragen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "einreise",
+      "label": "Einreise & Gesundheit",
+      "title": "Vor dem Abflug erledigen.",
+      "lead": "Visum, Pflichtversicherung und Gesundheitsformular: Wer das vorab erledigt, spart sich nach der Landung einiges an Wartezeit.",
+      "blocks": [
+        {
+          "kind": "steps",
+          "title": "Einreise mit deutschem Reisepass",
+          "body": [],
+          "rows": [
+            [
+              "Visum",
+              "50 US-Dollar",
+              "Touristenvisum für Tansania einschließlich Sansibar. Online im Voraus beantragen; Visa on Arrival ist grundsätzlich möglich, bei der Einreise genügend Zeit einplanen.",
+              {
+                "label": "Offizielles E-Visum",
+                "url": "https://visa.immigration.go.tz/"
+              }
+            ],
+            [
+              "Pflichtversicherung",
+              "44 US-Dollar",
+              "Seit Oktober 2026 auch für Einreisen aufs Festland. Bei einer Kombination mit Sansibar einmal abschließen, über das Portal des ersten Einreiseorts. Sie ersetzt keine umfassende private Auslandskrankenversicherung.",
+              {
+                "label": "Festland · NIC",
+                "url": "https://inbound.nicinsurance.co.tz/"
+              },
+              {
+                "label": "Sansibar · ZIC",
+                "url": "https://inbound.visitzanzibar.go.tz/"
+              }
+            ],
+            [
+              "Gesundheitsformular",
+              "Vor Einreise",
+              "Health Surveillance Form ausfüllen und Bestätigung speichern. Den für euren Ankunftsort passenden Link nutzen.",
+              {
+                "label": "Festland · Formular",
+                "url": "https://afyamsafiri.moh.go.tz/"
+              },
+              {
+                "label": "Sansibar · Formular",
+                "url": "https://healthtravelznz.mohz.go.tz/traveller/"
+              }
+            ],
+            [
+              "Reisepass",
+              "Mindestens 6 Monate Gültigkeit",
+              "Auch bei der Fähre zwischen Sansibar und dem Festland das Original mitnehmen. Kein zweites Visum nötig."
+            ]
+          ]
+        },
+        {
+          "title": "Gelbfieber und Malaria",
+          "body": [
+            "Die Gelbfieberimpfung kann bei Einreise aus Risikogebieten erforderlich sein, auch abhängig von eurem Transit. Prüft eure konkrete Flugroute. In Dar es Salaam und auf Sansibar besteht ganzjährig Malariarisiko. Mückenschutz und eine individuelle reisemedizinische Beratung zur Prophylaxe vor der Reise sind wichtig. Bei Fieber während oder nach der Reise unverzüglich ärztlich abklären lassen.",
+            "Zu Einreise und Gesundheit unbedingt den aktuellen Stand prüfen, insbesondere bei neuen Versicherungs- und Formularregelungen."
+          ],
+          "links": [
+            {
+              "label": "Auswärtiges Amt – Tansania",
+              "url": "https://www.auswaertiges-amt.de/de/reiseundsicherheit/tansaniasicherheit-208662"
+            },
+            {
+              "label": "Tansanische Botschaft · Gesundheitsformular",
+              "url": "https://www.be.tzembassy.go.tz/resources/view/important-travel-health-notice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faehre",
+      "label": "Flüge & Fähre",
+      "title": "Sansibar als Ausgangspunkt.",
+      "lead": "Wer ohnehin Urlaub auf Sansibar macht, kann Dar es Salaam recht gut mitnehmen. Andersherum geht es natürlich auch.",
+      "blocks": [
+        {
+          "title": "Flüge",
+          "body": [
+            "Wir würden bei der Suche beide Flughäfen vergleichen: Dar es Salaam (DAR) und Sansibar (ZNZ). Sansibar wird unter anderem über Addis Abeba, Doha und andere internationale Drehkreuze erreicht und hat zusätzlich viele Urlaubsverbindungen. Gerade außerhalb der Hauptsaison können Flug- und Pauschalangebote deutlich günstiger sein. Dar ist ein wichtiger Verkehrsknoten, aber bei unseren Suchen oft teurer."
+          ]
+        },
+        {
+          "title": "Die Fähre zwischen den beiden Städten",
+          "body": [
+            "Es gibt mehrere tägliche Schnellfähren zwischen Stone Town und Dar es Salaam, die Überfahrt dauert etwa anderthalb bis zwei Stunden. Wir haben rund 30 US-Dollar pro Strecke bezahlt. Bei Azam Marine liegen die veröffentlichten Preise für ausländische Erwachsene aktuell bei 35 USD Economy, 40 USD Business, 60 USD VIP und 100 USD Royal – jeweils pro Strecke.",
+            "Bucht möglichst online über den Anbieter. Vor Ort herrscht viel Betrieb, man wird von Vermittlern angesprochen und rund um die Terminals wurde bei unserem Besuch auch viel gebettelt. Vermittler können eine zusätzliche Gebühr verlangen. Die VIP-Wartebereiche können sich für den Komfort lohnen. Reisepass einpacken, Zeit für Kontrollen mitbringen und keine knappen Anschlüsse planen.",
+            "Für ein Abendspiel in Dar besser eine Übernachtung einplanen statt auf eine späte Rückfähre zu hoffen."
+          ],
+          "photos": [
+            "ferryhall",
+            "ferry"
+          ],
+          "links": [
+            {
+              "label": "Azam Marine · Fähren buchen",
+              "url": "https://azammarine.com/"
+            },
+            {
+              "label": "Azam Marine · Tarife",
+              "url": "https://azammarine.com/rates/"
+            }
+          ]
+        },
+        {
+          "kind": "related",
+          "title": "Sansibar – eigener Länderpunkt?",
+          "body": [
+            "Politisch gehört Sansibar zu Tansania. Fußballerisch hat der Archipel aber ein eigenes Ligasystem, einen eigenen Verband und eine eigene Auswahl. Wir führen ihn deshalb separat – mit der Einschränkung, dass Sansibar kein FIFA-Mitglied ist."
+          ],
+          "href": "/laender/sansibar",
+          "image": "port"
+        }
+      ]
+    },
+    {
+      "id": "mobil",
+      "label": "Vor Ort unterwegs",
+      "title": "Bolt, Tuk-Tuk und ein überraschend guter Nahverkehr.",
+      "lead": "In Dar hat uns die Infrastruktur im Vergleich zu Sansibar positiv überrascht. Und trotz nur eines Tages kamen wir ziemlich unkompliziert voran.",
+      "blocks": [
+        {
+          "title": "Bolt und Tuk-Tuk",
+          "body": [
+            "Bolt hat bei uns in Dar sehr gut funktioniert, auch mit Tuk-Tuks. Zum Stadion haben wir vom Hotel ungefähr drei Euro bezahlt. Je nach Angebot in der App könnt ihr bar oder mit Karte bezahlen. Tuk-Tuks lassen sich auch direkt auf der Straße anhalten; dann macht den Preis vorher aus. Bei großen Spielen Verkehr und mögliche Straßensperren einplanen."
+          ],
+          "photo": "tuk"
+        },
+        {
+          "title": "Dala-Dala und DART",
+          "body": [
+            "Wir haben sowohl Dala-Dalas (Minibusse) als auch den elektrischen Bus genutzt. Die Fahrpreise waren fair und wir fanden das System recht unkompliziert. Dar hat mit DART auch ein Schnellbussystem auf eigenen Trassen. Für längere Strecken lohnt ein Blick darauf, wo eure Haltestelle liegt und welche Linie fährt."
+          ],
+          "photos": [
+            "bus",
+            "port"
+          ]
+        },
+        {
+          "title": "Weiter ins Land",
+          "body": [
+            "Wer mehr als Dar sehen möchte: Für Arusha und den Kilimanjaro lohnt sich der Vergleich mit Inlandsflügen; die Verbindungen können preislich durchaus interessant sein. Gerade bei kurzen Reisen sind die Entfernungen auf dem Festland nicht zu unterschätzen. Für Safaris im Norden ist Arusha ein guter Ausgangspunkt."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alltag",
+      "label": "Geld, SIM & Hotel",
+      "title": "Was ihr sonst wissen solltet.",
+      "lead": "Unser Eindruck: Mit einer lokalen SIM, etwas Bargeld und Bolt ist ein kurzer Aufenthalt in Dar gut machbar.",
+      "blocks": [
+        {
+          "title": "SIM-Karte und Internet",
+          "body": [
+            "Am besten direkt bei einem offiziellen Anbieter kaufen, idealerweise gleich mit Mobile-Money-Zugang. Bringt den Reisepass und etwas Geduld mit. Als Preisorientierung: Bei Airtel gab es bei unserer Reise folgende 30-Tage-Pakete (Tarife können sich ändern)."
+          ],
+          "rows": [
+            [
+              "10.000 TZS",
+              "4.920 MB"
+            ],
+            [
+              "20.000 TZS",
+              "9.850 MB"
+            ],
+            [
+              "30.000 TZS",
+              "14.780 MB"
+            ]
+          ]
+        },
+        {
+          "title": "Bargeld und Wechselkurs",
+          "body": [
+            "Wir hatten Bargeld dabei und haben vor Ort gewechselt. Vergleicht die Kurse verschiedener Wechselstuben und hebt bei Bedarf an vertrauenswürdigen Automaten ab. Die Währung ist der Tansania-Schilling (TZS). Für Fähre und Einreise vorher auf die geforderten Zahlungsarten achten."
+          ]
+        },
+        {
+          "title": "Wohnen und Sicherheit",
+          "body": [
+            "Unser Hotel war das Crowne Plaza Dar es Salaam by IHG. Für einen Kurzbesuch war die Lage praktisch. Wir fühlten uns in der Stadt insgesamt wohl, auch wenn es vor allem um den Hafen deutlich hektischer wurde. In Menschenmengen auf Handy und Wertsachen achten, die aktuellen Reisehinweise prüfen und nachts lieber mit einem gebuchten Fahrzeug fahren.",
+            "Mit Englisch kamen wir überraschend gut zurecht. Auf dem Festland leben Christen und Muslime, besonders die Küste ist religiös gemischt und muslimisch geprägt. Auf Sansibar ist die Bevölkerung überwiegend muslimisch. Abseits der Strandresorts entsprechend auf angemessene Kleidung achten."
+          ],
+          "photo": "night"
+        }
+      ]
+    },
+    {
+      "id": "reisezeit",
+      "label": "Reisezeit & Urlaub",
+      "title": "Wann lohnt sich die Reise?",
+      "lead": "Fußball lässt sich gut mit ein paar Tagen am Indischen Ozean verbinden. An der Küste gibt es allerdings deutliche Unterschiede zwischen den Jahreszeiten.",
+      "blocks": [
+        {
+          "kind": "weather",
+          "title": "Klima in Dar es Salaam und auf Sansibar",
+          "body": [
+            "Die Übersicht gilt für die Küste, nicht für das Hochland oder den Kilimanjaro. Regenzeiten können sich von Jahr zu Jahr verschieben."
+          ],
+          "rows": [
+            [
+              "Jan–Feb",
+              "Heiß, feucht; häufig kurze trockenere Phase"
+            ],
+            [
+              "Mär–Mai",
+              "Lange Regenzeit, besonders April und Mai"
+            ],
+            [
+              "Jun–Sep",
+              "Meist trockener, etwas kühler · unsere Empfehlung"
+            ],
+            [
+              "Okt–Dez",
+              "Wärmer, kurze Regenzeit"
+            ]
+          ]
+        },
+        {
+          "title": "Und wenn kein Fußball stattfindet?",
+          "body": [
+            "Tansania gehört für Safaris mit Serengeti, Ngorongoro und vielen weiteren Nationalparks zu den interessantesten Zielen überhaupt. Das ist allerdings in der Regel kein besonders günstiger Ausflug. Wer zum ersten Mal eine relativ unkomplizierte, niedrigschwellige Safari mit Fußball verbinden möchte, für den kann Südafrika die einfachere Wahl sein.",
+            "Für einen kürzeren Urlaub würden wir Sansibar mit Dar es Salaam kombinieren. Wer zusätzlich auf der Insel hoppen will, sollte die Unterkunft danach auswählen: Die Wege von den Strandorten nach Stone Town können recht lang und mit dem Taxi teuer werden. Dazu mehr im eigenen Sansibar-Guide."
+          ],
+          "photo": "sky",
+          "links": [
+            {
+              "label": "Tanzania Meteorological Authority · Klima",
+              "url": "https://meteo.go.tz/uploads/documents/sw-1758111343-Tanzania%20Climate%20Statement%202024.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Ligi Kuu · Spielpläne",
+      "url": "https://ligikuu.co.tz/"
+    },
+    {
+      "label": "TFF · Ticketportal",
+      "url": "https://tff-tickets.com/"
+    },
+    {
+      "label": "CAF · Afrika-Cup",
+      "url": "https://www.cafonline.com/afcon/"
+    },
+    {
+      "label": "Zanzibar Football Federation",
+      "url": "https://zanzibar-fa.com/about-zfa/"
+    },
+    {
+      "label": "Azam Marine · Fährpreise",
+      "url": "https://azammarine.com/rates/"
+    },
+    {
+      "label": "Auswärtiges Amt · Reisehinweise",
+      "url": "https://www.auswaertiges-amt.de/de/reiseundsicherheit/tansaniasicherheit-208662"
+    },
+    {
+      "label": "Tansania · Visum",
+      "url": "https://visa.immigration.go.tz/"
+    },
+    {
+      "label": "Vodacom · SIM-Registrierung",
+      "url": "https://www.vodacom.co.tz/sim-registration"
+    }
+  ]
+}

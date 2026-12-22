@@ -26,7 +26,7 @@ export default async function sitemap() {
     priority: 0.8,
   }));
 
-  const countryPages = countries.map(country=>({url:`${siteUrl}/laender/${country.slug}`,changeFrequency:'monthly',priority:0.8}));
+  const countryPages = countries.filter(country=>!country.placeholder).map(country=>({url:`${siteUrl}/laender/${country.slug}`,changeFrequency:'monthly',priority:0.8}));
   if(!countries.some(country=>country.slug==='hongkong'))countryPages.push({url:`${siteUrl}/laender/hongkong`,changeFrequency:'monthly',priority:0.8});
   return [...staticPages, ...countryPages, ...articlePages];
 }

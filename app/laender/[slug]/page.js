@@ -9,6 +9,7 @@ import {imageUrl} from '../../../lib/imageUrl'
 import MacauEditorialPage from '../../../components/MacauEditorialPage'
 import CuracaoEditorialPage from '../../../components/CuracaoEditorialPage'
 import BonaireEditorialPage from '../../../components/BonaireEditorialPage'
+import TanzaniaEditorialPage, {ZanzibarPreview} from '../../../components/TanzaniaEditorialPage'
 import EthiopiaEditorialPage from '../../../components/EthiopiaEditorialPage'
 import {getEthiopiaEditorialSettings} from '../../../lib/ethiopiaEditorialSettings'
 import HongkongEditorialPage from '../../../components/HongkongEditorialPage'
@@ -22,6 +23,7 @@ import '../../country-community.css'
 import '../../laenderkompass.css'
 import '../../ethiopia-editorial.css'
 import '../../curacao.css'
+import '../../tanzania-editorial.css'
 
 // Public content has no request-specific data. Render new slugs on first visit,
 // then reuse the rendered page until its hourly ISR refresh.
@@ -53,6 +55,7 @@ export async function generateMetadata({params}) {
   }
   const country=await getCountryGuide(slug)
   if(!country) return {title:'Land nicht gefunden'}
+  if(country.placeholder)return {...countryMetadata(slug,country.title,country.teaser,country.hero,country.heroAlt),robots:{index:false,follow:true}}
   const settings=slug==='macau'?await getMacauEditorialSettings():null
   const photo=settings?.images?.find(x=>x.slot==='hero'&&x.url)
   return countryMetadata(slug,country.title,country.teaser||'Groundhopping-Guide für '+country.title,photo?.url||country.hero||country.tile,photo?.alt||country.heroAlt)
@@ -71,6 +74,8 @@ export default async function CountryPage({params}) {
   }
   const country=await getCountryGuide(slug)
   if(!country) notFound()
+  if(slug==='tansania' && country._id==='static-tansania-guide')return <TanzaniaEditorialPage communityEnabled={communityEnabled}/>
+  if(slug==='sansibar' && country._id==='static-sansibar-guide')return <ZanzibarPreview/>
   if(slug==='curacao' && country._id==='static-curacao-guide')return <CuracaoEditorialPage communityEnabled={communityEnabled}/>
   if(slug==='bonaire' && country._id==='static-bonaire-guide')return <BonaireEditorialPage communityEnabled={communityEnabled}/>
   if(slug === 'macau') {

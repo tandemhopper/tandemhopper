@@ -74,6 +74,11 @@ export default function Simulator({children}){
   }
   function update(partial){setDraft(d=>({...d,...partial}));setChanged(true);setLink('');setNotice('')}
   return <section id="simulator" className="kc-shell">
+    <details className="kc-guide" open>
+      <summary>So funktioniert der Kompass</summary>
+      <p>Wähle ein Wappen für die Staffel und Auswärtsfahrten deines Vereins. Unter „Teams wählen“ kannst du das Teilnehmerfeld ändern, unter „Regeln testen“ die Einteilung anpassen. Teile dein Szenario per Link oder lade die Staffeln als Bild herunter.</p>
+      <p>Ab Februar 2027 prüfen wir die Tabellen jeden Montag – es lohnt sich, regelmäßig vorbeizuschauen.</p>
+    </details>
     <div className="kc-top">
       <nav className="kc-nav" aria-label="Regionalliga-Kompass">
         {sections.map((title,i)=><button key={title} aria-current={tab===i?'page':undefined} onClick={()=>navigate(i)}>{title}{changed&&tab===i?' •':''}</button>)}
@@ -105,3 +110,4 @@ export default function Simulator({children}){
     </div>
   </section>
 }
+

@@ -117,3 +117,19 @@ test('All 14 Oberligen, every combination of preferences',()=>{
     assert.deepEqual(groups.flat().sort(numeric),next.slice().sort(numeric))
   }
 })
+
+
+test('Staffel boundaries separate different groups and adapt to the selected stadiums',async()=>{
+  const {staffelBoundaries}=await import('./boundaries.mjs')
+  const locations=[{lat:51,lon:7},{lat:51,lon:9},{lat:53,lon:9}]
+  assert.equal(staffelBoundaries([[0,1,2]],locations).length,0)
+  const simple=staffelBoundaries([[0],[1]],locations)
+  assert.equal(simple.length,1)
+  assert.ok(simple[0].every(p=>Math.abs(p[1]-8)<1e-8))
+  assert.ok(staffelBoundaries([[0],[1,2]],locations).length>=1)
+  const actual=staffelBoundaries(result,teams)
+  assert.ok(actual.length>4)
+  assert.ok(actual.flat(2).every(Number.isFinite))
+  const changed=exchange(result,result[0][0],result[1][0])
+  assert.notDeepEqual(staffelBoundaries(changed,teams),actual)
+})

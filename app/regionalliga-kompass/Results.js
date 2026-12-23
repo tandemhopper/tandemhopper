@@ -1,8 +1,9 @@
 import {useState} from 'react'
 import {colors,counts,derbyPairs,directions,distance,inspect,quotas,regions,trips} from './model.mjs'
-import {clubs,grounds,leagues,europlan} from './field'
+import {clubs,grounds,leagues,europlan,tableSeason} from './field'
 import {Crest,GroundSelect,ClubSelect,External,kmText,sorted} from './Common'
 import LeagueMap from './LeagueMap'
+import {downloadScenarioImage} from './share-image'
 
 const total=rows=>rows.reduce((n,r)=>n+r.total,0)
 const plan=(a,b)=>'https://www.google.com/maps/dir/?api=1&origin='+a.lat+','+a.lon+'&destination='+b.lat+','+b.lon
@@ -27,7 +28,7 @@ function FanTrips({teams,group,fan,km,road}){
     <div className="kc-extremes">
       {[rows[0],rows.at(-1)].map((t,i)=><div key={t.id}><small>{i?'Weiteste Fahrt':'Kürzeste Fahrt'}</small><b>{teams[t.id].name}</b><span>{kmText(t.total)} hin und zurück</span></div>)}
     </div>
-    <p className="kc-small">Vergleich mit {leagues[home.league].name} 2026/27 · Die einfache Luftlinie pro Fahrt {difference===0?'bleibt gerundet gleich':(difference>0?'steigt':'sinkt')+' um '+kmText(Math.abs(difference))} ({kmText(old)} auf {kmText(next)}).</p>
+    <p className="kc-small">Vergleich mit {leagues[home.league].name} {tableSeason} · Die einfache Luftlinie pro Fahrt {difference===0?'bleibt gerundet gleich':(difference>0?'steigt':'sinkt')+' um '+kmText(Math.abs(difference))} ({kmText(old)} auf {kmText(next)}).</p>
     <div className="kc-flex"><h3>19 Auswärtsspiele</h3>
       <select aria-label="Fahrten sortieren" value={sort} onChange={e=>setSort(e.target.value)}>
         <option value="short">Kürzeste zuerst</option><option value="long">Weiteste zuerst</option><option value="name">Verein A–Z</option>
@@ -74,7 +75,7 @@ function Check({result,report}){
 }
 
 export default function Results({teams,result,fanView,openTrips,openMap,select,swap,ground,busy,undo,hasUndo,recalculate,openRules}){
-  const [filter,setFilter]=useState(-1), [target,setTarget]=useState(null)
+  const [filter,setFilter]=useState(-1), [target,setTarget]=useState(null), [exportStatus,setExportStatus]=useState('')
   const {groups,km,fan,road,manual}=result
   const report=inspect(groups,teams,[...derbyPairs,...result.extra])
   const index=report.membership[fan], current=groups[index], home=teams[fan]
@@ -96,6 +97,13 @@ export default function Results({teams,result,fanView,openTrips,openMap,select,s
         else {if(index!==k) choose(g[0]);setFilter(k)}
       }}><b>{directions[k]}</b><small>20 Teams · {report.seconds[k]} Zweite</small></button>)}
     </div>}
+    <div className="kc-export">
+      <button className="kc-secondary" disabled={busy} onClick={()=>{
+        try {downloadScenarioImage(teams,result);setExportStatus('PNG erstellt.')}
+        catch {setExportStatus('Bild konnte nicht erstellt werden. Bitte versuche es erneut.')}
+      }}>Staffeln als PNG ↓</button>
+      {exportStatus&&<span role="status">{exportStatus}</span>}
+    </div>
     <div className={'kc-result'+(fanView?' kc-away':'')}>
       <div className="kc-map-col">
         <LeagueMap teams={teams} groups={groups} filter={fanView?index:filter} fan={fan} lines={fanView} onChoose={choose}/>
@@ -150,3 +158,4 @@ export default function Results({teams,result,fanView,openTrips,openMap,select,s
     <p className="kc-foot">Stadien und Wappen · <External href="https://www.europlan-online.de/">Europlan</External> &nbsp; {road&&<>Straßen · <External href="https://project-osrm.org/">OSRM</External> &nbsp;</>} Geodaten · <External href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende (ODbL)</External></p>
   </>
 }
+

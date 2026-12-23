@@ -5,16 +5,23 @@ import roads from './data/roads.json'
 import {isStarter, numeric, matrix, optimise, eligible, derbyPairs, groundKey} from './model.mjs'
 
 export {clubs,grounds,leagues}
+const dates=leagues.map(l=>l.checked).filter(s=>/^\d{2}\.\d{2}\.\d{4}$/.test(s)).sort((a,b)=>a.split('.').reverse().join('').localeCompare(b.split('.').reverse().join('')))
+const season=leagues[0].table.match(/saison(\d{2})(\d{2})/)
+export const tableSeason=season?'20'+season[1]+'/'+season[2]:'der laufenden Saison'
+export const tableDate=dates.length===leagues.length?(dates[0]===dates.at(-1)?dates[0]:dates[0]+' – '+dates.at(-1)):'siehe Quellen'
 export const europlan='https://www.europlan-online.de/'
 export const logo=t=>europlan+'files/'+t.crest
 export const startIds=clubs.filter(isStarter).map(t=>t.id).sort(numeric)
 export const field=choices=>clubs.map((t,i)=>({...t,...grounds[i][choices[i]||0]}))
 export const startKey=groundKey(roads.ids,{})
 export const catalogue=field({})
-const base=matrix(startIds,catalogue,roads.distances)
+let base
+try {base=matrix(roads.ids,catalogue,roads.distances)} catch {base=null}
+const initialRoad=!!base && groundKey(startIds,{})===startKey
+const initialKm=initialRoad?base:matrix(startIds,catalogue)
 export function initial() {
-  const groups=optimise(startIds,catalogue,base,derbyPairs)
-  return {groups,km:base,road:true,manual:false,up:[],choices:{},extra:[],flags:7,fan:19}
+  const groups=optimise(startIds,catalogue,initialKm,derbyPairs)
+  return {groups,km:initialKm,road:initialRoad,manual:false,up:[],choices:{},extra:[],flags:7,fan:startIds.includes(19)?19:groups[0][0]}
 }
 
 const cache=new Map()
@@ -26,7 +33,7 @@ export async function calculate(draft, saved, signal) {
   const key=groundKey(ids,choices)
   let km, road=false
   if(draft.road){
-    if(key===startKey) km=base
+    if(key===startKey && base) km=base
     else try{
       if(!cache.has(key)){
         const res=await fetch('/regionalliga-kompass/strecken?orte='+key,{signal})
@@ -60,3 +67,4 @@ export function legacy(hash) {
   if(!eligible(groups.flat(),clubs)) throw Error('Teilnehmer')
   return {groups,fan:byName(data.fan)??groups[0][0],choices:{},flags:7,extra:[],road:false,manual:true}
 }
+

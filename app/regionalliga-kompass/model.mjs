@@ -2,7 +2,7 @@
 export const quotas = [4,16,14,17,14,15]
 export const regions = ['3. Liga','West','Nordost','Südwest','Bayern','Nord']
 export const directions = ['Nord','West','Ost','Süd']
-export const colors = ['#086c73','#ae2b21','#6440a3','#a15b03']
+export const colors = ['#0057cc','#bd3a09','#8126b2','#007a3d']
 export const derbyPairs = [
   [1,2],[0,18],[21,32],[31,35],[38,46],[44,50],[39,48],[42,48],
   [39,42],[62,64],[75,80],[81,83],[77,92],[97,101],[94,102],[9,56]
@@ -207,3 +207,4 @@ export function decode(raw,teams,grounds) {
   if(new Set(up).size!==up.length || up.some(i=>ids.includes(i) || !(teams[i]?.league>=1 && teams[i].league<=5))) throw Error('Aufstieg')
   return {groups,up,fan,choices,flags:+options,extra,road:r==='1',manual:m==='1'}
 }
+

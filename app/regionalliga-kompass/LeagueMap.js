@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {colors, directions} from './model.mjs'
 import {logo} from './field'
+import {staffelBoundaries} from './boundaries.mjs'
 
 let library
 function leaflet(){
@@ -68,6 +69,7 @@ function spread(points,original,size,L) {
 
 export default function LeagueMap({teams,groups,filter,fan,lines,onChoose}){
   const element=useRef(null), api=useRef(null), choose=useRef(onChoose)
+  const [boundaries,setBoundaries]=useState(true)
   const [ready,setReady]=useState(false),[error,setError]=useState(false),[attempt,setAttempt]=useState(0)
   useEffect(()=>{choose.current=onChoose},[onChoose])
   useEffect(()=>{
@@ -90,14 +92,20 @@ export default function LeagueMap({teams,groups,filter,fan,lines,onChoose}){
     const show=groups.flatMap((g,k)=>filter===-1 || filter===k ? g.map(i=>({team:teams[i],k})) : [])
     const coords=show.map(({team})=>point(team))
     const layer=L.layerGroup().addTo(map)
+    const borders=boundaries&&filter===-1&&!lines?staffelBoundaries(groups,teams):[]
     const draw=()=>{
       if(api.current?.map!==map) return
       layer.clearLayers()
+      if(borders.length){
+        // A pale halo makes the dashed divider visible on both roads and water.
+        L.polyline(borders,{color:'#fff',opacity:.8,weight:4,interactive:false}).addTo(layer)
+        L.polyline(borders,{color:'#39464d',opacity:.7,weight:1.75,dashArray:'6 5',interactive:false}).addTo(layer)
+      }
       const small=map.getSize().x<500
-      const size=map.getZoom()>=8 || filter!==-1 ? 32 : small?22:26
+      const size=map.getZoom()>=8 || filter!==-1 ? 32 : small?24:28
       const original=coords.map(c=>map.latLngToLayerPoint(c))
       const points=original.slice()
-      spread(points,original,size+1,L)
+      spread(points,original,size+2,L)
       show.forEach(({team,k},i)=>{
         const pos=map.layerPointToLatLng(points[i])
         if(lines && team.id!==fan && team.path!==teams[fan].path){
@@ -143,12 +151,19 @@ export default function LeagueMap({teams,groups,filter,fan,lines,onChoose}){
     })
     observer.observe(element.current)
     return ()=>{observer.disconnect();map.off('zoomend',draw);map.removeLayer(layer)}
-  },[teams,groups,filter,fan,lines,ready])
-  return <div className="kc-map-wrap">
+  },[teams,groups,filter,fan,lines,ready,boundaries])
+  return <>
+  <div className="kc-map-wrap">
     <div ref={element} className="kc-map" role="region" aria-label="Deutschlandkarte mit Vereinswappen"/>
     {error?<div className="kc-map-error">Die Karte konnte nicht geladen werden. Die Staffellisten bleiben verfügbar.
       <button onClick={()=>{setError(false);setAttempt(n=>n+1)}}>Erneut versuchen</button></div>:
       !ready?<div className="kc-map-error">Karte wird geladen …</div>:
       <button className="kc-fit" onClick={()=>api.current?.fit?.()} title="Alle sichtbaren Vereine zeigen">Übersicht</button>}
   </div>
+  {!lines&&filter===-1&&<div className="kc-boundaries">
+    <label><input type="checkbox" checked={boundaries} onChange={e=>setBoundaries(e.target.checked)}/> Staffelgrenzen</label>
+    {boundaries&&<span>Grobe Orientierung nach Stadionlage, keine offiziellen Grenzen.</span>}
+  </div>}
+  </>
 }
+

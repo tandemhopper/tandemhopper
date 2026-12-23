@@ -20,18 +20,23 @@ jobs:
       SANITY_WRITE_TOKEN: ${{ secrets.SANITY_WRITE_TOKEN }}
       SANITY_PROJECT_ID: 90kx3kio
       SANITY_DATASET: production
+      COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
-      - name: Import drafts to Sanity
-        run: node scripts/import-sanity.mjs
+      - name: Import articles to Sanity
+        shell: bash
+        run: |
+          if [[ "$COMMIT_MESSAGE" =~ sanity-only:([a-z0-9-]+) ]]; then
+            file="content/imports/${BASH_REMATCH[1]}.json"
+            if [[ -f "$file" ]]; then node scripts/import-sanity.mjs "$file"; else echo "Import file removed; nothing to import."; fi
+          else
+            node scripts/import-sanity.mjs
+          fi

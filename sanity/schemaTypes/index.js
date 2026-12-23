@@ -16,4 +16,6 @@ import {destinationCoverSettings} from './destinationCoverSettings'
 
 import {ethiopiaEditorialSettings} from './ethiopiaEditorialSettings'
 
-export const schemaTypes = [ethiopiaEditorialSettings, destinationCoverSettings, clubBadge, article, landingPageSettings, flightRoutesSettings, calendarMatch, calendarCompetition, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]
+import {countryPreviewSettings} from './countryPreviewSettings'
+
+export const schemaTypes = [countryPreviewSettings, ethiopiaEditorialSettings, destinationCoverSettings, clubBadge, article, landingPageSettings, flightRoutesSettings, calendarMatch, calendarCompetition, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]

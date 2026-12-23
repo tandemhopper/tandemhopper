@@ -106,6 +106,7 @@ export default defineConfig({
             S.listItem().title('✈️ Flugrouten – Titelbild').child(S.document().schemaType('flightRoutesSettings').documentId('flightRoutesSettings')),
             S.divider(),
             S.listItem().title('Länderkompass').child(S.list().title('Länderkompass').items([
+              S.listItem().title('🖼️ Vorschaubilder – Länderübersicht').child(S.document().schemaType('countryPreviewSettings').documentId('countryPreviewSettings')),
               S.listItem().title('🇲🇴 Macau bearbeiten').child(S.document().schemaType('macauEditorialSettings').documentId('macauEditorialSettings')),
               S.listItem().title('🇭🇰 Hongkong bearbeiten').child(S.document().schemaType('hongkongEditorialSettings').documentId('hongkongEditorialSettings')),
               S.listItem().title('🇪🇹 Äthiopien bearbeiten').child(S.document().schemaType('ethiopiaEditorialSettings').documentId('ethiopiaEditorialSettings')),

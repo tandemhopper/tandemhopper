@@ -169,3 +169,14 @@
 
 /* Länderübersicht: long country names remain legible on narrow phones. */
 @media(max-width:570px){.th-countries .th-country-feature-copy{min-width:0}.th-countries .th-country-feature-copy h3{font-size:clamp(38px,12.4vw,70px);overflow-wrap:anywhere;line-height:.98}}
+
+/* Consistent country overview framing at every screen size. */
+.th-countries :is(.th-country-list-photo,.th-country-feature-photo){position:relative;width:100%;height:auto;aspect-ratio:16/9;overflow:hidden;background:#e8e7e2;align-self:center;flex:none}
+.th-countries :is(.th-country-list-photo,.th-country-feature-photo) picture{position:absolute;inset:0;display:block}
+.th-countries :is(.th-country-list-photo,.th-country-feature-photo) img{display:block;width:100%;height:100%;object-fit:var(--preview-fit,cover);object-position:var(--preview-position,50% 50%)}
+.th-countries .th-country-feature{min-height:0}
+.th-countries .th-country-feature-photo{background:#171c1d}
+.th-countries .th-guide-progress{border-left:3px solid var(--th-red);background:#f5f4f1;padding:20px 24px;display:grid;grid-template-columns:minmax(170px,.65fr) minmax(0,1.35fr);gap:20px;align-items:center;margin:0 0 8px}
+.th-guide-progress strong{font:800 clamp(24px,3vw,34px)/1 var(--cond)}
+.th-guide-progress p{font:400 15px/1.6 var(--body);margin:0;color:#4c5651}
+@media(max-width:570px){.th-countries :is(.th-country-list-photo,.th-country-feature-photo) img{object-position:var(--preview-mobile-position,var(--preview-position,50% 50%))}.th-countries .th-guide-progress{grid-template-columns:1fr;gap:8px;padding:17px 18px}}

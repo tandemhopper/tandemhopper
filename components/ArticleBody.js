@@ -200,7 +200,7 @@ export default function ArticleBody({blocks = [], slug}) {
         </div>
       }
       if (block._type === 'factBox') {
-        if (slug === 'eredivisie-terminierung-fruehjahr-2027') return <EredivisieFixtures key={key} block={block}/>
+        if (slug === 'eredivisie-terminierung-fruehjahr-2027' || (slug === 'silvesterspiele-2026-uebersicht-groundhopping' && block.title === 'Die Spiele im Überblick')) return <EredivisieFixtures key={key} block={block}/>
         if (slug === 'fa-cup-groundhopping-januar-2027' && /^(SAMSTAG ·|SONNTAG ·|5 Spiele in 4 Tagen)/.test(block.title || '')) {
           const day = block.title.split(' · ')[0]
           const previous = visibleBlocks[index-1]

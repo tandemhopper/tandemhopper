@@ -4,7 +4,7 @@ import {tableDate} from './field'
 
 // A self-contained, map-like share graphic: no remote tiles, logos, fonts
 // or other cross-origin images are needed to export the current scenario.
-export function downloadScenarioImage(teams,result){
+export function createScenarioImage(teams,result){
   const canvas=document.createElement('canvas')
   canvas.width=1800;canvas.height=1700
   const ctx=canvas.getContext('2d')
@@ -97,8 +97,7 @@ export function downloadScenarioImage(teams,result){
   rect(0,1625,1800,75,color)
   write('tandemhopper.de/regionalliga-kompass',48,1653,26,'#fff','700')
   write('Stadiondaten: Europlan'+(road?' · Straßen: OSRM / © OpenStreetMap-Mitwirkende (ODbL)':''),48,1680,17,'#d7dcda')
-  const link=document.createElement('a')
-  link.download='tandemhopper-regionalliga-kompass.png'
-  link.href=canvas.toDataURL('image/png')
-  document.body.append(link);link.click();link.remove()
+  const data=canvas.toDataURL('image/png')
+  const bytes=Uint8Array.from(atob(data.slice(data.indexOf(',')+1)),c=>c.charCodeAt(0))
+  return URL.createObjectURL(new Blob([bytes],{type:'image/png'}))
 }

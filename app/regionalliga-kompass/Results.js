@@ -1,9 +1,9 @@
-import {useState} from 'react'
+import {useEffect,useState} from 'react'
 import {colors,counts,derbyPairs,directions,distance,inspect,quotas,regions,trips} from './model.mjs'
 import {clubs,grounds,leagues,europlan,tableSeason} from './field'
 import {Crest,GroundSelect,ClubSelect,External,kmText,sorted} from './Common'
 import LeagueMap from './LeagueMap'
-import {downloadScenarioImage} from './share-image'
+import {createScenarioImage} from './share-image'
 
 const total=rows=>rows.reduce((n,r)=>n+r.total,0)
 const plan=(a,b)=>'https://www.google.com/maps/dir/?api=1&origin='+a.lat+','+a.lon+'&destination='+b.lat+','+b.lon
@@ -75,7 +75,9 @@ function Check({result,report}){
 }
 
 export default function Results({teams,result,fanView,openTrips,openMap,select,swap,ground,busy,undo,hasUndo,recalculate,openRules}){
-  const [filter,setFilter]=useState(-1), [target,setTarget]=useState(null), [exportStatus,setExportStatus]=useState('')
+  const [filter,setFilter]=useState(-1), [target,setTarget]=useState(null), [exportStatus,setExportStatus]=useState(''), [exportUrl,setExportUrl]=useState('')
+  useEffect(()=>()=>{if(exportUrl) URL.revokeObjectURL(exportUrl)},[exportUrl])
+  useEffect(()=>{setExportUrl('');setExportStatus('')},[result])
   const {groups,km,fan,road,manual}=result
   const report=inspect(groups,teams,[...derbyPairs,...result.extra])
   const index=report.membership[fan], current=groups[index], home=teams[fan]
@@ -99,10 +101,19 @@ export default function Results({teams,result,fanView,openTrips,openMap,select,s
     </div>}
     <div className="kc-export">
       <button className="kc-secondary" disabled={busy} onClick={()=>{
-        try {downloadScenarioImage(teams,result);setExportStatus('PNG erstellt.')}
+        try {
+          const url=createScenarioImage(teams,result)
+          setExportUrl(url)
+          const link=document.createElement('a')
+          link.download='tandemhopper-regionalliga-kompass.png'
+          link.href=url
+          document.body.append(link);link.click();link.remove()
+          setExportStatus('PNG erstellt.')
+        }
         catch {setExportStatus('Bild konnte nicht erstellt werden. Bitte versuche es erneut.')}
       }}>Staffeln als PNG ↓</button>
       {exportStatus&&<span role="status">{exportStatus}</span>}
+      {exportUrl&&<a href={exportUrl} target="_blank" rel="noopener">Bild öffnen</a>}
     </div>
     <div className={'kc-result'+(fanView?' kc-away':'')}>
       <div className="kc-map-col">

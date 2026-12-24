@@ -10,6 +10,12 @@ import {createScenarioImage} from './share-image'
 const sections=['Karte & Staffeln','Teams wählen','Regeln testen','Auswärtsfahrten']
 const away=3
 function anchor(){document.getElementById('simulator')?.scrollIntoView({block:'start'})}
+function trackKompassEvent(name){
+  if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true)return
+  if(!['tandemhopper.de','www.tandemhopper.de'].includes(window.location.hostname))return
+  // Analytics must not interrupt a download or clipboard action.
+  try{Promise.resolve(window.umami?.track?.(name)).catch(()=>{})}catch{}
+}
 export default function Simulator({children}){
   const [result,setResult]=useState(initial)
   const [draft,setDraft]=useState(()=>asDraft(result))
@@ -66,7 +72,7 @@ export default function Simulator({children}){
     if(tab===away) url.searchParams.set('fan','1')
     url.hash='simulator'
     setLink(url.href)
-    try{await navigator.clipboard.writeText(url.href);setNotice('Link kopiert. Er enthält deine Staffeln, Stadien und den ausgewählten Verein.')}
+    try{await navigator.clipboard.writeText(url.href);trackKompassEvent('regionalliga-link-share');setNotice('Link kopiert. Er enthält deine Staffeln, Stadien und den ausgewählten Verein.')}
     catch{setNotice('Markiere und kopiere den Link zu deinem Szenario.')}
   }
   async function saveImage(){
@@ -92,6 +98,7 @@ export default function Simulator({children}){
     const a=document.createElement('a')
     a.download='tandemhopper-regionalliga-kompass.png';a.href=url
     document.body.append(a);a.click();a.remove()
+    trackKompassEvent('regionalliga-image-download')
   }
   function setFan(fan){setResult(r=>({...r,fan}));setDraft(d=>({...d,fan}));setLink('');setNotice('')}
   function swap(a,b){
@@ -135,7 +142,7 @@ export default function Simulator({children}){
     <div className="kc-status" role="status" aria-live="polite">
       {busy?'Staffeln werden berechnet …':notice}
       {imageUrl&&notice.startsWith('Bild erstellt.')&&<> <a href={imageUrl} target="_blank" rel="noopener" className="kc-text">Bild öffnen</a></>}
-      {link&&<input aria-label="Szenariolink" type="text" readOnly value={link} onFocus={e=>e.target.select()}/>}
+      {link&&<input aria-label="Szenariolink" type="text" readOnly value={link} onFocus={e=>e.target.select()} onCopy={e=>{const input=e.currentTarget;if(input.selectionStart===0&&input.selectionEnd===input.value.length)trackKompassEvent('regionalliga-link-share')}}/>}
       {changed&&(tab===0||tab===away)&&<div>Du siehst die letzte Berechnung. <button className="kc-text" onClick={()=>navigate(1)}>Auswahl prüfen</button> <button className="kc-text" onClick={()=>apply(result)}>Änderungen verwerfen</button></div>}
     </div>
     <div inert={busy||undefined} aria-busy={busy}>

@@ -299,3 +299,62 @@
   .kc-shell .kc-share-actions .kc-share{width:100%;font-size:16px}
   .kc-boundaries{font-size:11px}
 }
+
+/* Mobile-first Kompass entry. Desktop keeps the existing toolbar and cover. */
+.kc-nav-short,.kc-description-short,.kc-refresh-short,.kc-map-share{display:none}
+@media(max-width:700px){
+  /* Scope the smaller masthead to this tool, not to the magazine. */
+  .site-header.th-scroll-header:has(+.kc-page){
+    grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;
+    height:auto;min-height:60px;padding:6px 16px;gap:8px;
+  }
+  .site-header:has(+.kc-page) .brand{gap:8px;min-width:0}
+  .site-header:has(+.kc-page) .brand-mark{flex:0 0 42px;width:42px;height:40px}
+  .site-header:has(+.kc-page) .brand-copy strong{font-size:clamp(23px,6.6vw,29px);white-space:nowrap}
+  .site-header:has(+.kc-page) .brand-copy small{font-size:8px;margin-top:4px;white-space:nowrap}
+  .site-header:has(+.kc-page) .mobile-menu{grid-column:2;grid-row:1}
+
+  .kc-page .destination-cover--compass{min-height:0}
+  .kc-page .destination-cover-inner{padding:10px 16px 12px}
+  .kc-page .destination-cover-copy{gap:5px}
+  .kc-page .destination-cover-eyebrow{font-size:11px;letter-spacing:.065em;line-height:1.2}
+  .kc-page .destination-cover h1{font-size:clamp(25px,7vw,35px);line-height:1.06;text-wrap:initial}
+  .kc-page .destination-cover-description{font-size:13px;line-height:1.35}
+  .kc-description-full,.kc-refresh-full,.kc-nav-full{display:none}
+  .kc-description-short,.kc-refresh-short,.kc-nav-short{display:inline}
+  .kc-strip{padding-block:6px;font-size:11px;line-height:1.3;letter-spacing:.035em;text-align:center}
+
+  .kc-guide{margin-top:5px;padding:0 9px;border:1px solid var(--line);border-left:0;background:transparent}
+  .kc-guide>summary{min-height:44px;gap:3px 8px;flex-wrap:wrap}
+  .kc-guide-title{font-size:17px;font-weight:700;gap:5px}
+  .kc-guide-title:before{font-size:20px}
+  .kc-guide-refresh{font:600 11px/1.2 var(--body);gap:4px;color:var(--muted)}
+  .kc-guide-refresh svg{width:12px;height:12px;flex-shrink:0}
+  .kc-guide[open]{background:#fff;padding-bottom:10px}
+  .kc-guide-steps{margin-top:0;padding-top:8px}
+
+  .kc-top{padding:6px 0 8px;gap:6px}
+  .kc-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex-basis:100%}
+  .kc-nav button{font:700 clamp(14px,4.1vw,17px)/1.1 var(--cond);min-height:44px;padding:7px 2px;border-radius:3px}
+  .kc-divisions{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:7px}
+  .kc-divisions button{min-height:42px}
+  .kc-divisions b{font-size:17px}
+  .kc-shell .kc-desktop-only{display:none}
+  .kc-map-share{display:block;margin:10px 0 3px}
+  .kc-map-share .kc-share-actions{width:100%;margin:0}
+  .kc-map-share .kc-status:not(:empty){margin:7px 0 0;padding:10px 12px}
+  .kc-map-caption{padding-block:3px;gap:0 8px}
+  .kc-map-caption .kc-text{min-height:34px}
+  .kc-boundaries{padding:4px 0 2px;gap:5px 8px;line-height:1.35}
+  .kc-map{height:clamp(350px,52svh,500px)}
+  .kc-shell .kc-fit{top:8px;right:8px;min-height:36px;padding:8px 11px;font-size:15px}
+  .kc-result{gap:12px}
+}
+@media(max-width:365px){
+  .site-header.th-scroll-header:has(+.kc-page){padding-inline:10px}
+  .kc-page .destination-cover-inner{padding-inline:10px}
+  .kc-guide{padding-inline:5px}
+  .kc-guide-title{font-size:16px}
+  .kc-guide-refresh{font-size:10px}
+  .kc-guide-refresh svg{display:none}
+}

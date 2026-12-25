@@ -8,6 +8,7 @@ import Rules from './Rules'
 import {createScenarioImage} from './share-image'
 
 const sections=['Karte & Staffeln','Teams wählen','Regeln testen','Auswärtsfahrten']
+const mobileSections=['Karte','Teams','Regeln','Fahrten']
 const away=3
 function anchor(){document.getElementById('simulator')?.scrollIntoView({block:'start'})}
 function trackKompassEvent(name){
@@ -22,9 +23,11 @@ export default function Simulator({children}){
   const [tab,setTab]=useState(0),[busy,setBusy]=useState(false),[changed,setChanged]=useState(false)
   const [notice,setNotice]=useState(''),[link,setLink]=useState(''),[history,setHistory]=useState([])
   const [exporting,setExporting]=useState(false),[imageUrl,setImageUrl]=useState('')
+  const guide=useRef(null)
   const controller=useRef(null)
   const resultRef=useRef(result)
   resultRef.current=result
+  useEffect(()=>{if(guide.current)guide.current.open=window.matchMedia('(min-width: 701px)').matches},[])
   useEffect(()=>()=>{if(imageUrl) URL.revokeObjectURL(imageUrl)},[imageUrl])
   useEffect(()=>{setImageUrl('')},[result])
   const teams=useMemo(()=>field(result.choices),[result.choices])
@@ -110,23 +113,10 @@ export default function Simulator({children}){
     apply(history.at(-1));setHistory(h=>h.slice(0,-1));setNotice('Letzter Tausch rückgängig gemacht.')
   }
   function update(partial){setDraft(d=>({...d,...partial}));setChanged(true);setLink('');setNotice('')}
-  return <section id="simulator" className="kc-shell">
-    <details className="kc-guide" open>
-      <summary>
-        <span className="kc-guide-title">So funktioniert der Kompass</span>
-        <span className="kc-guide-refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-14 5h4"/></svg>Tabellencheck: montags ab Februar 2027</span>
-      </summary>
-      <div className="kc-guide-steps">
-        <div><b>Verein wählen</b><p>Klicke auf ein Wappen und entdecke die Staffel und Auswärtsfahrten deines Vereins.</p></div>
-        <div><b>Staffeln anpassen</b><p>Unter „Teams wählen“ und „Regeln testen“ stellst du dein eigenes Szenario zusammen.</p></div>
-        <div><b>Ergebnis teilen</b><p>Verschicke dein Szenario als Link oder speichere die Staffeln als Grafik.</p></div>
-      </div>
-    </details>
-    <div className="kc-top">
-      <nav className="kc-nav" aria-label="Regionalliga-Kompass">
-        {sections.map((title,i)=><button key={title} aria-current={tab===i?'page':undefined} onClick={()=>navigate(i)}>{title}{changed&&tab===i?' •':''}</button>)}
-      </nav>
-      <div className="kc-share-actions">
+  // Keep the same handlers and tracking on both responsive layouts.
+  const shareFeedback=Boolean(link||notice.startsWith('Bild erstellt.')||notice.startsWith('Das Bild konnte nicht erstellt werden.'))
+  function renderShareActions(desktopOnly=false){
+    return <div className={"kc-share-actions"+(desktopOnly?" kc-desktop-only":"")}>
         <button className="kc-share" disabled={busy||changed||exporting} onClick={share}>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M10 13.5a4 4 0 0 0 6 0l3.5-3.5a4.25 4.25 0 0 0-6-6L11 6.5m2 4a4 4 0 0 0-6 0L3.5 14a4.25 4.25 0 0 0 6 6L12 17.5"/>
@@ -138,16 +128,41 @@ export default function Simulator({children}){
           </svg><span>{exporting?'Wird erstellt …':'Bild speichern'}</span>
         </button>
       </div>
-    </div>
-    <div className="kc-status" role="status" aria-live="polite">
-      {busy?'Staffeln werden berechnet …':notice}
+  }
+  function renderShareFeedback(desktopOnly=false){
+    return <div className={"kc-status"+(desktopOnly?" kc-desktop-only":"")} role="status" aria-live="polite">
+      {shareFeedback?notice:''}
       {imageUrl&&notice.startsWith('Bild erstellt.')&&<> <a href={imageUrl} target="_blank" rel="noopener" className="kc-text">Bild öffnen</a></>}
       {link&&<input aria-label="Szenariolink" type="text" readOnly value={link} onFocus={e=>e.target.select()} onCopy={e=>{const input=e.currentTarget;if(input.selectionStart===0&&input.selectionEnd===input.value.length)trackKompassEvent('regionalliga-link-share')}}/>}
+    </div>
+  }
+  return <section id="simulator" className="kc-shell">
+    <details ref={guide} className="kc-guide">
+      <summary>
+        <span className="kc-guide-title">So funktioniert der Kompass</span>
+        <span className="kc-guide-refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-14 5h4"/></svg><span className="kc-refresh-full">Tabellencheck: montags ab Februar 2027</span><span className="kc-refresh-short">Montags ab Feb. 2027</span></span>
+      </summary>
+      <div className="kc-guide-steps">
+        <div><b>Verein wählen</b><p>Klicke auf ein Wappen und entdecke die Staffel und Auswärtsfahrten deines Vereins.</p></div>
+        <div><b>Staffeln anpassen</b><p>Unter „Teams wählen“ und „Regeln testen“ stellst du dein eigenes Szenario zusammen.</p></div>
+        <div><b>Ergebnis teilen</b><p>Verschicke dein Szenario als Link oder speichere die Staffeln als Grafik.</p></div>
+      </div>
+    </details>
+    <div className="kc-top">
+      <nav className="kc-nav" aria-label="Regionalliga-Kompass">
+        {sections.map((title,i)=><button key={title} aria-label={title} aria-current={tab===i?'page':undefined} onClick={()=>navigate(i)}><span className="kc-nav-full">{title}</span><span className="kc-nav-short" aria-hidden="true">{mobileSections[i]}</span>{changed&&tab===i?' •':''}</button>)}
+      </nav>
+      {renderShareActions(tab===0)}
+    </div>
+    {renderShareFeedback(tab===0)}
+    <div className="kc-status" role="status" aria-live="polite">
+      {busy?'Staffeln werden berechnet …':!shareFeedback?notice:''}
       {changed&&(tab===0||tab===away)&&<div>Du siehst die letzte Berechnung. <button className="kc-text" onClick={()=>navigate(1)}>Auswahl prüfen</button> <button className="kc-text" onClick={()=>apply(result)}>Änderungen verwerfen</button></div>}
     </div>
     <div inert={busy||undefined} aria-busy={busy}>
       {(tab===0||tab===away)&&<Results fanView={tab===away} openTrips={()=>navigate(away)} openMap={()=>navigate(0)}
-        teams={teams} result={result} select={setFan} recalculate={()=>run(draft)} openRules={()=>navigate(2)}
+        teams={teams} result={result} select={setFan}
+        mapActions={tab===0?<div className="kc-map-share">{renderShareActions()}{renderShareFeedback()}</div>:null} recalculate={()=>run(draft)} openRules={()=>navigate(2)}
         busy={busy||changed} swap={swap} hasUndo={history.length>0&&!changed} undo={undo}
         ground={(id,v)=>{
           if(changed){navigate(1);return}

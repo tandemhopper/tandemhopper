@@ -83,7 +83,7 @@ export default async function Page(){
   const story=await getArticleBySlug('regionalliga-kompassmodell-auswaertsfahrten')
   return <><Header/><main className="destination-shell kc-page">
     <DestinationCover variant="compass" eyebrow="SIMULATOR · SAISON 2028/29"
-      title="REGIONALLIGA" accent="KOMPASS" description="Stell vier Staffeln zusammen und finde heraus, wohin dein Verein auswärts fährt."
+      title="REGIONALLIGA" accent="KOMPASS" description={<><span className="kc-description-full">Stell vier Staffeln zusammen und finde heraus, wohin dein Verein auswärts fährt.</span><span className="kc-description-short">Vier Staffeln. Wo spielt dein Verein?</span></>}
       photo="https://cdn.sanity.io/images/90kx3kio/production/18b963f819e1bd364d77fd3354930ba572326182-3072x2557.jpg?w=1800&auto=format&q=82"
       position="center 48%" target="simulator" action="ZUM SIMULATOR"/>
     <div className="kc-strip"><span>4 Staffeln mit je 20 Teams</span><span>Tabellenstand {tableDate} · Simulation</span></div>

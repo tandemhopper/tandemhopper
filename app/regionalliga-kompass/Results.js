@@ -73,7 +73,7 @@ function Check({result,report}){
   </div>
 }
 
-export default function Results({teams,result,fanView,openTrips,openMap,select,swap,ground,busy,undo,hasUndo,recalculate,openRules}){
+export default function Results({teams,result,fanView,openTrips,openMap,select,swap,ground,busy,undo,hasUndo,recalculate,openRules,mapActions}){
   const [filter,setFilter]=useState(-1), [target,setTarget]=useState(null)
   const {groups,km,fan,road,manual}=result
   const report=inspect(groups,teams,[...derbyPairs,...result.extra])
@@ -104,6 +104,7 @@ export default function Results({teams,result,fanView,openTrips,openMap,select,s
           {fanView?<span>Die Linien verbinden die Stadien. Über „Anfahrt planen“ öffnest du die Straßenroute.</span>:
             <b>{road?'Straßenkilometer':'Luftlinie'} · {manual?'Manuell getauscht':'Berechnet'}</b>}
         </div>
+        {mapActions}
       </div>
       <section id="kc-current" className="kc-panel kc-team" style={{'--club':colors[index]}}>
         <div className="kc-club-head">

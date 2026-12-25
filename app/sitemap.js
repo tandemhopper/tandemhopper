@@ -28,5 +28,6 @@ export default async function sitemap() {
 
   const countryPages = countries.filter(country=>!country.placeholder).map(country=>({url:`${siteUrl}/laender/${country.slug}`,changeFrequency:'monthly',priority:0.8}));
   if(!countries.some(country=>country.slug==='hongkong'))countryPages.push({url:`${siteUrl}/laender/hongkong`,changeFrequency:'monthly',priority:0.8});
+  if(!countryPages.some(page=>page.url===`${siteUrl}/laender/aethiopien`))countryPages.push({url:`${siteUrl}/laender/aethiopien`,changeFrequency:'monthly',priority:0.8});
   return [...staticPages, ...countryPages, ...articlePages];
 }

@@ -18,6 +18,7 @@ export default function Datenschutz(){
       <h2>1. Anbieter und Verantwortlicher</h2>
       <p><strong>Buitenspiel Media</strong><br/>Rappardstraat 30-8<br/>6822 CX Arnhem<br/>Niederlande</p>
       <p>E-Mail: <a href="mailto:kontakt@tandemhopper.de">kontakt@tandemhopper.de</a><br/>Datenschutzanfragen: <a href="mailto:datenschutz@tandemhopper.de">datenschutz@tandemhopper.de</a></p>
+      <p>Rechtsform: Eenmanszaak (Einzelunternehmen)<br/>KVK-Nummer: 42255168</p>
       <p className="legal-note">Tandemhopper ist ein redaktionelles Angebot von Buitenspiel Media.</p>
     </section>
 

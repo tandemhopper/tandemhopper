@@ -1,3 +1,5 @@
+import {readGuide} from '../lib/readGuide'
+import {GuideNav,GuideImage} from './GuideTools'
 import Link from 'next/link'
 import Header from './Header'
 import Footer from './Footer'
@@ -5,16 +7,17 @@ import CountryCommunity from './CountryCommunity'
 import LeagueSeasonCalendar from './LeagueSeasonCalendar'
 import BonaireIslandRoutes from './BonaireIslandRoutes'
 import {imageUrl} from '../lib/imageUrl'
-import guide from '../lib/bonaireContent.json'
+import baseGuide from '../lib/bonaireContent.json'
 
+function createPage(guide){
 function Photo({id}){
   const photo=guide.photos[id]
   if(!photo)return null
   const {url,alt,caption,width,height,credit}=photo
   const hero=id==='city'
-  const img=<img src={credit?url:imageUrl(url,hero?1600:1400)} alt={alt} loading={hero?'eager':'lazy'} decoding="async" width={width} height={height}/>
+  const img=<GuideImage original={url} src={credit?url:imageUrl(url,hero?1600:1400)} alt={alt} loading={hero?'eager':'lazy'} decoding="async" width={width} height={height}/>
   return <figure className={hero?'th-hero-photo et-hero-photo':'th-photo et-config-photo et-format-original'} style={credit?{maxWidth:537}:undefined}>
-    {hero?img:<a href={url} target="_blank" rel="noopener noreferrer" aria-label={alt+' In Originalgröße öffnen'}>{img}</a>}
+    {img}
     <figcaption>{caption}{credit&&<> Foto: <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer">{credit.author} / Wikimedia Commons</a> · <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">{credit.licenseLabel}</a> · Bildausschnitt, in WebP konvertiert.</>}</figcaption>
   </figure>
 }
@@ -77,7 +80,7 @@ function Block({block}){
   return <div className="et-block" id={anchor||undefined}>{content}</div>
 }
 
-export default function BonaireEditorialPage({communityEnabled}){
+function BonaireEditorialPage({communityEnabled}){
   return <><Header/><main className="th-country et-country cw-country bon-country">
     <nav className="th-breadcrumb" aria-label="Länderkompass"><Link href="/laender">LÄNDERKOMPASS</Link><span>/</span><span>KARIBIK</span><span>/</span><strong>BONAIRE</strong><i/></nav>
     <header className="th-hero et-hero">
@@ -100,10 +103,10 @@ export default function BonaireEditorialPage({communityEnabled}){
       )}</div>
     </section>
     <div className="th-content-layout">
-      <nav className="th-sticky-nav" aria-label="Kapitel"><strong>DIREKT ZUM THEMA</strong>
+      <GuideNav className="th-sticky-nav">
         {guide.sections.map(s=><a key={s.id} href={'#'+s.id}><span>{s.n}</span> {s.label}</a>)}
         {communityEnabled&&<a href="#community">Community</a>}
-      </nav>
+      </GuideNav>
       <div className="th-chapters">
         {guide.sections.map(s=><section className="th-chapter et-chapter" key={s.id} id={s.id}>
           <span className="th-chapter-number">{s.n} / {s.label.toUpperCase()}</span><h2>{s.title}</h2><p className="th-lead">{s.lead}</p>
@@ -116,3 +119,13 @@ export default function BonaireEditorialPage({communityEnabled}){
     </div>
   </main><Footer/></>
 }
+
+  return {Page:BonaireEditorialPage}
+}
+
+export default async function BonaireEditorialPage(props){
+  const guide=await readGuide('bonaireEditorialSettings',baseGuide)
+  const {Page}=createPage(guide)
+  return <Page {...props}/>
+}
+

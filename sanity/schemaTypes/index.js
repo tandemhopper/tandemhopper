@@ -1,3 +1,4 @@
+import {editorialGuides} from './editorialGuides'
 import {article} from './article'
 import {flightRoutesSettings} from './flightRoutesSettings'
 import {countryGuide} from './countryGuide'
@@ -18,4 +19,4 @@ import {ethiopiaEditorialSettings} from './ethiopiaEditorialSettings'
 
 import {countryPreviewSettings} from './countryPreviewSettings'
 
-export const schemaTypes = [countryPreviewSettings, ethiopiaEditorialSettings, destinationCoverSettings, clubBadge, article, landingPageSettings, flightRoutesSettings, calendarMatch, calendarCompetition, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]
+export const schemaTypes = [...editorialGuides, countryPreviewSettings, ethiopiaEditorialSettings, destinationCoverSettings, clubBadge, article, landingPageSettings, flightRoutesSettings, calendarMatch, calendarCompetition, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]

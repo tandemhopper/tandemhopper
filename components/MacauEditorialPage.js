@@ -1,3 +1,4 @@
+import {GuideNav,GuideImage} from './GuideTools'
 import {defaultMacauTips,defaultMacauTextMap,defaultMacauSources,defaultMacauMapNavigationTip,defaultMacauLrtHighlight} from '../lib/macauEditableDefaults'
 import Link from 'next/link'
 import Header from './Header'
@@ -10,7 +11,7 @@ const base = '/assets/laender/macau-'
 
 function BasePhoto({name,src,alt,caption,wide=false}) {
   return <figure className={'th-photo'+(wide?' th-photo-wide':'')}>
-    <img src={src||base+name+'.webp'} alt={alt} loading="lazy" decoding="async"/>
+    <GuideImage src={src||base+name+'.webp'} alt={alt} loading="lazy" decoding="async"/>
     {caption&&<figcaption>{caption}</figcaption>}
   </figure>
 }
@@ -54,7 +55,7 @@ export default function MacauEditorialPage({settings,communityEnabled=false}) {
         <p className="th-hero-deck">{t("copy-002")}</p>
         <div className="th-hero-meta"><span>GROUNDHOPPING-GUIDE</span><span>STAND {settings?.lastReviewed?new Intl.DateTimeFormat('de-DE').format(new Date(settings.lastReviewed)): '02.11.2026'}</span></div>
       </div>
-      <figure className="th-hero-photo"><img src={heroPhoto?.url||base+'olympic-v2.webp'} alt={heroPhoto?.alt||'Olympic Sports Centre am Abend mit leuchtendem Galaxy Macau im Hintergrund'} fetchPriority="high"/><figcaption>{heroPhoto?.caption||'Olympic Sports Centre · Taipa'}</figcaption></figure>
+      <figure className="th-hero-photo"><GuideImage src={heroPhoto?.url||base+'olympic-v2.webp'} alt={heroPhoto?.alt||'Olympic Sports Centre am Abend mit leuchtendem Galaxy Macau im Hintergrund'} fetchPriority="high"/><figcaption>{heroPhoto?.caption||'Olympic Sports Centre · Taipa'}</figcaption></figure>
     </header>
     <div className="th-facts" aria-label="Macau auf einen Blick">
       <div><span>FIFA-RANGLISTE · MÄNNER</span><strong>193. Platz</strong><small>Stand: 20.07.2026</small></div>
@@ -74,7 +75,7 @@ export default function MacauEditorialPage({settings,communityEnabled=false}) {
     </aside>
 
     <div className="th-content-layout">
-      <nav className="th-sticky-nav" aria-label="Inhaltsverzeichnis"><strong>DIREKT ZUM THEMA</strong>
+      <GuideNav className="th-sticky-nav">
         <a href="#stadien"><span>01</span> Die Stadien</a>
         <a href="#spiele"><span>02</span> Spielplanung</a>
         <a href="#anreise"><span>03</span> Anreise & Verkehr</a>
@@ -82,7 +83,7 @@ export default function MacauEditorialPage({settings,communityEnabled=false}) {
         <a href="#spartipps"><span>05</span> Tipps & Tricks</a>
         {communityEnabled&&<a href="#community"><span>06</span> Community</a>}
         <a href="#quellen"><span>{communityEnabled?'07':'06'}</span> Quellen & Stand</a>
-      </nav>
+      </GuideNav>
       <div className="th-chapters">
         <Chapter id="stadien" number="01" label="STADIEN & GROUNDS" title={t("chapter-stadien-title")}>
           <p className="th-lead">{t("copy-008")}</p>

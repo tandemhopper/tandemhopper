@@ -1,3 +1,4 @@
+import {GuideNav,GuideImage} from './GuideTools'
 import Link from 'next/link'
 import Header from './Header'
 import Footer from './Footer'
@@ -34,7 +35,7 @@ export default function HongkongEditorialPage({settings,communityEnabled=false})
   const alt=edited?.alt||photo?.alt||''
   const caption=edited?.caption??photo?.caption
   return <figure className={'th-photo'+(wide?' th-photo-wide':'')+(extraClass?' '+extraClass:'')}>
-    <img src={imageUrl(url,wide?1800:1100,85)} alt={alt} loading={priority?'eager':'lazy'} decoding="async" fetchPriority={priority?'high':undefined}/>
+    <GuideImage original={url} src={imageUrl(url,wide?1800:1100,85)} alt={alt} loading={priority?'eager':'lazy'} decoding="async" fetchPriority={priority?'high':undefined}/>
     {caption&&<figcaption>{caption}</figcaption>}
   </figure>
  }
@@ -60,7 +61,7 @@ export default function HongkongEditorialPage({settings,communityEnabled=false})
     <div className="th-hero-meta"><span>GROUNDHOPPING-GUIDE</span><span>STAND {updated}</span></div>
    </div>
    <figure className="th-hero-photo hk-hero-photo">
-    <img src={imageUrl(hero?.url||imagePath+'kai-tak-hong-kong-fans.webp',1800,87)} alt={hero?.alt||defaultImages.get('hero')?.alt} fetchPriority="high" decoding="async"/>
+    <GuideImage original={hero?.url} src={imageUrl(hero?.url||imagePath+'kai-tak-hong-kong-fans.webp',1800,87)} alt={hero?.alt||defaultImages.get('hero')?.alt} fetchPriority="high" decoding="async"/>
     <figcaption>{hero?.caption??defaultImages.get('hero')?.caption}</figcaption>
    </figure>
   </header>
@@ -81,7 +82,7 @@ export default function HongkongEditorialPage({settings,communityEnabled=false})
    </div>
   </aside>
   <div className="th-content-layout">
-   <nav className="th-sticky-nav" aria-label="Inhaltsverzeichnis"><strong>DIREKT ZUM THEMA</strong>
+   <GuideNav className="th-sticky-nav">
     <a href="#saison"><span>01</span> Wann wird gespielt?</a>
     <a href="#grounds"><span>02</span> Die Stadien</a>
     <a href="#fans"><span>03</span> Nationalmannschaft</a>
@@ -91,7 +92,7 @@ export default function HongkongEditorialPage({settings,communityEnabled=false})
     <a href="#stadt"><span>07</span> Hongkong erleben</a>
     {communityEnabled&&<a href="#community"><span>08</span> Community</a>}
     <a href="#quellen"><span>{communityEnabled?'09':'08'}</span> Quellen & Stand</a>
-   </nav>
+   </GuideNav>
    <div className="th-chapters">
     <Chapter id="saison" number="01" label="SAISONKALENDER & SPIELPLANUNG" title={t('season-title')}>
       <p className="th-lead">{t('season-lead')}</p>

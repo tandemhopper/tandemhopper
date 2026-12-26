@@ -1,11 +1,14 @@
+import {readGuide} from '../lib/readGuide'
+import {GuideNav,GuideImage} from './GuideTools'
 import Link from 'next/link'
 import Header from './Header'
 import Footer from './Footer'
 import CountryCommunity from './CountryCommunity'
 import LeagueSeasonCalendar from './LeagueSeasonCalendar'
 import {imageUrl} from '../lib/imageUrl'
-import guide from '../lib/tanzaniaContent.json'
+import baseGuide from '../lib/tanzaniaContent.json'
 
+function createPage(guide){
 function Icon({kind}){
  const paths={
   flight:<path d="m3 13 6 1 4 7 2-1-2-7 7-5c1-.7 1-2 0-3s-2-.7-3 0l-7 5-7-2-1 2 5 3"/>,
@@ -26,9 +29,9 @@ function Icon({kind}){
 function Photo({id,hero=false}){
   const photo=guide.photos[id]
   if(!photo)return null
-  const img=<img src={imageUrl(photo.url,hero?1600:1100,82)} alt={photo.alt} width={photo.width} height={photo.height} loading={hero?'eager':'lazy'} decoding="async" fetchPriority={hero?'high':undefined}/>
+  const img=<GuideImage original={photo.url} src={imageUrl(photo.url,hero?1600:1100,82)} alt={photo.alt} width={photo.width} height={photo.height} loading={hero?'eager':'lazy'} decoding="async" fetchPriority={hero?'high':undefined}/>
   return <figure className={hero?'th-hero-photo et-hero-photo':'th-photo et-config-photo et-format-original'+(photo.height>photo.width?' tz-portrait':' tz-landscape')}>
-    {hero?img:<a href={photo.url} target="_blank" rel="noopener noreferrer" aria-label={photo.alt+' in Originalgröße öffnen'}>{img}</a>}
+    {img}
     <figcaption>{photo.caption}</figcaption>
   </figure>
 }
@@ -57,21 +60,21 @@ function Block({block}){
   return <div className="et-block"><h3>{block.title}</h3>{content}</div>
 }
 function Bread({name}){return <nav className="th-breadcrumb" aria-label="Länderkompass"><Link href="/laender">LÄNDERKOMPASS</Link><span>/</span><span>OSTAFRIKA</span><span>/</span><strong>{name}</strong><i/></nav>}
-export default function TanzaniaEditorialPage({communityEnabled}){
+function TanzaniaEditorialPage({communityEnabled}){
   return <><Header/><main className="th-country et-country cw-country tz-country">
     <Bread name="TANSANIA"/>
     <header className="th-hero et-hero"><div className="th-hero-copy"><p className="th-eyebrow">STADIEN · FANKULTUR · OSTAFRIKA</p><h1>TANSANIA<span>.</span></h1><p className="th-hero-deck">{guide.deck}</p><div className="th-hero-meta"><span>VOR ORT 11.2026</span><span>STAND 27.12.2026</span></div></div><Photo id="hero" hero/></header>
-    <div className="th-facts" aria-label="Tansania: wichtige Reisedaten"><div><span>FUSSBALLVERBAND</span><strong>TFF · CAF · FIFA</strong><small>Sansibar separat</small></div><div><span>WÄHRUNG</span><strong><a href="#alltag">Schilling (TZS)</a></strong><small>Mobile Money verbreitet</small></div><div><span>ZEITVERSCHIEBUNG</span><strong>+1 / +2 Std.</strong><small>Gegenüber Deutschland</small></div><div><span>SPIELMONATE</span><strong><a href="#spiele">Aug/Sep – Mai/Jun</a></strong><small>Je nach Saison</small></div></div>
+    <div className="th-facts" aria-label="Tansania: wichtige Reisedaten"><div><span>FUSSBALLVERBAND</span><strong>TFF · CAF · FIFA</strong><small>Sansibar separat</small></div><div><span>WÄHRUNG</span><strong><a href="#alltag">Schilling (TZS)</a></strong><small>Mobile Money verbreitet</small></div><div><span>ZEITVERSCHIEBUNG</span><strong>+1 / +2 Std.</strong><small>Gegenüber Deutschland</small></div><div><span>SPIELMONATE</span><strong><a href="#spiele">{guide.leagueSeason.factWindow}</a></strong><small>{guide.leagueSeason.factNote||"Je nach Saison"}</small></div></div>
     <section className="th-intro et-intro"><h2>Warum Tansania?</h2><div><Copy body={guide.intro}/></div></section>
     <section className="et-overview" aria-label="Reiseplanung"><p className="th-eyebrow">VOR DER REISE</p><div className="et-overview-grid">{guide.highlights.map(([target,label,title,desc,icon])=><a key={target} href={'#'+target}><span><Icon kind={icon}/>{label.toUpperCase()}</span><strong>{title}</strong><p>{desc}</p><b aria-hidden="true">↓</b></a>)}</div></section>
-    <div className="th-content-layout"><nav className="th-sticky-nav" aria-label="Kapitel"><strong>DIREKT ZUM THEMA</strong>{guide.sections.map((s,i)=><a key={s.id} href={'#'+s.id}><span>{String(i+1).padStart(2,'0')}</span> {s.label}</a>)}{communityEnabled&&<a href="#community">Community</a>}</nav><div className="th-chapters">
+    <div className="th-content-layout"><GuideNav className="th-sticky-nav">{guide.sections.map((s,i)=><a key={s.id} href={'#'+s.id}><span>{String(i+1).padStart(2,'0')}</span> {s.label}</a>)}{communityEnabled&&<a href="#community">Community</a>}</GuideNav><div className="th-chapters">
       {guide.sections.map((s,i)=><section className="th-chapter et-chapter" key={s.id} id={s.id}><span className="th-chapter-number">{String(i+1).padStart(2,'0')} / {s.label.toUpperCase()}</span><h2>{s.title}</h2><p className="th-lead">{s.lead}</p>{s.blocks.map(block=><Block key={block.title} block={block}/>)}</section>)}
       <details className="th-deep-dive et-details cw-sources"><summary>Quellen & weitere Informationen<span aria-hidden="true">+</span></summary><div className="et-links et-links-grid">{guide.sources.map(link=><a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"><Icon kind="news"/><span>{link.label}</span><b aria-hidden="true">↗</b></a>)}</div></details>
       {communityEnabled&&<section id="community"><CountryCommunity country="tansania"/></section>}
     </div></div>
   </main><Footer/></>
 }
-export function ZanzibarPreview(){
+function ZanzibarPreview(){
   return <><Header/><main className="th-country et-country cw-country tz-country tz-zanzibar">
     <Bread name="SANSIBAR"/>
     <header className="th-hero et-hero"><div className="th-hero-copy"><p className="th-eyebrow">LÄNDERKOMPASS · IN VORBEREITUNG</p><h1>SANSIBAR<span>.</span></h1><p className="th-hero-deck">Eigene Liga, eigener Fußballverband und ein kurzer Weg aufs tansanische Festland. Unser ausführlicher Guide folgt.</p></div><Photo id="ferryhall" hero/></header>
@@ -79,3 +82,13 @@ export function ZanzibarPreview(){
     <section className="th-chapter et-chapter tz-preview-link"><h2>Schon jetzt: Tansania.</h2><p className="th-lead">Einreise, Mobile Money, Fähre und die großen Vereine in Dar es Salaam erklären wir im Festland-Guide. Zu Sansibar folgen unsere Erfahrungen mit der örtlichen Liga, Dala-Dalas und den Wegen von den Strandorten.</p><Link className="et-story-card" href="/laender/tansania"><img src={imageUrl(guide.photos.sky.url,760,82)} alt={guide.photos.sky.alt} loading="lazy"/><div><span className="et-story-label">LÄNDERKOMPASS · TANSANIA</span><strong>Fußball in Dar es Salaam</strong><p>Spielpläne, Tickets, Fähren und Reisetipps.</p><span className="et-story-action">ZUM TANSANIA-GUIDE ↗</span></div></Link></section>
   </main><Footer/></>
 }
+
+  return {Page:TanzaniaEditorialPage,ZanzibarPreview}
+}
+
+export default async function TanzaniaEditorialPage(props){
+  const guide=await readGuide('tanzaniaEditorialSettings',baseGuide)
+  const {Page}=createPage(guide)
+  return <Page {...props}/>
+}
+export const {ZanzibarPreview}=createPage(baseGuide)

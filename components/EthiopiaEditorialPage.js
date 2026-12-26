@@ -1,3 +1,4 @@
+import {GuideNav,GuideImage} from './GuideTools'
 import Link from 'next/link'
 import Header from './Header'
 import Footer from './Footer'
@@ -24,7 +25,7 @@ function ArticleCard({slot,article,photo}){
 function Photo({photo,wide=true}){
  if(!photo?.url||photo.hidden)return null
  const format=photo.format||(wide?'landscape':'original')
- return <figure className={'th-photo et-config-photo et-format-'+format+(photo.width==='full'?' et-photo-full':'')}><a href={photo.url} target="_blank" rel="noopener noreferrer" aria-label={(photo.alt||'Foto')+' in Originalgröße öffnen'}><img src={guideImageSrc(photo,wide?1800:1100)} style={{objectPosition:guideImagePosition(photo),...(photo.maxHeight?{maxHeight:photo.maxHeight}: {})}} alt={photo.alt||''} loading="lazy" decoding="async"/></a>{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>
+ return <figure className={'th-photo et-config-photo et-format-'+format+(photo.width==='full'?' et-photo-full':'')}><GuideImage original={photo.url} src={guideImageSrc(photo,wide?1800:1100)} style={{objectPosition:guideImagePosition(photo),...(photo.maxHeight?{maxHeight:photo.maxHeight}: {})}} alt={photo.alt||''} loading="lazy" decoding="async"/>{photo.caption&&<figcaption>{photo.caption}</figcaption>}</figure>
 }
 function Block({block,photo}){
  const links=(block.links||[]).filter(l=>l.url)
@@ -63,11 +64,11 @@ export default function EthiopiaEditorialPage({settings,articles=[],communityEna
  const essentials=Array.isArray(g.essentials)&&g.essentials.length?g.essentials:d.essentials
  return <><Header/><main className="th-country et-country">
  <nav className="th-breadcrumb" aria-label="Brotkrumennavigation"><Link href="/laender">LÄNDERKOMPASS</Link><span>/</span><span>AFRIKA</span><span>/</span><strong>ÄTHIOPIEN</strong><i/><span>GUIDE 03</span></nav>
- <header className={'th-hero et-hero'+(!hero?.url?' et-no-hero':'')}><div className="th-hero-copy"><p className="th-eyebrow">STADIEN · FANKULTUR · OSTAFRIKA</p><h1>{g.title}<span>.</span></h1><p className="th-hero-deck">{g.deck}</p><div className="th-hero-meta"><span>GROUNDHOPPING-GUIDE</span><span>STAND {reviewed}</span></div></div>{hero?.url&&<figure className="th-hero-photo et-hero-photo"><img src={guideImageSrc(hero,1800)} style={{objectPosition:guideImagePosition(hero)}} alt={hero.alt||''} fetchPriority="high"/>{hero.caption&&<figcaption>{hero.caption}</figcaption>}</figure>}</header>
+ <header className={'th-hero et-hero'+(!hero?.url?' et-no-hero':'')}><div className="th-hero-copy"><p className="th-eyebrow">STADIEN · FANKULTUR · OSTAFRIKA</p><h1>{g.title}<span>.</span></h1><p className="th-hero-deck">{g.deck}</p><div className="th-hero-meta"><span>GROUNDHOPPING-GUIDE</span><span>STAND {reviewed}</span></div></div>{hero?.url&&<figure className="th-hero-photo et-hero-photo"><GuideImage original={hero.url} src={guideImageSrc(hero,1800)} style={{objectPosition:guideImagePosition(hero)}} alt={hero.alt||''} fetchPriority="high"/>{hero.caption&&<figcaption>{hero.caption}</figcaption>}</figure>}</header>
  <div className="th-facts"><div><span>FUSSBALLVERBAND</span><strong>EFF</strong><small>Äthiopien</small></div><div><span>WÄHRUNG</span><strong>Birr · ETB</strong><small>Bargeld für kleine Ausgaben</small></div><div><span>STOPOVER MIT ETHIOPIAN AIRLINES</span><strong>8 bis 24 Stunden</strong><small>Bei berechtigter Verbindung</small></div><div><span>SPIELMONATE</span><strong><a href="#saison">{g.leagueSeason?.factWindow||'Okt–Jun'}</a></strong><small>September / Juli je nach Saison</small></div></div>
  <section className="th-intro et-intro"><h2>{g.introTitle}</h2><div><p>{g.intro}</p></div></section>
  <section className="et-overview" aria-label="Reiseplanung auf einen Blick"><p className="th-eyebrow">AUF EINEN BLICK</p><div className="et-overview-grid">{essentials.map(e=><a key={e._key} href={'#'+e.target}><span><Icon kind={e._key}/>{e.label}</span><strong>{e.title}</strong><p>{e.text}</p><b aria-hidden="true">↓</b></a>)}</div></section>
- <div className="th-content-layout"><nav className="th-sticky-nav" aria-label="Inhaltsverzeichnis"><strong>DIREKT ZUM THEMA</strong>{sections.map((s,i)=><a key={s._key} href={'#'+s._key}><span>{String(i+1).padStart(2,'0')}</span> {s.label}</a>)}{communityEnabled&&<a href="#community">Community</a>}</nav>
+ <div className="th-content-layout"><GuideNav className="th-sticky-nav">{sections.map((s,i)=><a key={s._key} href={'#'+s._key}><span>{String(i+1).padStart(2,'0')}</span> {s.label}</a>)}{communityEnabled&&<a href="#community">Community</a>}</GuideNav>
  <div className="th-chapters">{layouts.map(({section:s,photos,blockPhotos},i)=>{
  const sectionSlots=resolved.filter(slot=>slot.section===s._key)
  const leadPhoto=photos[0]?.width==='half'?photos[0]:null

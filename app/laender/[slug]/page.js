@@ -1,3 +1,4 @@
+import {GuideNav,GuideImage} from '../../../components/GuideTools'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {PortableText} from '@portabletext/react'
@@ -24,6 +25,7 @@ import '../../laenderkompass.css'
 import '../../ethiopia-editorial.css'
 import '../../curacao.css'
 import '../../tanzania-editorial.css'
+import '../../guide-tools.css'
 
 // Public content has no request-specific data. Render new slugs on first visit,
 // then reuse the rendered page until its hourly ISR refresh.
@@ -31,7 +33,7 @@ export const revalidate = 3600
 export const dynamic = 'force-static'
 export function generateStaticParams(){ return [] }
 const topics = {tickets:['🎟️','Fußball & Tickets'],fanszenen:['🔥','Fanszenen & Spiele'],einreise:['✈️','Anreise & Einreise'],verkehr:['🚆','Verkehr vor Ort'],tipps:['💡','Tipps & Tricks'],weiteres:['📌','Weitere Informationen']}
-const portableComponents = {types:{image:({value})=>value?.src?<figure className="country-inline-image"><img src={imageUrl(value.src,1400,82)} alt={value.alt||''} loading="lazy"/>{value.caption&&<figcaption>{value.caption}</figcaption>}</figure>:null}}
+const portableComponents = {types:{image:({value})=>value?.src?<figure className="country-inline-image"><GuideImage original={value.src} src={imageUrl(value.src,1400,82)} alt={value.alt||''} loading="lazy"/>{value.caption&&<figcaption>{value.caption}</figcaption>}</figure>:null}}
 
 function countryMetadata(slug,name,description,hero,alt){
   const title=(['curacao','bonaire'].includes(slug)?'Groundhopping auf ':'Groundhopping in ')+name+' – Länderkompass'
@@ -96,7 +98,7 @@ export default async function CountryPage({params}) {
       {country.intro?.length>0&&<div className="country-guide-intro"><PortableText value={country.intro} components={portableComponents}/></div>}
       {country.leagueSeason&&<LeagueSeasonCalendar data={country.leagueSeason}/>}
       {country.essentials?.length>0&&<section className="country-essentials"><h2>AUF EINEN BLICK</h2><ul>{country.essentials.map((item,i)=><li key={i}>{item}</li>)}</ul></section>}
-      {sections.length>0&&<nav className="country-topic-nav" aria-label="Themen"><strong>DIREKT ZUM THEMA</strong><div>{sections.map((s,i)=><a href={'#thema-'+i} key={i}>{topics[s.topic]?.[0]||'•'} {s.heading||topics[s.topic]?.[1]||'Mehr erfahren'} ↓</a>)}</div></nav>}
+      {sections.length>0&&<GuideNav className="country-topic-nav"><div>{sections.map((s,i)=><a href={'#thema-'+i} key={i}>{topics[s.topic]?.[0]||'•'} {s.heading||topics[s.topic]?.[1]||'Mehr erfahren'} ↓</a>)}</div></GuideNav>}
       <div className="country-section-grid">{sections.map((section,i)=>{
         const accordion=section.presentation==='accordion'
         const inner=<><div className="country-topic-body">

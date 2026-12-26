@@ -1,3 +1,5 @@
+import {readGuide} from '../lib/readGuide'
+import {GuideNav,GuideImage} from './GuideTools'
 import Link from 'next/link'
 import Header from './Header'
 import Footer from './Footer'
@@ -5,16 +7,17 @@ import CountryCommunity from './CountryCommunity'
 import CuracaoClock from './CuracaoClock'
 import LeagueSeasonCalendar from './LeagueSeasonCalendar'
 import CuracaoBusRoutes from './CuracaoBusRoutes'
-import guide from '../lib/curacaoContent.json'
+import baseGuide from '../lib/curacaoContent.json'
 import bonaireGuide from '../lib/bonaireContent.json'
 import {imageUrl} from '../lib/imageUrl'
 
+function createPage(guide){
 function Photo({id}){
   const {url,alt,caption} = guide.photos[id]
   const hero = id==='city'
-  const img = <img src={url} alt={alt} loading={hero?'eager':'lazy'} decoding="async" width={hero?1672:2048} height={hero?941:1536}/>
+  const img=<GuideImage original={url} src={imageUrl(url,hero?1600:1400)} alt={alt} loading={hero?'eager':'lazy'} decoding="async" width={hero?1672:2048} height={hero?941:1536}/>
   return <figure className={hero?'th-hero-photo et-hero-photo':'th-photo et-config-photo et-format-original'}>
-    {hero ? img : <a href={url} target="_blank" rel="noopener noreferrer" aria-label={alt+' In Originalgröße öffnen'}>{img}</a>}
+    {img}
     <figcaption>{caption}</figcaption>
   </figure>
 }
@@ -76,7 +79,7 @@ function Block({block}){
   return <div className="et-block" id={anchor||undefined}>{content}</div>
 }
 
-export default function CuracaoEditorialPage({communityEnabled}){
+function CuracaoEditorialPage({communityEnabled}){
   return <><Header/><main className="th-country et-country cw-country">
     <nav className="th-breadcrumb" aria-label="Länderkompass"><Link href="/laender">LÄNDERKOMPASS</Link><span>/</span><span>KARIBIK</span><span>/</span><strong>CURAÇAO</strong><i/></nav>
     <header className="th-hero et-hero">
@@ -99,10 +102,10 @@ export default function CuracaoEditorialPage({communityEnabled}){
       )}</div>
     </section>
     <div className="th-content-layout">
-      <nav className="th-sticky-nav" aria-label="Kapitel"><strong>DIREKT ZUM THEMA</strong>
+      <GuideNav className="th-sticky-nav">
         {guide.sections.map(s=><a key={s.id} href={'#'+s.id}><span>{s.n}</span> {s.label}</a>)}
         {communityEnabled&&<a href="#community">Community</a>}
-      </nav>
+      </GuideNav>
       <div className="th-chapters">
         {guide.sections.map(s=><section className="th-chapter et-chapter" key={s.id} id={s.id}>
           <span className="th-chapter-number">{s.n} / {s.label.toUpperCase()}</span><h2>{s.title}</h2><p className="th-lead">{s.lead}</p>
@@ -116,3 +119,13 @@ export default function CuracaoEditorialPage({communityEnabled}){
     </div>
   </main><Footer/></>
 }
+
+  return {Page:CuracaoEditorialPage}
+}
+
+export default async function CuracaoEditorialPage(props){
+  const guide=await readGuide('curacaoEditorialSettings',baseGuide)
+  const {Page}=createPage(guide)
+  return <Page {...props}/>
+}
+

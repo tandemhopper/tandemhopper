@@ -18,6 +18,7 @@ export default function LeagueSeasonCalendar({data}) {
       {data.checkedAt&&<span className="th-season-checked">GEPRÜFT {formatDate(data.checkedAt)}</span>}
     </div>
     {data.lead&&<p className="th-season-lead">{data.lead}</p>}
+    {(primary.size>0||fringe.size>0)&&<>
     <div className="th-season-month-grid" role="img" aria-label={monthsLabel}>
       {MONTHS.map((month,i)=>{
         const m=i+1
@@ -28,6 +29,7 @@ export default function LeagueSeasonCalendar({data}) {
       })}
     </div>
     <div className="th-season-key"><span><i className="th-season-key-main"/> Typischer Spielmonat</span><span><i className="th-season-key-edge"/> Je nach Saison</span><span><i className="th-season-key-off"/> Meist keine Erstligaspiele</span></div>
+    </> }
     {data.nextSeasonNote&&<p className="th-season-warning"><strong>FÜR DIE REISEPLANUNG:</strong> {data.nextSeasonNote}</p>}
     {data.history?.length>0&&<details className="th-season-history">
       <summary>SPIELZEITEN DER VERGANGENEN JAHRE <span aria-hidden="true">+</span></summary>

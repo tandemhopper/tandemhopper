@@ -2,8 +2,8 @@ import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 
 export const metadata = {
-  title: 'Datenschutz',
-  description: 'Datenschutzhinweise für Tandemhopper.',
+  title: 'Impressum & Datenschutz',
+  description: 'Betreiberangaben und Datenschutzhinweise für Tandemhopper.',
   alternates: { canonical: '/datenschutz' },
   robots: { index: false, follow: true },
 }
@@ -11,14 +11,14 @@ export const metadata = {
 export default function Datenschutz(){
   return <><Header/><main className="legal-page">
     <p className="eyebrow">RECHTLICHES</p>
-    <h1>DATENSCHUTZ</h1>
-    <p className="legal-intro">Hier erklären wir möglichst verständlich, welche technischen Daten beim Besuch von Tandemhopper anfallen und wofür sie genutzt werden. Stand: 17. Dezember 2026.</p>
+    <h1>IMPRESSUM &amp; DATENSCHUTZ</h1>
+    <p className="legal-intro">Hier erklären wir möglichst verständlich, welche technischen Daten beim Besuch von Tandemhopper anfallen und wofür sie genutzt werden. Stand: 26. Dezember 2026.</p>
 
     <section>
-      <h2>1. Verantwortlicher</h2>
-      <p><strong>Tandemhopper</strong><br/>Rappardstraat 30-8<br/>6822 CX Arnhem<br/>Niederlande</p>
+      <h2>1. Anbieter und Verantwortlicher</h2>
+      <p><strong>Buitenspiel Media</strong><br/>Rappardstraat 30-8<br/>6822 CX Arnhem<br/>Niederlande</p>
       <p>E-Mail: <a href="mailto:kontakt@tandemhopper.de">kontakt@tandemhopper.de</a><br/>Datenschutzanfragen: <a href="mailto:datenschutz@tandemhopper.de">datenschutz@tandemhopper.de</a></p>
-      <p className="legal-note">Tandemhopper wird derzeit als nicht-kommerzielles redaktionelles Hobbyprojekt betrieben. Eine KVK- oder Umsatzsteuerangabe besteht derzeit nicht.</p>
+      <p className="legal-note">Tandemhopper ist ein redaktionelles Angebot von Buitenspiel Media.</p>
     </section>
 
     <section>

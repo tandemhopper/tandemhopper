@@ -3,7 +3,7 @@ const host = process.env.CALENDAR_BASE_URL || 'http://127.0.0.1:3000'
 
 async function main() {
   const browser = await chromium.launch({args: ['--no-sandbox']})
-  const context = await browser.newContext({ignoreHTTPSErrors: true})
+  const context = await browser.newContext()
   const page = await context.newPage()
   const errors = []
   const detailRequests = []
@@ -14,6 +14,12 @@ async function main() {
     const response = await page.goto(host + '/kalender', {waitUntil: 'domcontentloaded', timeout: 60000})
     if (response.status() !== 200) throw new Error('Calendar returned ' + response.status())
     const card = page.locator('.calendar-match').filter({has: page.locator('a[href*="?spiel="]')}).first()
+    await page.locator('.calendar-explorer').waitFor({timeout: 30000})
+    let viewName = 'KOMMENDE SPIELE'
+    if (!await card.count()) {
+      viewName = 'SPIELARCHIV'
+      await page.getByRole('button', {name: viewName}).click()
+    }
     await card.waitFor({timeout: 30000})
     await page.waitForTimeout(1500)
     const before = detailRequests.length
@@ -35,7 +41,7 @@ async function main() {
     if (detailRequests.length !== 1) throw new Error('Expected exactly one detail request')
     await dialog.getByRole('button', {name: 'Details schließen'}).click()
 
-    await page.getByRole('button', {name: 'KOMMENDE SPIELE'}).click()
+    await page.getByRole('button', {name: viewName}).click()
     const query = heading.split(' – ')[0]
     await page.locator('input[type="search"]').fill(query)
     if (!await page.getByRole('heading', {name: heading, exact: true}).count()) throw new Error('Search result missing')
@@ -46,6 +52,7 @@ async function main() {
     await directDialog.getByText('WARUM INTERESSANT?').waitFor({timeout: 30000})
     if (!(await directDialog.innerText()).includes(heading)) throw new Error('Direct link opened wrong match')
     await directDialog.getByRole('button', {name: 'Details schließen'}).click()
+    if (viewName === 'SPIELARCHIV') await page.getByRole('button', {name: viewName}).click()
 
     await page.route('**/api/calendar-match?*', route => route.fulfill({status: 503, body: 'unavailable'}))
     const first = page.locator('.calendar-match a[href*="?spiel="]').first()

@@ -32,7 +32,7 @@ function formatSchedule(match) {
   return [formatDate(match.matchDate), match.kickoffTime].filter(Boolean).join(' · ')
 }
 
-export default function MatchDetails({match, onClose, archived=false, guide=null}) {
+export default function MatchDetails({match, onClose, archived=false, guide=null, detailsStatus='ready', onRetry}) {
   const closeButtonRef = useRef(null)
 
   useEffect(() => {
@@ -59,7 +59,7 @@ export default function MatchDetails({match, onClose, archived=false, guide=null
       document.body.style.overflow = previousOverflow
       previousFocus?.focus?.()
     }
-  }, [match, onClose])
+  }, [match?._id, onClose])
 
   if (!match) return null
 
@@ -97,6 +97,13 @@ export default function MatchDetails({match, onClose, archived=false, guide=null
         {archived&&<p className="portal-calendar-note">Dieser Spieltipp stammt aus dem Archiv. Termin und Reiseinfos entsprechen dem damaligen Stand; ob das Spiel stattgefunden hat, ist damit nicht bestätigt.</p>}
         {categories.length ? <div className="calendar-tags calendar-detail-tags">{categories.map((category) => <span key={category}>{category}</span>)}</div> : null}
 
+        {detailsStatus === 'loading' && <p className="calendar-detail-section" role="status">Spieldetails werden geladen …</p>}
+        {detailsStatus === 'error' && <section className="calendar-detail-section" role="alert">
+          <p>Die ausführlichen Spieldetails konnten gerade nicht geladen werden.</p>
+          <p>{match.shortDescription}</p>
+          <button type="button" onClick={onRetry}>Erneut versuchen</button>
+        </section>}
+        {detailsStatus === 'ready' && <>
         <section className="calendar-detail-section">
           <p className="eyebrow">WARUM INTERESSANT?</p>
           <p>{match.background || match.shortDescription}</p>
@@ -118,6 +125,7 @@ export default function MatchDetails({match, onClose, archived=false, guide=null
         ) : null}
 
         {match.lastChecked ? <p className="calendar-detail-check">Zuletzt überprüft: {formatDate(match.lastChecked)}</p> : null}
+        </>}
         {guide&&<Link className="calendar-detail-link" href={'/laender/'+guide.slug}>{guide.title} · Länderkompass →</Link>}
         <Link className="calendar-detail-link" href="/flugfinder">Flugfinder →</Link>
         {match.article?.slug ? <Link className="calendar-detail-link" href={`/geschichten/${match.article.slug}`}>Zum Artikel →</Link> : null}
@@ -125,3 +133,4 @@ export default function MatchDetails({match, onClose, archived=false, guide=null
     </div>
   )
 }
+

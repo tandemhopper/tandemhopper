@@ -89,10 +89,10 @@ function MatchCard({match, onOpen, archived=false, saved=false, onSave, guides})
       <div className="calendar-match-foot">
         {match.stadium ? <span>{match.stadium}</span> : <span />}
         <div className="calendar-match-links">
-          {guide&&<Link href={'/laender/'+guide.slug}>Länderkompass →</Link>}
+          {guide&&<Link href={'/laender/'+guide.slug} prefetch={false}>Länderkompass →</Link>}
           <button type="button" className="portal-save" aria-pressed={saved} onClick={()=>onSave(match._id)}><svg viewBox="0 0 20 20" aria-hidden="true" fill={saved?'currentColor':'none'} stroke="currentColor" strokeWidth="1.5"><path d="M5 3h10v14l-5-3-5 3Z"/></svg>{saved?'Gemerkt':'Merken'}</button>
-          {match.article?.slug ? <Link href={`/geschichten/${match.article.slug}`}>Artikel →</Link> : null}
-          <Link href={`/kalender?spiel=${encodeURIComponent(match._id)}`} onClick={openDetails}>Details →</Link>
+          {match.article?.slug ? <Link href={`/geschichten/${match.article.slug}`} prefetch={false}>Artikel →</Link> : null}
+          <Link href={`/kalender?spiel=${encodeURIComponent(match._id)}`} prefetch={false} onClick={openDetails}>Details →</Link>
         </div>
       </div>
     </article>
@@ -169,6 +169,8 @@ export default function CalendarExplorer({matches: regularMatches = [],guides=[]
   const [region, setRegion] = useState('')
   const [onlyHighlights, setOnlyHighlights] = useState(false)
   const [activeMatch, setActiveMatch] = useState(null)
+  const [detailResult, setDetailResult] = useState({id: null, status: 'idle', data: null})
+  const [detailRetry, setDetailRetry] = useState(0)
   const [view,setView]=useState('upcoming')
   const [query,setQuery]=useState('')
   const [season,setSeason]=useState('')
@@ -219,6 +221,33 @@ export default function CalendarExplorer({matches: regularMatches = [],guides=[]
     window.history.replaceState({}, '', url)
     setActiveMatch(null)
   }, [])
+
+  useEffect(() => {
+    const id = activeMatch?._id
+    if (!id || activeMatch.eventType === 'groundhop') return undefined
+
+    const controller = new AbortController()
+    let active = true
+    setDetailResult({id, status: 'loading', data: null})
+    fetch(`/api/calendar-match?id=${encodeURIComponent(id)}`, {signal: controller.signal})
+      .then(response => {
+        if (!response.ok) throw new Error('Spieldetails nicht verfügbar')
+        return response.json()
+      })
+      .then(data => {
+        if (data._id !== id) throw new Error('Falsche Spieldetails')
+        if (active) setDetailResult({id, status: 'ready', data})
+      })
+      .catch(error => {
+        if (active && error.name !== 'AbortError') setDetailResult({id, status: 'error', data: null})
+      })
+    return () => {active = false; controller.abort()}
+  }, [activeMatch?._id, activeMatch?.eventType, detailRetry])
+
+  const detailsStatus = activeMatch?.eventType === 'groundhop' ? 'ready'
+    : detailResult.id === activeMatch?._id ? detailResult.status : 'loading'
+  const displayMatch = activeMatch && detailsStatus === 'ready' && detailResult.id === activeMatch._id
+    ? {...activeMatch, ...detailResult.data} : activeMatch
 
   const switchView=next=>{
     const url=new URL(window.location.href)
@@ -362,7 +391,8 @@ export default function CalendarExplorer({matches: regularMatches = [],guides=[]
           {(category || region || onlyHighlights || query || season || country || weekendOnly) && <button type="button" onClick={resetFilters}>Alle Spieltipps anzeigen →</button>}
         </div>
       )}
-      <MatchDetails match={activeMatch} onClose={closeDetails} archived={activeMatch?isPast(activeMatch):false} guide={activeMatch?findGuide(activeMatch.country,guides):null} />
+      <MatchDetails match={displayMatch} detailsStatus={detailsStatus} onRetry={()=>setDetailRetry(value=>value+1)} onClose={closeDetails} archived={activeMatch?isPast(activeMatch):false} guide={activeMatch?findGuide(activeMatch.country,guides):null} />
     </section>
   )
 }
+

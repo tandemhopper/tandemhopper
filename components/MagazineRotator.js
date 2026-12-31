@@ -38,7 +38,7 @@ export default function MagazineRotator({items}){
     return ()=>clearTimeout(timer)
   },[active,count,running])
 
-  if(!count)return null
+  if(!count)return <Link className="magazine-archive-link" href="/geschichten">ALLE GESCHICHTEN <span aria-hidden="true">→</span></Link>
   return <div ref={root} className="magazine-grid magazine-rotator" aria-label="Die neuesten Beiträge"
     onFocusCapture={event=>setFocus(event.target.matches(':focus-visible'))}
     onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocus(false)}}>
@@ -59,6 +59,7 @@ export default function MagazineRotator({items}){
           {active===i&&running&&<span key={i} className="magazine-progress" aria-hidden="true"/>}
         </div>)}
       </div>
+      <Link className="magazine-archive-link" href="/geschichten">ALLE GESCHICHTEN <span aria-hidden="true">→</span></Link>
     </div>
   </div>
 }

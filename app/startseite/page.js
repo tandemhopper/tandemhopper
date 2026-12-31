@@ -96,7 +96,7 @@ export default async function Home(){
 
   return <><Header/><main className="portal-home">
     <section className="magazine-front" aria-labelledby="magazine-title">
-      <div className="magazine-heading"><div><p className="eyebrow">TANDEMHOPPER · MAGAZIN</p><h1 id="magazine-title">BERICHTE & NEWS</h1></div><Link href="/geschichten">ALLE GESCHICHTEN →</Link></div>
+      <h1 id="magazine-title" className="magazine-page-title">Berichte &amp; News</h1>
       <MagazineRotator key={items.map(a=>a.slug).join('|')} items={items}/>
     </section>
     <WeekendTips matches={matches}/>

@@ -787,3 +787,79 @@
 .entry-report-links>a>span{color:#f18a7e}
 @media(max-width:600px){.entry-menu-panel .entry-report-menu>summary{font-size:21px;padding:12px 0}}
 @media(prefers-reduced-motion:reduce){.entry-hub a,.entry-hub-arrow{transition:none!important}}
+
+
+/* Compact magazine front: keep the actual stories in the first viewport. */
+.magazine-page-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
+.portal-home .magazine-front{padding-top:clamp(12px,1.5vh,20px)}
+.portal-home .magazine-rotator{align-items:start;gap:clamp(14px,1.65vw,24px)}
+.portal-home .magazine-stage .magazine-lead-image{aspect-ratio:16/9}
+.portal-home .magazine-stage .magazine-lead-copy{padding:14px clamp(14px,1.6vw,22px) 16px}
+.portal-home .magazine-stage .magazine-lead h2{margin:6px 0 8px;max-width:100%}
+.portal-home .magazine-lead-more{padding-top:10px}
+.portal-home .magazine-rail{gap:6px}
+.portal-home .magazine-rail-head{min-height:28px;gap:8px}
+.portal-home .magazine-auto{min-height:28px;padding-block:4px}
+.portal-home .magazine-rail .magazine-secondary{grid-template-rows:none;grid-auto-rows:auto;gap:6px;flex:none}
+.portal-home .magazine-row .magazine-small{padding:6px 8px;gap:10px}
+.portal-home .magazine-small-copy{gap:3px;align-content:center}
+.portal-home .magazine-small-copy .eyebrow{margin:0;line-height:1.15}
+.portal-home .magazine-small-copy time{line-height:1.15}
+.magazine-archive-link{display:flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--red);font:800 15px/1.2 var(--cond);min-height:30px;align-self:flex-end}
+.magazine-archive-link:hover{text-decoration:underline;text-underline-offset:3px}
+.magazine-archive-link:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.magazine-archive-link span{font-size:20px;line-height:1}
+@media(min-width:901px){
+ .portal-home{--site-page-gutter:clamp(20px,2.1vw,36px);--site-page-max:1680px}
+ .site-header:has(+.portal-home){--site-page-gutter:clamp(20px,2.1vw,36px);--site-page-max:1680px}
+ .portal-home .magazine-rotator{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+ .portal-home .magazine-stage .magazine-lead-image{height:clamp(210px,43vh,445px);height:clamp(210px,43svh,445px);max-height:none;aspect-ratio:auto}
+ .portal-home .magazine-stage .magazine-lead h2{font-size:clamp(30px,3.2vw,49px)}
+ .portal-home .magazine-stage .magazine-lead p{font-size:clamp(14px,1.05vw,16px);line-height:1.45}
+ .portal-home .magazine-row .magazine-small{grid-template-columns:minmax(0,clamp(84px,8.2vw,134px)) minmax(0,1fr)}
+ .portal-home .magazine-thumb{height:clamp(56px,10.5vh,92px);height:clamp(56px,10.5svh,92px);aspect-ratio:auto;max-width:none}
+ .portal-home .magazine-small-copy strong{font-size:clamp(19px,1.55vw,26px);line-height:1.04}
+}
+@media(min-width:901px) and (max-height:720px){
+ .portal-home .magazine-stage .magazine-lead-image{height:clamp(190px,42vh,305px);height:clamp(190px,42svh,305px)}
+ .portal-home .magazine-stage .magazine-lead-copy{padding-block:11px 12px}
+ .portal-home .magazine-row .magazine-small{padding-block:5px}
+ .portal-home .magazine-small-copy strong{font-size:clamp(18px,1.45vw,23px)}
+ .portal-home .magazine-rail .magazine-secondary{gap:5px}
+}
+@media(max-width:900px){
+ .portal-home .magazine-rotator{gap:15px}
+ .portal-home .magazine-row .magazine-small{grid-template-columns:minmax(0,clamp(80px,23vw,120px)) minmax(0,1fr);padding:7px;gap:10px}
+ .portal-home .magazine-thumb{aspect-ratio:4/3;max-width:none}
+}
+@media(max-width:760px){
+ .portal-home .magazine-front{padding-top:12px}
+ .portal-home .magazine-stage .magazine-lead h2{font-size:clamp(28px,6.8vw,40px)}
+ .portal-home .magazine-small-copy strong{font-size:clamp(18px,4.7vw,23px)}
+}
+/* Give the shorter navigation the room it deserves, without a taller masthead. */
+@media(min-width:1200px){
+ .site-header .main-nav{font-size:clamp(22px,1.55vw,26px);gap:clamp(12px,1.2vw,21px)}
+ .site-header .main-nav .nav-reports-toggle{font-size:inherit}
+}
+@media(min-width:1250px){
+ .site-header,.site-header:has(+.portal-home){grid-template-columns:max-content minmax(0,1fr) max-content;grid-template-rows:auto;gap:clamp(12px,1.15vw,18px)}
+ .site-header .brand{grid-column:1;grid-row:1}
+ .site-header .main-nav{grid-column:2;grid-row:1;justify-content:center;min-width:0}
+ .site-header .social-nav{grid-column:3;grid-row:1}
+ .site-header:has(+.portal-home){min-height:88px;height:auto;padding-block:8px}
+ .site-header:has(+.portal-home) .brand-mark{height:60px}
+}
+@media(min-width:1250px) and (max-width:1399px){
+ .site-header .brand-mark{width:60px}
+ .site-header .brand-copy strong{font-size:32px}
+ .site-header .main-nav{font-size:22px;gap:12px}
+}
+@media(min-width:1400px){
+ .site-header .main-nav{font-size:clamp(23px,1.6vw,26px);gap:clamp(14px,1.2vw,21px)}
+}
+@media(min-width:1200px) and (max-width:1249px){
+ .site-header .main-nav{font-size:23px}
+ .site-header:has(+.portal-home){min-height:108px;padding-block:6px 0}
+ .site-header:has(+.portal-home) .brand-mark{height:51px}
+}

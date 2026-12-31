@@ -5,9 +5,10 @@ import {useEffect,useId,useRef,useState} from 'react'
 
 const items=[
  ['/startseite','BERICHTE'], ['/kalender','SPIELTIPPS'], ['/turnierkompass','TURNIERKOMPASS'],
- ['/laender','LÄNDERKOMPASS'], ['/flugfinder','FLUGFINDER'], ['/regionalliga-kompass','REGIONALLIGA-KOMPASS'], ['/ueber-uns','ÜBER UNS']
+ ['/laender','LÄNDER'], ['/flugfinder','FLUGFINDER'], ['/regionalliga-kompass','REGIONALLIGA-KOMPASS']
 ]
 const reportItems=[
+ ['/startseite','Berichte & News'],
  ['/geschichten','Alle Geschichten'],
  ['/geschichten?filter=spielbericht','Spielberichte'],
  ['/geschichten?filter=fankultur','Kurzmeldungen'],
@@ -38,11 +39,10 @@ export default function Navigation({className,staticMode=false}){
   const active=!staticMode&&(path===href||path.startsWith(href+'/')||(reports&&inArchive))
   if(href==='/regionalliga-kompass')return <Link key={href} href={href} prefetch={false} onClick={navigate} aria-label="Regionalliga-Kompass" aria-current={active?'page':undefined} className={active?'nav-active':undefined}>{desktop?'REGIONALLIGA':label}</Link>
   if(href==='/turnierkompass')return <Link key={href} href={href} prefetch={false} onClick={navigate} aria-label="Turnierkompass" aria-current={active?'page':undefined} className={active?'nav-active':undefined}>{desktop?'TURNIERE':label}</Link>
-  const link=<Link href={href} prefetch={false} onClick={navigate} aria-current={active&&path===href?'page':undefined} className={active?'nav-active':undefined}>{label}</Link>
   if(!reports)return <Link key={href} href={href} prefetch={false} onClick={navigate} aria-current={active?'page':undefined} className={active?'nav-active':undefined}>{label}</Link>
-  return <div key={href} className="nav-reports" ref={group} onPointerEnter={e=>{if(desktop&&e.pointerType==='mouse')setOpen(true)}} onPointerLeave={e=>{if(desktop&&e.pointerType==='mouse'&&!group.current?.contains(document.activeElement))setOpen(false)}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}} onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);toggle.current?.focus();e.stopPropagation()}}}>
-    <div className="nav-reports-main">{link}<button ref={toggle} type="button" className="nav-reports-toggle" aria-label="Untermenü Berichte" aria-expanded={open} aria-controls={menuId} onClick={()=>setOpen(v=>!v)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></button></div>
-    <div id={menuId} className="nav-reports-sub" hidden={!open}>{reportItems.map(([url,name])=><Link key={url} href={url} prefetch={false} onClick={navigate}>{name}<span aria-hidden="true">→</span></Link>)}</div>
+  return <div key={href} className="nav-reports" ref={group} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}} onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);toggle.current?.focus();e.stopPropagation()}}}>
+    <div className="nav-reports-main"><button ref={toggle} type="button" className={'nav-reports-toggle'+(active?' nav-active':'')} aria-expanded={open} aria-controls={menuId} onClick={()=>setOpen(v=>!v)}>{label}</button></div>
+    <div id={menuId} className="nav-reports-sub" hidden={!open}>{reportItems.map(([url,name])=><Link key={url} href={url} prefetch={false} onClick={navigate} aria-current={path===url?'page':undefined}>{name}<span aria-hidden="true">→</span></Link>)}</div>
   </div>
  })}<Link className="nav-search" href="/geschichten#suche" onClick={navigate} aria-label="Berichte suchen" title="Berichte suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5 5"/></svg><span>SUCHE</span></Link></nav>
 }

@@ -577,10 +577,8 @@
 .site-header:has(+.portal-home){z-index:45}
 .nav-reports{position:relative;min-width:0}
 .nav-reports-main{display:flex;align-items:center;gap:2px}
-.nav-reports-toggle{border:0;background:transparent;color:inherit;min-width:30px;min-height:44px;display:grid;place-items:center;cursor:pointer;padding:0}
-.nav-reports-toggle svg{width:15px;height:15px;transition:transform .18s ease}
-.nav-reports-toggle[aria-expanded=true]{color:var(--red)}
-.nav-reports-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.nav-reports-toggle{border:0;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;white-space:nowrap;min-height:48px;display:flex;align-items:center;cursor:pointer;padding:0;flex-shrink:0}
+.nav-reports-toggle:hover,.nav-reports-toggle.nav-active,.nav-reports-toggle[aria-expanded=true]{color:var(--red)}
 .nav-reports-toggle:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .nav-reports-sub[hidden]{display:none!important}
 .main-nav .nav-reports-sub{position:absolute;top:100%;left:0;min-width:210px;display:grid;background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);padding:6px 15px;box-shadow:0 12px 24px #00000014;z-index:60}
@@ -590,7 +588,7 @@
 .main-nav>.nav-reports .nav-reports-main>a,.main-nav>a{display:flex;align-items:center;min-height:48px}
 .mobile-nav .nav-reports-main{border-bottom:1px solid var(--line);justify-content:space-between}
 .mobile-nav .nav-reports-main>a{flex:1;border:0}
-.mobile-nav .nav-reports-toggle{min-width:44px;border-left:1px solid var(--line)}
+.mobile-nav .nav-reports-toggle{width:100%;min-height:44px;padding:13px 0;border:0;font:800 25px/.95 var(--cond)}
 .mobile-nav .nav-reports-sub{padding:0 0 0 16px;background:var(--paper)}
 .mobile-nav .nav-reports-sub>a{font:700 20px/1.2 var(--cond);padding:12px 14px}
 .mobile-menu-panel{max-height:calc(100dvh - 100px);overflow-y:auto}
@@ -613,7 +611,6 @@
  .site-header .main-nav{gap:clamp(10px,1.05vw,17px)}
 }
 @media(prefers-reduced-motion:no-preference){.nav-reports-sub:not([hidden]){animation:th-nav-in .16s ease-out both}@keyframes th-nav-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}}
-@media(prefers-reduced-motion:reduce){.nav-reports-toggle svg{transition:none}}
 
 /* Brand polish: shared title baseline, compact copy, stronger mobile identity. */
 .entry-center h1 .entry-motto-last{color:inherit;white-space:nowrap}

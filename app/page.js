@@ -14,15 +14,14 @@ export const metadata={
 
 const destinations=[
   {title:'Berichte & News',copy:'Spielberichte, Fankultur und aktuelle Meldungen.',href:'/startseite',icon:'news'},
-  {title:'Spieltipps',copy:'Derbys, besondere Grounds und unsere Empfehlungen.',href:'/kalender',icon:'calendar'},
+  {title:'Spieltipps',copy:'Derbys, besondere Spiele und Grounds.',href:'/kalender',icon:'calendar'},
   {title:'Turniere',copy:'Turniere und Endspiele weltweit',href:'/turnierkompass',icon:'tournament',menuTitle:'Turnierkompass'},
   {title:'Länder',copy:'Groundhopping-Guides und Tickets',href:'/laender',icon:'guide'},
-  {title:'Flüge',copy:'Direktflüge finden',href:'/flugfinder',icon:'flight',menuTitle:'Flugfinder'},
-  {title:'Regionalliga-Kompass',copy:'Staffeln einteilen und Auswärtsfahrten berechnen.',href:'/regionalliga-kompass',icon:'compass'},
+  {title:'Flugfinder',copy:'Direktflüge finden',href:'/flugfinder',icon:'flight'},
+  {title:'Regionalliga',copy:'Staffeln und Auswärtsfahrten',href:'/regionalliga-kompass',icon:'compass',menuTitle:'Regionalliga-Kompass'},
 ]
 const primary=destinations.slice(0,2)
-const travel=destinations.slice(2,5)
-const regional=destinations[5]
+const tools=destinations.slice(2)
 const reports=[
   ['/startseite','Berichte & News'],
   ['/geschichten','Alle Geschichten'],
@@ -67,27 +66,22 @@ export default async function Landing(){
         <div className="entry-brand"><img src="/tandem-logo" alt="" width="200" height="193"/><span>TANDEMHOPPER</span></div>
         <h1 id="entry-title">FUSSBALL. FANKULTUR. <span className="entry-motto-last">FERNWEH<span>.</span></span></h1>
       </div>
-      <div className="entry-destinations">
-        <p className="entry-destination-label"><span>WO SOLL’S HINGEHEN?</span></p>
+      <div className="entry-destinations entry-destinations-compact">
         <nav className="entry-hub" aria-label="Unsere Angebote">
-          {primary.map(item=><Link className="entry-hub-primary" key={item.href} href={item.href} prefetch={false}>
-            <EntryIcon type={item.icon}/>
-            <div><h2>{item.title}</h2><p>{item.copy}</p></div>
-            <span className="entry-hub-arrow" aria-hidden="true">↗</span>
-          </Link>)}
-          <section className="entry-hub-travel" aria-labelledby="entry-travel-title">
-            <h2 id="entry-travel-title">Deine nächste Tour</h2>
-            <div className="entry-hub-travel-links">{travel.map(item=><Link key={item.href} href={item.href} prefetch={false}>
+          <div className="entry-hub-main">
+            {primary.map(item=><Link className="entry-hub-primary" key={item.href} href={item.href} prefetch={false}>
               <EntryIcon type={item.icon}/>
-              <div className="entry-hub-travel-text"><strong>{item.title}</strong><span>{item.copy}</span></div>
+              <div><h2>{item.title}</h2><p>{item.copy}</p></div>
               <span className="entry-hub-arrow" aria-hidden="true">↗</span>
+            </Link>)}
+          </div>
+          <section className="entry-hub-tools" aria-labelledby="entry-tools-title">
+            <h2 id="entry-tools-title">Planung &amp; Tools</h2>
+            <div className="entry-hub-tool-grid">{tools.map(item=><Link className="entry-hub-tool" key={item.href} href={item.href} prefetch={false}>
+              <EntryIcon type={item.icon}/>
+              <div className="entry-hub-tool-copy"><strong>{item.title}</strong><span>{item.copy}</span></div>
             </Link>)}</div>
           </section>
-          <Link className="entry-hub-regional" href={regional.href} prefetch={false}>
-            <EntryIcon type={regional.icon}/>
-            <div><h2>{regional.title}</h2><p>{regional.copy}</p></div>
-            <span className="entry-hub-arrow" aria-hidden="true">↗</span>
-          </Link>
         </nav>
       </div>
       <div className="entry-bottom"><EntryPhotoCaption/><a className="entry-scroll" href="#projekt">DAS PROJEKT <span aria-hidden="true">↓</span></a></div>

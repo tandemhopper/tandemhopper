@@ -117,6 +117,7 @@ export default defineConfig({
               S.documentTypeListItem('countryComment').title('Community · Kommentare & Antworten'),
             ])),
             S.divider(),
+            S.documentTypeListItem('tournamentEvent').title('Turnierkompass · Turniere & Endspiele'),
             S.listItem()
               .title('Kalender')
               .child(
@@ -134,3 +135,4 @@ export default defineConfig({
   form: {components: {input: RootInput}},
   schema: {types: schemaTypes},
 })
+

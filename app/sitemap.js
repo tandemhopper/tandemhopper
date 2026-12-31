@@ -14,6 +14,7 @@ export default async function sitemap() {
     {url:`${siteUrl}/flugfinder`,changeFrequency:'weekly',priority:0.85},
     {url:`${siteUrl}/regionalliga-kompass`,changeFrequency:'weekly',priority:0.85},
     {url:`${siteUrl}/flugrouten`,changeFrequency:'monthly',priority:0.6},
+    {url: `${siteUrl}/turnierkompass`, changeFrequency:'daily',priority:0.85},
     {url: `${siteUrl}/kalender`, changeFrequency: 'daily', priority: 0.8},
     {url: `${siteUrl}/laender`, changeFrequency: 'monthly', priority: 0.85},
     {url: `${siteUrl}/ueber-uns`, changeFrequency: 'monthly', priority: 0.5},
@@ -31,3 +32,4 @@ export default async function sitemap() {
   if(!countryPages.some(page=>page.url===`${siteUrl}/laender/aethiopien`))countryPages.push({url:`${siteUrl}/laender/aethiopien`,changeFrequency:'monthly',priority:0.8});
   return [...staticPages, ...countryPages, ...articlePages];
 }
+

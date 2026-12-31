@@ -8,6 +8,7 @@ import {macauEditorialSettings} from './macauEditorialSettings'
 import {hongkongEditorialSettings} from './hongkongEditorialSettings'
 import {calendarCompetition} from './calendarCompetition'
 import {calendarMatch} from './calendarMatch'
+import {tournamentEvent} from './tournamentEvent'
 
 import {landingPageSettings} from './landingPageSettings'
 
@@ -19,4 +20,5 @@ import {ethiopiaEditorialSettings} from './ethiopiaEditorialSettings'
 
 import {countryPreviewSettings} from './countryPreviewSettings'
 
-export const schemaTypes = [...editorialGuides, countryPreviewSettings, ethiopiaEditorialSettings, destinationCoverSettings, clubBadge, article, landingPageSettings, flightRoutesSettings, calendarMatch, calendarCompetition, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]
+export const schemaTypes = [...editorialGuides, countryPreviewSettings, ethiopiaEditorialSettings, destinationCoverSettings, clubBadge, article, landingPageSettings, flightRoutesSettings, calendarMatch, calendarCompetition, tournamentEvent, countryGuide, macauEditorialSettings, hongkongEditorialSettings, leagueSeason, countryComment]
+

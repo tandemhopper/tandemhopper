@@ -83,6 +83,7 @@ function ToolIcon({type}){
   return <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {type==='calendar'&&<><rect x="4" y="7" width="24" height="22"/><path d="M4 13h24M10 3v7M22 3v7M9 18h4M9 23h4m5 0 3 3 5-7"/></>}
     {type==='guide'&&<><circle cx="16" cy="16" r="13"/><path d="M3 16h26M16 3c-9 7-9 19 0 26M16 3c9 7 9 19 0 26M6 9h20M6 23h20"/></>}
+    {type==='tournament'&&<><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M6 9h20M6 23h20"/><path d="m21 25 6-7 3 3-6 7-5 1z" fill="currentColor" stroke="none"/></>}
     {type==='flight'&&<path d="m15 3 4 9 9-5 2 2-7 8 3 9-2 2-7-8-7 4-2-2 6-7-3-10z"/>}
   </svg>
 }
@@ -118,8 +119,9 @@ export default async function Home(){
     <PopularArticles articles={articles}/>
     <section className="portal-planning magazine-planning" aria-labelledby="planning-title">
       <div className="portal-section-head"><h2 id="planning-title">DEINE NÄCHSTE TOUR</h2><Link href="/">ALLE TOOLS →</Link></div>
-      <div className="magazine-tools magazine-tools-four">
+      <div className="magazine-tools magazine-tools-five">
         <Link href="/kalender"><ToolIcon type="calendar"/><span><strong>SPIELTIPPS</strong><small>{upcoming>0?upcoming+' Spiele mit Datum':'Spiele, Derbys und besondere Grounds'}</small></span><i aria-hidden="true">→</i></Link>
+        <Link href="/turnierkompass" prefetch={false}><ToolIcon type="tournament"/><span><strong>TURNIERKOMPASS</strong><small>Turniere &amp; Endspiele weltweit</small></span><i aria-hidden="true">→</i></Link>
         <Link href="/laender"><ToolIcon type="guide"/><span><strong>LÄNDERKOMPASS</strong><small>Tickets, Stadien und Reisetipps</small></span><i aria-hidden="true">→</i></Link>
         <Link href="/flugfinder"><ToolIcon type="flight"/><span><strong>FLUGFINDER</strong><small>Passende Direktverbindungen</small></span><i aria-hidden="true">→</i></Link>
         <Link href="/regionalliga-kompass" prefetch={false}><KompassIcon/><span><strong>REGIONALLIGA-<wbr/>KOMPASS</strong><small>Staffeln und Auswärtsfahrten simulieren</small></span><i aria-hidden="true">→</i></Link>
@@ -127,3 +129,4 @@ export default async function Home(){
     </section>
   </main><Footer/></>
 }
+

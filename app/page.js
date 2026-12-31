@@ -17,7 +17,8 @@ const destinations=[
   {number:'02',title:'Spieltipps',copy:'Derbys, besondere Grounds und unsere Spieltipps.',href:'/kalender',icon:'calendar'},
   {number:'03',title:'Flugfinder',copy:'Direktflüge für deine nächste Fußballreise.',href:'/flugfinder',icon:'flight'},
   {number:'04',title:'Länderkompass',copy:'Groundhopping-Guides, Tickets und Reisetipps weltweit.',href:'/laender',icon:'guide'},
-  {number:'05',title:'Regionalliga-Kompass',copy:'Vier Staffeln bilden und Auswärtsfahrten berechnen.',href:'/regionalliga-kompass',icon:'compass'},
+  {number:'05',title:'Turnierkompass',copy:'Turniere und Endspiele weltweit. Plane deine Reisezeit.',href:'/turnierkompass',icon:'tournament'},
+  {number:'06',title:'Regionalliga-Kompass',copy:'Vier Staffeln bilden und Auswärtsfahrten berechnen.',href:'/regionalliga-kompass',icon:'compass'},
 ]
 
 function EntryIcon({type}){
@@ -25,6 +26,7 @@ function EntryIcon({type}){
   return <svg className={'entry-symbol entry-symbol-'+type} viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {type==='news'&&<><rect x="10" y="12" width="44" height="40"/><path d="M17 20h30M17 27h13v13H17zM36 28h11M36 34h11M36 40h11M17 46h30"/></>}
     {type==='calendar'&&<><rect x="10" y="15" width="44" height="39"/><path d="M10 26h44M21 10v10M43 10v10M20 33h5M31 33h5M42 33h5M20 42h5M31 42h5m5 1 3 3 5-7"/></>}
+    {type==='tournament'&&<><circle cx="32" cy="32" r="23"/><ellipse cx="32" cy="32" rx="11" ry="23"/><path d="M9 32h46M13 20h38M13 44h38"/><path d="m39 49 12-15 5 5-12 15-7 2z" fill="currentColor" stroke="none"/></>}
     {type==='flight'&&<><path d="M9 51c9-4 9-16 20-16s12 11 22 3" strokeDasharray="3 5"/><path d="m30 11 8 15 13-7 4 3-10 11 5 14-4 3-10-12-10 5-4-4 9-9-5-16z"/><circle cx="9" cy="51" r="3"/></>}
     {type==='guide'&&<><circle cx="32" cy="32" r="23"/><path d="M9 32h46M32 9c-17 11-17 35 0 46M32 9c17 11 17 35 0 46M13 20h38M13 44h38"/><path d="m32 18 5 14-5 14-5-14z" fill="currentColor" stroke="none"/></>}
   </svg>
@@ -55,7 +57,7 @@ export default async function Landing(){
       </div>
       <div className="entry-destinations">
         <p className="entry-destination-label"><span>WO SOLL’S HINGEHEN?</span></p>
-        <nav className="entry-options entry-options-five" aria-label="Unsere Angebote">
+        <nav className="entry-options entry-options-six" aria-label="Unsere Angebote">
           {destinations.map(item=><Link className={item.icon==='compass'?'entry-option entry-kompass':'entry-option'} key={item.href} href={item.href} prefetch={false}>
             <div className="entry-option-top"><span>{item.number}</span><EntryIcon type={item.icon}/></div>
             <h2>{item.title}</h2><p>{item.copy}</p>
@@ -81,3 +83,4 @@ export default async function Landing(){
     </section>
   </main>
 }
+

@@ -697,3 +697,24 @@
 @media(min-width:700px) and (max-width:1199px){
   .magazine-tools.magazine-tools-four{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Turnierkompass: six entry options and five planning tools. */
+.entry-options-six .entry-kompass{border-top-color:#e2594b}
+.entry-options-six .entry-kompass svg{color:#ffa18f}
+.entry-options-six .entry-option h2{overflow-wrap:anywhere;line-height:1.04}
+@media(min-width:1400px){
+  .entry-options-six{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .entry-options-six .entry-option{padding-inline:clamp(12px,1.15vw,19px)}
+  .entry-options-six .entry-option h2{font-size:clamp(22px,1.75vw,30px)}
+  .entry-options-six .entry-option-top svg{width:clamp(40px,3.8vw,58px)}
+  .site-header .main-nav{gap:clamp(6px,.65vw,12px);font-size:clamp(18px,1.32vw,22px)}
+}
+@media(min-width:850px) and (max-width:1399px){.entry-options-six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:849px){.entry-options-six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.entry-options-six .entry-option h2{font-size:clamp(17px,5.6vw,25px)}}
+@media(min-width:1400px){
+  .magazine-tools.magazine-tools-five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .magazine-tools-five strong{font-size:clamp(17px,1.4vw,23px)}
+}
+@media(min-width:700px) and (max-width:1399px){.magazine-tools.magazine-tools-five{grid-template-columns:repeat(2,minmax(0,1fr))}}

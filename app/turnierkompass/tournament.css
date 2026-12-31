@@ -239,3 +239,23 @@
 .tc-hosts{gap:4px 8px}
 .tc-host{gap:6px}
 @media(max-width:700px){.tc-intro h1{font-size:clamp(36px,8.5vw,63px)}.tc-intro p{font-size:14px}.tc-event-card .tc-event-button{min-height:0}}
+
+/* Compact photo cover, matching the Regionalliga tool without hiding the calendar. */
+.tc-page{min-width:0}
+.tc-page .destination-cover--tournament{min-height:0}
+.tc-page .destination-cover-inner{max-width:min(100%,1440px);padding:22px clamp(16px,4vw,68px)}
+.tc-page .destination-cover-copy{gap:7px;max-width:100%}
+.tc-page .destination-cover h1{font-size:clamp(38px,4.35vw,62px);line-height:1;overflow-wrap:anywhere}
+.tc-page .destination-cover h1>span{display:inline}
+.tc-page .destination-cover-description{font-size:16px;max-width:100ch;line-height:1.45}
+.tc-page .destination-cover-shade{background:linear-gradient(90deg,rgba(8,12,14,.91),rgba(8,12,14,.72) 39%,rgba(8,12,14,.18) 95%),linear-gradient(0deg,#1014167a,transparent 65%)}
+.tc-page .tc-shell{padding-top:16px}
+@media(max-width:760px){
+ .tc-page .destination-cover-inner{padding:14px 16px}
+ .tc-page .destination-cover-copy{gap:6px}
+ .tc-page .destination-cover .destination-cover-eyebrow{font-size:11px;letter-spacing:.065em;line-height:1.2}
+ .tc-page .destination-cover h1{font-size:clamp(27px,8.5vw,45px);line-height:1.06}
+ .tc-page .destination-cover-description{font-size:14px;max-width:43ch;line-height:1.35}
+ .tc-page .destination-cover-shade{background:linear-gradient(90deg,#090f12e6,#0d14178c),linear-gradient(0deg,#12171999,transparent 95%)}
+ .tc-page .tc-shell{padding-top:10px}
+}

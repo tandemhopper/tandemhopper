@@ -1,6 +1,6 @@
 import {defineField,defineType} from 'sanity'
 
-const pages=[['flight','Flugfinder'],['calendar','Spieltipps / Kalender'],['countries','Länderkompass'],['about','Über uns']]
+const pages=[['flight','Flugfinder'],['calendar','Spieltipps / Kalender'],['tournament','Turnierkompass'],['countries','Länderkompass'],['about','Über uns']]
 export const destinationCoverSettings=defineType({
  name:'destinationCoverSettings',
  title:'Unterseiten – Hintergrundbilder',

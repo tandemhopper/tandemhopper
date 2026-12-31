@@ -24,7 +24,7 @@ export default function DestinationCover({variant,eyebrow,title,accent,descripti
         <h1 id={variant+'-cover-title'}>{title}{accent&&<span>{accent}</span>}</h1>
         <p className="destination-cover-description">{description}</p>
         {children}
-        <a className="destination-cover-cta" href={'#'+target}>{action}<span aria-hidden="true">↓</span></a>
+        {target&&action&&<a className="destination-cover-cta" href={'#'+target}>{action}<span aria-hidden="true">↓</span></a>}
       </div>
     </div>
   </section>

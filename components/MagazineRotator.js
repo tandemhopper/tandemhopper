@@ -45,7 +45,11 @@ export default function MagazineRotator({items}){
     <div className="magazine-stage">
       {items.map((item,i)=><Link className={'magazine-lead'+(active===i?' is-active':'')} href={item.href} key={item.slug} tabIndex={active===i?0:-1} aria-hidden={active!==i}>
         <div className="magazine-lead-image">{item.image?<img src={loaded.includes(i)?item.image:item.thumbnail||item.image} alt={item.alt||item.title} fetchPriority={i===0?'high':'low'} loading={loaded.includes(i)?'eager':'lazy'} decoding="async"/>:<span aria-hidden="true">TANDEMHOPPER</span>}</div>
-        <div className="magazine-lead-copy"><div className="magazine-meta"><span className="eyebrow">{item.tag}</span><time>{item.date}</time></div><h2>{item.title}</h2><p>{item.teaser}</p><span className="magazine-lead-more">ZUM BEITRAG <span aria-hidden="true">↗</span></span></div>
+        <div className="magazine-lead-copy">
+          <div className="magazine-meta"><span className="eyebrow">{item.tag}</span><time>{item.date}</time><span className="magazine-lead-arrow" aria-hidden="true">↗</span></div>
+          <h2>{item.title}</h2>
+          {item.teaser&&<p>{item.teaser}</p>}
+        </div>
       </Link>)}
     </div>
     <div className="magazine-rail">

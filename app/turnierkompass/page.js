@@ -2,6 +2,7 @@ import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import TournamentExplorer from './TournamentExplorer'
 import {getTournamentEvents} from '../../lib/tournamentData'
+import 'flag-icons/css/flag-icons.min.css'
 import './tournament.css'
 
 export const revalidate=900

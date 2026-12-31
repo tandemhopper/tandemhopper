@@ -41,7 +41,7 @@ export default function TournamentWorldMap({events,year,start,end,rangeValid,onC
   function select(code){setSelected(code);setHovered('')}
   function selectScope(value){setScope(value);setSelected('');setHovered('')}
   return <section ref={section} className="tc-panel tc-map-panel" aria-label="Weltkarte">
-    <div className="tc-panel-title tc-map-title"><div><h2>WO WIRD GESPIELT?</h2><p>{hosts.length} Gastgeberländer und Gebiete · {scope==='range'&&rangeValid?'Reisezeitraum':year}</p></div><div className="tc-view-switch" aria-label="Karten-Zeitraum"><button type="button" aria-pressed={scope==='year'} onClick={()=>selectScope('year')}>Jahr</button><button type="button" aria-pressed={scope==='range'} disabled={!rangeValid} onClick={()=>selectScope('range')}>Reisezeitraum</button></div></div>
+    <div className="tc-panel-title tc-map-title"><div><h2>WO WIRD GESPIELT?</h2><p>{hosts.length} {hosts.length===1?'Gastgeberland / Gebiet':'Gastgeberländer und Gebiete'} · {scope==='range'&&rangeValid?'Reisezeitraum':year}</p></div><div className="tc-view-switch" aria-label="Karten-Zeitraum"><button type="button" aria-pressed={scope==='year'} onClick={()=>selectScope('year')}>Jahr</button><button type="button" aria-pressed={scope==='range'} disabled={!rangeValid} onClick={()=>selectScope('range')}>Reisezeitraum</button></div></div>
     <div className="tc-map-layout">
       <div className="tc-map-body">
         <div className="tc-map-canvas">
@@ -50,8 +50,8 @@ export default function TournamentWorldMap({events,year,start,end,rangeValid,onC
             {activeShapes.map(s=>{
               const data=byCode.get(s.code)
               const isActive=activeCode===s.code
-              return <g key={s.code} role="button" tabIndex={0} aria-label={data.host.country+' · '+data.events.length+' Veranstaltungen'} aria-pressed={isActive} className={'tc-map-country'+(isActive?' tc-map-country-active':'')} onPointerEnter={e=>{if(e.pointerType!=='touch')setHovered(s.code)}} onFocus={()=>setHovered(s.code)} onBlur={()=>setHovered('')} onClick={()=>select(s.code)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(s.code)}}}>
-                <title>{data.host.country} · {data.events.length} Veranstaltungen</title><path d={s.path} fillRule="evenodd"/>
+              return <g key={s.code} role="button" tabIndex={0} aria-label={data.host.country+' · '+data.events.length+(data.events.length===1?' Veranstaltung':' Veranstaltungen')} aria-pressed={isActive} className={'tc-map-country'+(isActive?' tc-map-country-active':'')} onPointerEnter={e=>{if(e.pointerType!=='touch')setHovered(s.code)}} onFocus={()=>setHovered(s.code)} onBlur={()=>setHovered('')} onClick={()=>select(s.code)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(s.code)}}}>
+                <title>{data.host.country} · {data.events.length} {data.events.length===1?'Veranstaltung':'Veranstaltungen'}</title><path d={s.path} fillRule="evenodd"/>
                 {s.area<650&&<><circle className="tc-map-hit" cx={s.point[0]} cy={s.point[1]} r="10"/><circle className="tc-map-marker" cx={s.point[0]} cy={s.point[1]} r={isActive?5.2:3.7}/></>}
               </g>
             })}

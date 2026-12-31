@@ -49,13 +49,9 @@ export async function generateMetadata(){
   }
 }
 
-const countryCodes={Deutschland:'DE',Niederlande:'NL',Belgien:'BE',Polen:'PL',Frankreich:'FR',Italien:'IT',Spanien:'ES',Portugal:'PT',Irland:'IE',Österreich:'AT',Schweiz:'CH',Tschechien:'CZ',Dänemark:'DK',Schweden:'SE',Norwegen:'NO',Finnland:'FI',Kasachstan:'KZ',Tunesien:'TN',Marokko:'MA',Algerien:'DZ',Libanon:'LB',Griechenland:'GR',Türkei:'TR',Kroatien:'HR',Serbien:'RS',Ungarn:'HU',Rumänien:'RO','Saudi-Arabien':'SA'}
-function countryFlag(a){
-  const country=String(a.place?.country||a.tag?.split('·')[0]||'').trim()
-  const code=countryCodes[country]
-  return code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):''
-}
-function articleTag(a){return [countryFlag(a),a.tag].filter(Boolean).join(' ')}
+// Keep the editorial tags typographic: flag emoji are rendered inconsistently
+// across operating systems and add no information to the country label.
+function articleTag(a){return String(a.tag||'').replace(/\p{Regional_Indicator}/gu,'').replace(/\u{1F3F4}[\u{E0061}-\u{E007A}]+\u{E007F}/gu,'').replace(/\s{2,}/g,' ').trim()}
 
 function homepageTeaser(a){
   const custom=a.homepageTeaser?.trim()

@@ -174,7 +174,7 @@
 .tc-hosts{display:flex;gap:3px 9px;flex-wrap:wrap;align-items:center}
 .tc-host{display:inline-flex;align-items:center;gap:5px;max-width:100%;min-width:0}
 .tc-host>span:last-child{overflow-wrap:anywhere;min-width:0}
-.tc-flag{display:inline-block;flex:0 0 28px;width:28px;height:21.33px;background-image:url('/turnierkompass/flags.webp');background-repeat:no-repeat;vertical-align:middle}
+.tc-flag.fi{display:inline-block;flex:0 0 23px;width:23px;height:17.25px;background-position:center;background-size:contain;background-repeat:no-repeat;vertical-align:middle;box-shadow:inset 0 0 0 1px #00000012;line-height:1}
 .tc-host-city{font-weight:400;color:#666}
 .tc-state-open{color:#777;border-color:#dad8d3;background:#f3f2ef}
 .tc-watch-collapsible summary{display:flex;align-items:center;gap:9px;cursor:pointer;font:800 21px/1.2 var(--cond);color:#444}
@@ -226,3 +226,16 @@
  .tc-map-instruction{max-width:100%}
 }
 @media(max-width:520px){.tc-card-grid{grid-template-columns:minmax(0,1fr)}.tc-event-card .tc-event-button{min-height:0}.tc-months{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Editorial refinement: keep the header lean and the results visually primary. */
+.tc-intro{padding:10px 0 15px;margin-bottom:12px}
+.tc-intro h1{font-size:clamp(42px,5.25vw,74px);margin-bottom:10px}
+.tc-intro p{max-width:780px;font-size:clamp(14px,1.1vw,16px)}
+.tc-hero-mark{flex-basis:clamp(62px,7vw,87px)}
+.tc-panel-title{margin-bottom:11px}
+.tc-event-card .tc-event-identity strong{letter-spacing:-.01em}
+.tc-event-card .tc-event-button{min-height:120px}
+.tc-event-card .tc-event-type{font-weight:600}
+.tc-hosts{gap:4px 8px}
+.tc-host{gap:6px}
+@media(max-width:700px){.tc-intro h1{font-size:clamp(36px,8.5vw,63px)}.tc-intro p{font-size:14px}.tc-event-card .tc-event-button{min-height:0}}

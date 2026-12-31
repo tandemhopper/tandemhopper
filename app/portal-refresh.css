@@ -732,6 +732,8 @@
 .entry-hub-tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#101618e8;border:1px solid #ffffff49;border-top:2px solid #e2594b}
 .entry-hub-tool{min-width:0;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:10px;padding:14px 12px;color:#fff;min-height:75px;border-right:1px solid #ffffff30;transition:background .18s ease}
 .entry-hub-tool:last-child{border-right:0}
+/* Keep the Regionalliga tool easy to spot without changing its size or position. */
+.entry-hub-tool[href="/regionalliga-kompass"]{box-shadow:inset 0 0 0 2px #e2594b}
 .entry-hub-tool>svg{width:30px;height:30px;flex:none;color:#f0e5df}
 .entry-hub-tool-copy{min-width:0;display:grid;gap:4px}
 .entry-hub-tool-copy strong{font:800 clamp(20px,1.85vw,25px)/1.04 var(--cond);letter-spacing:0;text-transform:uppercase}
